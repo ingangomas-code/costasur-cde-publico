@@ -1,0 +1,47 @@
+[
+  {
+    "codigo": "CSD-PLD-POL-01.02",
+    "version": "VR.4",
+    "titulo": "Manual integrado de procesos, normas y sanciones para obras (Manual del Contratista)",
+    "vigente_desde": "2026-01-07",
+    "sustituye": null,
+    "prevalece": true,
+    "archivo": "normativa/CSD-PLD-POL-01.02_VR4_manual-contratista_2026.pdf"
+  },
+  {
+    "codigo": "CONVENIOS-2013",
+    "version": "2013",
+    "titulo": "Convenios Protectores y Normativas Generales de Casa de Campo",
+    "vigente_desde": "2013-01-01",
+    "sustituye": null,
+    "prevalece": false,
+    "archivo": "normativa/convenios-protectores-costasur_2013.pdf"
+  },
+  {
+    "codigo": "CSD-PLD-FOR-01.01",
+    "version": "v03",
+    "titulo": "Formulario de Entrega de Proyectos",
+    "vigente_desde": null,
+    "sustituye": null,
+    "prevalece": false,
+    "archivo": "plantillas/CSD-PLD-FOR-01.01_v03_formulario-entrega_en-blanco.pdf"
+  },
+  {
+    "codigo": "CSD-PLD-FOR-01.05",
+    "version": "VR.5",
+    "titulo": "Formulario de Registro de Obra",
+    "vigente_desde": null,
+    "sustituye": null,
+    "prevalece": false,
+    "archivo": "plantillas/CSD-PLD-FOR-01.05_VR5_registro-obra_en-blanco.pdf"
+  },
+  {
+    "codigo": "CDE-CARTA-AUTORIZACION",
+    "version": "1",
+    "titulo": "Carta de autorización del propietario (modelo del CDE)",
+    "vigente_desde": null,
+    "sustituye": null,
+    "prevalece": false,
+    "archivo": "plantillas/carta-autorizacion-propietario_en-blanco.pdf"
+  }
+]

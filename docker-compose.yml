@@ -1,0 +1,26 @@
+# Costasur CDE - entorno local.
+# Contenedores y volumen propios; no interfiere con otros proyectos.
+name: costasur-cde
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: costasur-cde-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-costasur_cde}
+      POSTGRES_USER: ${POSTGRES_USER:-cde_owner}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cde_owner_local}
+    ports:
+      - "${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - cde_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cde_owner} -d ${POSTGRES_DB:-costasur_cde}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  cde_pgdata:

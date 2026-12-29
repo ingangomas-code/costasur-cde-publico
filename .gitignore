@@ -1,0 +1,30 @@
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.log
+.DS_Store
+Thumbs.db
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Datos locales (documentos subidos, volcados)
+/storage/
+backups/
+*.dump
+
+# Herramientas
+# Binarios locales de conversores (LibreDWG); en Docker se instalan en la imagen (ADR 0014)
+/.tools/
+.claude/settings.local.json
+playwright-report/
+test-results/
+.claude/worktrees/
+audit-output/
+
+# Normativas y formularios reales de Costasur (contienen datos personales; solo lectura local)
+/NORMATIVAS COSTASUR Y REFERENCIAS/

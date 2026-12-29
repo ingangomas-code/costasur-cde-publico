@@ -1,0 +1,128 @@
+[
+  {
+    "id": "I4",
+    "tema": "Paneles solares: separación máxima sobre el techo",
+    "convenios_2013": "15 cm (Conv. 2013 §4.6)",
+    "manual_2026_o_formulario": "10 cm (Manual 2026 §X.2)",
+    "regla_cde": "10 cm (Manual 2026).",
+    "estado": "decidido",
+    "decidido_por": "autor del CDE, 2026-11-21"
+  },
+  {
+    "id": "I5",
+    "tema": "Verja de obra",
+    "convenios_2013": "Zinc verde ≥ 1,80 m (Conv. §6.6)",
+    "manual_2026_o_formulario": "Madera y zinc verde foresta ≥ 1,83 m, juntas ≤ 7 cm (Manual §7.3)",
+    "regla_cde": "Madera y zinc verde foresta, ≥ 1,83 m, juntas ≤ 7 cm (Manual 2026).",
+    "estado": "decidido",
+    "decidido_por": "autor del CDE, 2026-11-21"
+  },
+  {
+    "id": "I2",
+    "tema": "Horario de trabajo",
+    "convenios_2013": "L-V 8:00-17:00 y sábados hasta 12:00 (Conv. §6.12)",
+    "manual_2026_o_formulario": "8-12 / 13-17; ruidosos 9-12 / 14-17; sábado no mencionado (Manual §7.2)",
+    "regla_cde": "No se permite trabajar los sábados.",
+    "estado": "decidido",
+    "decidido_por": "autor del CDE, 2026-11-21"
+  },
+  {
+    "id": "I1",
+    "tema": "Altura máxima del NPT",
+    "convenios_2013": "1,00 m sobre NTN en cualquier edificación (Conv. §4.8)",
+    "manual_2026_o_formulario": "2,00 / 4,00 / 5,00 m según sector (Guía de áreas §7)",
+    "regla_cde": "Usar la Guía de áreas por sector (2, 4 o 5 m).",
+    "estado": "decidido",
+    "decidido_por": "autor del CDE, 2026-11-21"
+  },
+  {
+    "id": null,
+    "tema": "Techos planos",
+    "convenios_2013": "Nunca más del 30 % (Conv. §4.2.1)",
+    "manual_2026_o_formulario": "15 % (30 % en Vista Lagos) en Guía y Formulario",
+    "regla_cde": "Usar la Guía por sector",
+    "estado": "informativo",
+    "decidido_por": null
+  },
+  {
+    "id": "I7",
+    "tema": "Pendiente mínima de techo inclinado",
+    "convenios_2013": "25 % ≈ 14° (Conv. §4.2.1)",
+    "manual_2026_o_formulario": "> 15° principal, 15° secundario (Formulario §9)",
+    "regla_cde": "Expresada en grados: > 15° principal, 15° secundario.",
+    "estado": "decidido",
+    "decidido_por": "autor del CDE, 2026-11-21"
+  },
+  {
+    "id": "I3",
+    "tema": "Abandono de obra",
+    "convenios_2013": "—",
+    "manual_2026_o_formulario": "1 000 USD «por sábado» con «cobro semanal» (Manual §9.1)",
+    "regla_cde": "Se lee como 1 000 USD por semana tras 30 días.",
+    "estado": "provisional",
+    "decidido_por": "autor del CDE, 2026-11-21"
+  },
+  {
+    "id": null,
+    "tema": "Numeración del Manual",
+    "convenios_2013": "Índice: 7 Plataforma, 8 Multas, 9 Cierre",
+    "manual_2026_o_formulario": "Cuerpo: 8, 9, 10; paneles «3» / «X.1»",
+    "regla_cde": "Errata editorial",
+    "estado": "informativo",
+    "decidido_por": null
+  },
+  {
+    "id": null,
+    "tema": "Formato de entrega",
+    "convenios_2013": "Copias impresas, CD/DVD, planchas dobladas (Conv. §2.3)",
+    "manual_2026_o_formulario": "100 % digital PDF y DWG por correo (Manual §4)",
+    "regla_cde": "Prevalece el Manual: digital",
+    "estado": "informativo",
+    "decidido_por": null
+  },
+  {
+    "id": null,
+    "tema": "Escalas",
+    "convenios_2013": "1:100 a 1:50 (Conv., Manual §4)",
+    "manual_2026_o_formulario": "1:20 a 1:500 según plano (Formulario §5)",
+    "regla_cde": "El Formulario es más amplio",
+    "estado": "informativo",
+    "decidido_por": null
+  },
+  {
+    "id": null,
+    "tema": "Área verde y rodamiento",
+    "convenios_2013": "No figuran en el Convenio",
+    "manual_2026_o_formulario": "Área verde ≥ 45 %, rodamiento ≤ 25 % (Formulario §6)",
+    "regla_cde": "Parámetros nuevos del Formulario",
+    "estado": "informativo",
+    "decidido_por": null
+  },
+  {
+    "id": "I6",
+    "tema": "Estacionamientos",
+    "convenios_2013": "1 por dormitorio y mínimo 2 techados (Conv. §3.7.2)",
+    "manual_2026_o_formulario": "1 por habitación (Formulario §7)",
+    "regla_cde": "1 por dormitorio y mínimo 2 techados.",
+    "estado": "decidido",
+    "decidido_por": "autor del CDE, 2026-11-21"
+  },
+  {
+    "id": "I8",
+    "tema": "Vencimiento y estatus villa",
+    "convenios_2013": "5 años desde la compra sin terminar (Conv. §6.1)",
+    "manual_2026_o_formulario": "12 meses desde el inicio sin prórroga (Manual §2.5, §10)",
+    "regla_cde": "Vigilar ambos disparadores y proponer el cambio con el primero.",
+    "estado": "decidido",
+    "decidido_por": "autor del CDE, 2026-11-21"
+  },
+  {
+    "id": "I9",
+    "tema": "Inspecciones topográficas",
+    "convenios_2013": "Zapata, losas, techo (Conv. §6.3)",
+    "manual_2026_o_formulario": "Límites+NPT, zapata en cal, excavación/relleno, niveles (Manual §6)",
+    "regla_cde": "Unir ambas listas: límites + NPT, zapata en cal, excavación y relleno, losas, techo y niveles.",
+    "estado": "decidido",
+    "decidido_por": "autor del CDE, 2026-11-21"
+  }
+]

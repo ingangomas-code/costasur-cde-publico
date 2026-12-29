@@ -1,0 +1,600 @@
+{
+ "type": "FeatureCollection",
+ "name": "sectores-casa-de-campo",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "costa-verde",
+    "name": "Costa Verde",
+    "typology": "T3",
+    "is_villa_point": false,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 16
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.931865,
+     18.406403
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cacique-1",
+    "name": "Cacique I",
+    "typology": "T3",
+    "is_villa_point": false,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 28
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.927253,
+     18.406613
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "punta-minitas-1",
+    "name": "Punta Minitas I",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 27
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.915011,
+     18.398877
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "la-barranca",
+    "name": "La Barranca",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 18
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.925917,
+     18.421482
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cajuiles",
+    "name": "Cajuiles",
+    "typology": "T2",
+    "is_villa_point": true,
+    "location_source": "OpenStreetMap (calle del sector)",
+    "properties": 17
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.942559,
+     18.415881
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "los-lagos",
+    "name": "Los Lagos",
+    "typology": "T2",
+    "is_villa_point": true,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 16
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.920761,
+     18.410771
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "rancho-arriba",
+    "name": "Rancho Arriba",
+    "typology": "T2",
+    "is_villa_point": true,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 15
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.929583,
+     18.418502
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "bahia-minitas-1",
+    "name": "Bahia Minitas I",
+    "typology": "T2",
+    "is_villa_point": false,
+    "location_source": "OpenStreetMap (calle del sector)",
+    "properties": 17
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.913383,
+     18.402998
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "punta-aguila-1",
+    "name": "Punta Aguila I",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 29
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.946801,
+     18.410188
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "los-tamarindos",
+    "name": "Los Tamarindos",
+    "typology": "T2",
+    "is_villa_point": true,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 17
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.913417,
+     18.416081
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "los-limones",
+    "name": "Los Limones",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 22
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.911501,
+     18.404354
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "el-vivero",
+    "name": "El Vivero",
+    "typology": "T2",
+    "is_villa_point": true,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 17
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.917328,
+     18.419685
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "los-mangos",
+    "name": "Los Mangos",
+    "typology": "T2",
+    "is_villa_point": true,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 17
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.917477,
+     18.410886
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "los-naranjos",
+    "name": "Los Naranjos",
+    "typology": "T2",
+    "is_villa_point": true,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 28
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.910933,
+     18.406161
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "vistamar",
+    "name": "Vistamar",
+    "typology": "T2",
+    "is_villa_point": false,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 28
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.909074,
+     18.407946
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "riomar",
+    "name": "Riomar",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 21
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.89061,
+     18.41713
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "las-palmas",
+    "name": "Las Palmas",
+    "typology": "T2",
+    "is_villa_point": true,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 15
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.903745,
+     18.411333
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "costamar",
+    "name": "Costamar",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 29
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.939099,
+     18.414296
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "vista-chavon",
+    "name": "Vista Chavon",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 21
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.89783,
+     18.413543
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "rio-arriba",
+    "name": "Rio Arriba",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 23
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.901347,
+     18.419115
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "boca-chavon",
+    "name": "Boca Chavon",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 25
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.902085,
+     18.409125
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "el-valle",
+    "name": "El Valle",
+    "typology": "T2",
+    "is_villa_point": true,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 22
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.90587,
+     18.405349
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "las-lomas",
+    "name": "Las Lomas",
+    "typology": "T2",
+    "is_villa_point": true,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 25
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.895507,
+     18.416968
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "bahia-chavon-1",
+    "name": "Bahia Chavon I",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 19
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.908997,
+     18.400289
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "la-catalina",
+    "name": "La Catalina",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 17
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.934111,
+     18.422932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "la-vereda",
+    "name": "La Vereda",
+    "typology": "T2",
+    "is_villa_point": false,
+    "location_source": "OpenStreetMap (barrio)",
+    "properties": 19
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.938424,
+     18.421832
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "dye-fore",
+    "name": "Dye Fore",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 28
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.891243,
+     18.422655
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "los-flamboyanes",
+    "name": "Los Flamboyanes",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 20
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.890332,
+     18.433908
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "vista-lagos",
+    "name": "Vista Lagos",
+    "typology": "T4",
+    "is_villa_point": false,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 30
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.89267,
+     18.431721
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "caleton-zona-a",
+    "name": "Caleton Zona A",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 18
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.957955,
+     18.428104
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "caleton-zona-b",
+    "name": "Caleton Zona B",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 29
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.95611,
+     18.423877
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "caleton-zona-c",
+    "name": "Caleton Zona C",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 17
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.954514,
+     18.420144
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "caleton-zona-d",
+    "name": "Caleton Zona D",
+    "typology": "T1",
+    "is_villa_point": false,
+    "location_source": "Referencia de Google Maps (villas listadas con el nombre del sector)",
+    "properties": 18
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -68.953162,
+     18.414474
+    ]
+   }
+  }
+ ]
+}

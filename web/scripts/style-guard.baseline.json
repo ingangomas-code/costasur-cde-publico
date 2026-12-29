@@ -1,0 +1,7 @@
+{
+  "tamaños de texto sueltos (text-[…px])": 4,
+  "radios grandes (rounded-2xl, rounded-3xl, rounded-[…])": 2,
+  "sombras de Tailwind en superficies (shadow-sm…2xl, shadow-card)": 2,
+  "colores hexadecimales en componentes": 65,
+  "antetítulos en mayúsculas (uppercase)": 7
+}

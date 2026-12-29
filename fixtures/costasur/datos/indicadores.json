@@ -1,0 +1,41 @@
+{
+  "control_obras": {
+    "visitas_semana_por_supervisor": 24,
+    "visitas_semana_por_obra": {
+      "mayor": 1,
+      "paneles": 0.5,
+      "registro": 0.5
+    },
+    "metas": {
+      "I1": 60,
+      "I2": 70,
+      "I3": 10,
+      "I4": 10,
+      "I5": 85,
+      "I6": 95,
+      "I7": 100,
+      "I8": 10
+    },
+    "icc": {
+      "ventana_dias": 180,
+      "pesos": {
+        "hallazgos_en_plazo": 50,
+        "inspecciones_sin_hallazgo": 30,
+        "cartel": 20
+      },
+      "estado": "fórmula provisional del CDE, a confirmar con el jefe de Control de Obras"
+    },
+    "estado": "metas del panel del departamento; frecuencia de visitas e ICC provisionales"
+  },
+  "arquitectura": {
+    "metas": {
+      "A1": 10,
+      "A2": 90,
+      "A3": 10,
+      "A4": 30,
+      "A5": 2,
+      "A6": 21
+    },
+    "estado": "metas propuestas por el CDE, a validar con Arquitectura"
+  }
+}

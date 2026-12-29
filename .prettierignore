@@ -1,0 +1,8 @@
+node_modules
+dist
+/storage
+package-lock.json
+*.sql
+*.svg
+.claude
+web/public/geo

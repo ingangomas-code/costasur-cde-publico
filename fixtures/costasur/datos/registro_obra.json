@@ -1,0 +1,14 @@
+{
+  "tasa_licencia_rd": 1000,
+  "vigencia_meses": 12,
+  "plataforma_contratistas_url": null,
+  "fuente": "Form. CSD-PLD-FOR-01.05 VR.5; Manual del Contratista 2026 §2.3",
+  "estado": "La tasa es un monto de referencia (el CDE no cobra). El enlace de la plataforma de contratistas lo dará Costasur (D6). La prórroga máxima (12 meses) es provisional; los 5 años del solar vienen de Conv. §6.1 (I8). La licencia corta de las obras menores (3 meses mantenimiento y demolición, 6 paisajismo) es provisional (Manual §2.4: «vigencia limitada»).",
+  "prorroga_max_meses": 12,
+  "anios_solar_a_villa": 5,
+  "vigencia_meses_por_tipo": {
+    "mantenimiento": 3,
+    "paisajismo": 6,
+    "demolicion": 3
+  }
+}

@@ -1,0 +1,2090 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Infografías del Costasur CDE</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <style>
+      /* ---- 1. El CDE en una imagen ---- */
+      .mapa {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1.15fr 1fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+      .columna {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .columna > .etiqueta {
+        margin-bottom: 4px;
+      }
+      .actor {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        padding: 14px 16px;
+      }
+      .actor h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--grafito);
+      }
+      .actor p {
+        margin: 3px 0 0;
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--texto-2);
+      }
+      .nucleo {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .capa {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        padding: 16px 20px;
+        border-radius: var(--radio);
+        border: 1px solid var(--borde);
+        background: var(--blanco);
+      }
+      .capa.activo {
+        background: var(--verde-suave);
+        border-color: #cfe9d7;
+      }
+      .capa.visor {
+        background: var(--grafito);
+        border-color: var(--grafito);
+        color: #fff;
+      }
+      .capa.visor h3,
+      .capa.visor p {
+        color: #fff;
+      }
+      .capa.visor p {
+        opacity: 0.75;
+      }
+      .capa h3 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--grafito);
+      }
+      .capa p {
+        margin: 3px 0 0;
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--texto-2);
+      }
+      .conector {
+        align-self: center;
+        color: var(--texto-3);
+        font-size: 22px;
+      }
+      .principios {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-top: 22px;
+      }
+      .principio {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .principio div > strong {
+        display: block;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--grafito);
+      }
+      .principio div > span {
+        display: block;
+        margin-top: 2px;
+        font-size: 13.5px;
+        line-height: 1.4;
+        color: var(--texto-2);
+      }
+
+      /* ---- 2. Recorrido (metro) ---- */
+      .metro {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .metro svg text {
+        font-family: "Inter", sans-serif;
+      }
+      .leyenda-vias {
+        display: flex;
+        gap: 28px;
+        margin-top: 8px;
+      }
+      .via {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--texto-2);
+      }
+      .via i {
+        width: 34px;
+        height: 6px;
+        border-radius: 3px;
+        display: inline-block;
+      }
+      .via b {
+        color: var(--grafito);
+        font-weight: 600;
+      }
+
+      /* ---- 3. Organigrama ---- */
+      .organigrama {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: auto 1fr;
+        column-gap: 24px;
+        row-gap: 0;
+        position: relative;
+      }
+      .raiz {
+        grid-column: 1 / -1;
+        justify-self: center;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        background: var(--grafito);
+        color: #fff;
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 34px;
+        position: relative;
+      }
+      .raiz img {
+        height: 26px;
+      }
+      .rama {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 26px;
+      }
+      .raiz::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 100%;
+        height: 22px;
+        border-left: 1.5px solid #cbd5e1;
+      }
+      .rama-titulo {
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--texto-2);
+        margin-bottom: 4px;
+      }
+      .barra-ramas {
+        position: absolute;
+        top: 72px;
+        left: calc(16.66% - 8px);
+        right: calc(16.66% - 8px);
+        height: 20px;
+        border: 1.5px solid #cbd5e1;
+        border-bottom: none;
+        border-radius: 12px 12px 0 0;
+      }
+      .nodo {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 13px 15px;
+        border: 1px solid var(--borde);
+        border-radius: 16px;
+        background: #fff;
+      }
+      .nodo.clave {
+        border-color: #bfe2ca;
+        background: var(--verde-suave);
+      }
+      .nodo h3 {
+        margin: 0;
+        font-size: 15.5px;
+        font-weight: 600;
+        color: var(--grafito);
+      }
+      .nodo p {
+        margin: 2px 0 0;
+        font-size: 13.5px;
+        line-height: 1.38;
+        color: var(--texto-2);
+      }
+      .sub {
+        margin-left: 26px;
+        padding-left: 18px;
+        border-left: 1.5px dashed var(--borde);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .externos {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: auto 1fr 1fr 1fr;
+        gap: 14px;
+        align-items: stretch;
+        padding: 16px;
+        border-radius: var(--radio);
+        border: 1.5px dashed #cbd5e1;
+      }
+      .externos .rotulo {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 10px;
+        max-width: 210px;
+      }
+      .externos .rotulo strong {
+        font-size: 16px;
+        color: var(--grafito);
+      }
+      .externos .rotulo span {
+        font-size: 13.5px;
+        color: var(--texto-2);
+        line-height: 1.4;
+        margin-top: 4px;
+      }
+
+      /* ---- 4. Matriz ---- */
+      .matriz {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 14px;
+      }
+      .matriz th {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--texto-2);
+        text-align: center;
+        padding: 0 4px 12px;
+        vertical-align: bottom;
+        line-height: 1.25;
+      }
+      .matriz th:first-child {
+        text-align: left;
+      }
+      .matriz td {
+        text-align: center;
+        padding: 0;
+        height: 43px;
+        border-top: 1px solid var(--borde-suave);
+      }
+      .matriz td:first-child {
+        text-align: left;
+        font-weight: 500;
+        color: var(--grafito);
+        white-space: nowrap;
+        padding-right: 12px;
+      }
+      .matriz tr.grupo td {
+        height: 30px;
+        border-top: none;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--texto-3);
+        padding-top: 8px;
+      }
+      .m {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+      }
+      .m .icono {
+        font-size: 19px;
+      }
+      .m.d {
+        background: var(--verde);
+        color: #fff;
+      }
+      .m.r {
+        background: var(--azul-suave);
+        color: var(--azul-tinta);
+      }
+      .m.h {
+        background: var(--grafito);
+        color: #fff;
+      }
+      .m.c {
+        background: var(--borde-suave);
+        color: var(--texto-3);
+      }
+      .leyenda-matriz {
+        display: flex;
+        gap: 26px;
+        font-size: 14px;
+        color: var(--texto-2);
+        align-items: center;
+      }
+      .leyenda-matriz span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* ---- 5. Plano: dictamen y sello ---- */
+      .pasos {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 18px;
+        position: relative;
+      }
+      .paso {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px 18px 18px;
+        border-radius: var(--radio);
+        border: 1px solid var(--borde);
+        background: #fff;
+      }
+      .paso.sello {
+        border-color: #bfe2ca;
+        background: var(--verde-suave);
+      }
+      .paso .n {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        color: var(--texto-3);
+      }
+      .paso h3 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--grafito);
+        line-height: 1.25;
+      }
+      .paso p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--texto-2);
+      }
+      .paso .quien {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--texto);
+      }
+      .paso::after {
+        content: "arrow_forward";
+        font-family: "Material Symbols Rounded";
+        font-weight: 300;
+        position: absolute;
+        right: -19px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 20px;
+        color: var(--texto-3);
+        background: var(--blanco);
+        border-radius: 50%;
+        z-index: 2;
+      }
+      .paso:last-child::after {
+        display: none;
+      }
+      .bucle {
+        margin: 18px 0 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        background: var(--rojo-suave);
+        color: var(--rojo-tinta);
+        font-size: 15px;
+      }
+      .franjas {
+        margin-top: 26px;
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 22px;
+      }
+      .estados {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+      }
+      .estado {
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--borde);
+        background: #fff;
+        font-size: 14px;
+      }
+      .estado b {
+        display: block;
+        font-size: 15px;
+        color: var(--grafito);
+      }
+      .estado small {
+        color: var(--texto-2);
+        font-size: 12.5px;
+      }
+      .visor-mini {
+        margin-top: 14px;
+        border-radius: 14px;
+        border: 1px solid var(--borde);
+        overflow: hidden;
+        background: #fff;
+      }
+      .visor-mini .barra {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--borde-suave);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--grafito);
+        flex-wrap: wrap;
+      }
+      .visor-mini .lienzo {
+        height: 92px;
+        background:
+          linear-gradient(var(--borde-suave) 1px, transparent 1px) 0 0 / 22px 22px,
+          linear-gradient(90deg, var(--borde-suave) 1px, transparent 1px) 0 0 / 22px 22px,
+          var(--fondo);
+      }
+
+      /* ---- 6 y 7. Líneas de etapas ---- */
+      .carril {
+        display: grid;
+        gap: 16px;
+        align-items: stretch;
+      }
+      .bloque {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+        border-radius: var(--radio);
+        border: 1px solid var(--borde);
+        background: #fff;
+        position: relative;
+      }
+      .bloque h3 {
+        margin: 0;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--grafito);
+      }
+      .bloque ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .bloque li {
+        position: relative;
+        padding-left: 16px;
+        font-size: 14px;
+        line-height: 1.42;
+        color: var(--texto-2);
+      }
+      .bloque li::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 8px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--texto-3);
+      }
+      .bloque .cuando {
+        margin-top: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .bloque.destacado {
+        border-color: #bfe2ca;
+        background: var(--verde-suave);
+      }
+      .bloque.oscuro {
+        background: var(--grafito);
+        border-color: var(--grafito);
+      }
+      .bloque.oscuro h3,
+      .bloque.oscuro li {
+        color: #fff;
+      }
+      .bloque.oscuro li {
+        opacity: 0.8;
+      }
+      .bloque.oscuro li::before {
+        background: #fff;
+      }
+      .reglas {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .regla {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: var(--fondo);
+      }
+      .regla div > strong {
+        display: block;
+        font-size: 15px;
+        color: var(--grafito);
+      }
+      .regla div > span {
+        display: block;
+        margin-top: 3px;
+        font-size: 13.5px;
+        line-height: 1.42;
+        color: var(--texto-2);
+      }
+
+      /* ---- Ficha de cumplimiento (6) ---- */
+      .ficha {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: 250px repeat(6, 1fr);
+        align-items: stretch;
+        border: 1px solid var(--borde);
+        border-radius: var(--radio);
+        overflow: hidden;
+      }
+      .ficha > div {
+        padding: 14px 16px;
+        border-left: 1px solid var(--borde-suave);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--texto);
+      }
+      .ficha > div:first-child {
+        border-left: none;
+        background: var(--fondo);
+        justify-content: center;
+      }
+      .ficha small {
+        font-size: 12.5px;
+        color: var(--texto-2);
+        line-height: 1.35;
+      }
+      /* ---- Línea de vigencia (7) ---- */
+      .vigencia {
+        margin-top: 20px;
+        padding: 18px 26px 16px;
+        border-radius: var(--radio);
+        background: var(--fondo);
+      }
+      .vigencia svg text {
+        font-family: "Inter", sans-serif;
+      }
+      /* ---- Viaje de un clic (8) ---- */
+      .viaje {
+        margin-top: 22px;
+      }
+      .viaje .paso {
+        padding: 14px 16px;
+        gap: 6px;
+      }
+      .viaje .paso h3 {
+        font-size: 15px;
+      }
+      .viaje .paso p {
+        font-size: 13px;
+      }
+
+      /* ---- 8. Arquitectura técnica ---- */
+      .pila {
+        display: grid;
+        grid-template-columns: 1fr 0.8fr;
+        gap: 26px;
+      }
+      .niveles {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .nivel {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        gap: 18px;
+        align-items: center;
+        padding: 18px 22px;
+        border-radius: var(--radio);
+        border: 1px solid var(--borde);
+        background: #fff;
+      }
+      .nivel.bd {
+        background: var(--grafito);
+        border-color: var(--grafito);
+      }
+      .nivel.bd h3,
+      .nivel.bd p {
+        color: #fff;
+      }
+      .nivel.bd p {
+        opacity: 0.78;
+      }
+      .nivel .ficha-icono {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+      }
+      .nivel .ficha-icono .icono {
+        font-size: 28px;
+      }
+      .nivel h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--grafito);
+      }
+      .nivel p {
+        margin: 4px 0 0;
+        font-size: 14.5px;
+        line-height: 1.45;
+        color: var(--texto-2);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .chip {
+        font-size: 12.5px;
+        font-weight: 500;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--borde-suave);
+        color: var(--texto);
+      }
+      .nivel.bd .chip {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+      .lateral {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- =========================================================================== 1 -->
+    <section class="info" id="sistema">
+      <div class="info-cabecera">
+        <div>
+          <p class="info-numero">Infografía 1 · El sistema</p>
+          <h1>El Costasur CDE en una imagen</h1>
+          <p class="entrada">
+            Un entorno común de datos para revisar e inspeccionar que cada obra en Casa de Campo
+            cumpla la normativa. Todo gira alrededor del activo, que es permanente; los trámites y
+            las personas pasan.
+          </p>
+        </div>
+        <div class="marca">
+          <img
+            src="../../web/public/brand/04-costasur-imagotipo-horizontal-color.svg"
+            alt="Costasur"
+          />
+        </div>
+      </div>
+
+      <div class="mapa">
+        <div class="columna">
+          <span class="etiqueta">Quién entra desde fuera</span>
+          <div class="tarjeta actor">
+            <span class="ficha-icono gris"><span class="icono">home</span></span>
+            <div>
+              <h3>Propietario</h3>
+              <p>
+                Autoriza a quien tramita, llena sus datos, acepta el Registro de Obra y sigue su
+                expediente.
+              </p>
+            </div>
+          </div>
+          <div class="tarjeta actor">
+            <span class="ficha-icono gris"><span class="icono">architecture</span></span>
+            <div>
+              <h3>Arquitecto</h3>
+              <p>
+                Prepara el Formulario de Entrega, sube los planos y somete cada versión a revisión.
+              </p>
+            </div>
+          </div>
+          <div class="tarjeta actor">
+            <span class="ficha-icono gris"><span class="icono">engineering</span></span>
+            <div>
+              <h3>Contratista</h3>
+              <p>Llena el Registro de Obra, pide inspecciones de Mensura, prórrogas y el cierre.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="nucleo">
+          <span class="etiqueta" style="text-align: center; margin-bottom: 6px"
+            >Qué guarda el CDE</span
+          >
+          <div class="capa activo">
+            <span class="ficha-icono"><span class="icono">location_on</span></span>
+            <div>
+              <h3>Activo · solar, punto de villa o villa</h3>
+              <p>
+                Permanente. Sector, linderos, retiros, estatus solar → villa e historial completo.
+              </p>
+            </div>
+          </div>
+          <span class="conector icono">south</span>
+          <div class="capa">
+            <span class="ficha-icono azul"><span class="icono">folder_open</span></span>
+            <div>
+              <h3>Expediente · un trámite</h3>
+              <p>Obra nueva, remodelación, anexo, paneles, mantenimiento… Recorre sus fases.</p>
+            </div>
+          </div>
+          <span class="conector icono">south</span>
+          <div class="capa">
+            <span class="ficha-icono azul"><span class="icono">description</span></span>
+            <div>
+              <h3>Documentos y versiones</h3>
+              <p>v1, v2, v3… con su huella sha256. Ninguna versión se borra: se archiva.</p>
+            </div>
+          </div>
+          <span class="conector icono">south</span>
+          <div class="capa visor">
+            <span class="ficha-icono" style="background: rgba(255, 255, 255, 0.12); color: #fff"
+              ><span class="icono">visibility</span></span
+            >
+            <div>
+              <h3>El visor: la fuente de revisión</h3>
+              <p>
+                PDF, DWG e IFC. Sello de Arquitectura y dictamen de la disciplina, en el mismo
+                sitio.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="columna">
+          <span class="etiqueta">Quién revisa en Costasur</span>
+          <div class="tarjeta actor">
+            <span class="ficha-icono"><span class="icono">approval</span></span>
+            <div>
+              <h3>Arquitectura y Diseño</h3>
+              <p>Revisa el anteproyecto, preside el Comité y es la única que sella los planos.</p>
+            </div>
+          </div>
+          <div class="tarjeta actor">
+            <span class="ficha-icono azul"><span class="icono">rule</span></span>
+            <div>
+              <h3>Disciplinas y Legal</h3>
+              <p>
+                Electricidad, Hidrosanitaria y Paisajismo dan su dictamen; Legal valida documentos.
+              </p>
+            </div>
+          </div>
+          <div class="tarjeta actor">
+            <span class="ficha-icono ambar"><span class="icono">fact_check</span></span>
+            <div>
+              <h3>Control de Obras, Mensura y Seguridad</h3>
+              <p>
+                Inspeccionan en campo: licencia, linderos, NPT, puntos de control, sanciones y
+                cierre.
+              </p>
+            </div>
+          </div>
+          <div class="tarjeta actor">
+            <span class="ficha-icono gris"><span class="icono">account_balance</span></span>
+            <div>
+              <h3>Administración General y Gobernanza</h3>
+              <p>Directorio de Planificación y supervisión; usuarios, roles y auditoría.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="principios">
+        <div class="principio">
+          <span class="ficha-icono"><span class="icono">database</span></span>
+          <div>
+            <strong>Las reglas viven en la base de datos</strong
+            ><span
+              >La pantalla las muestra; no las sustituye. Una llamada directa a la API choca con las
+              mismas reglas.</span
+            >
+          </div>
+        </div>
+        <div class="principio">
+          <span class="ficha-icono ambar"><span class="icono">warning</span></span>
+          <div>
+            <strong>Avisa, no bloquea</strong
+            ><span
+              >Fuera de norma se avisa y deja someter; solo frena lo incompleto. Las excepciones las
+              decide Costasur.</span
+            >
+          </div>
+        </div>
+        <div class="principio">
+          <span class="ficha-icono azul"><span class="icono">history</span></span>
+          <div>
+            <strong>Nada se borra</strong
+            ><span
+              >Versiones, decisiones y eventos quedan auditados por la propia base de datos.</span
+            >
+          </div>
+        </div>
+        <div class="principio">
+          <span class="ficha-icono gris"><span class="icono">block</span></span>
+          <div>
+            <strong>Sin finanzas ni avance de obra</strong
+            ><span
+              >El CDE revisa e inspecciona cumplimiento. Las multas son montos de referencia.</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="info-pie">
+        <span>Costasur CDE · Guía visual</span><span>Casa de Campo · La Romana</span>
+      </div>
+    </section>
+
+    <!-- =========================================================================== 2 -->
+    <section class="info" id="recorrido">
+      <div class="info-cabecera">
+        <div>
+          <p class="info-numero">Infografía 2 · El workflow</p>
+          <h1>El recorrido de un trámite</h1>
+          <p class="entrada">
+            Una sola puerta de entrada, «Nuevo trámite». El tipo de obra decide la vía: la vía mayor
+            pasa por todas las fases; paneles solares y los registros toman atajos. Cada paso es un
+            control real de la base de datos.
+          </p>
+        </div>
+        <div class="marca">
+          <img
+            src="../../web/public/brand/04-costasur-imagotipo-horizontal-color.svg"
+            alt="Costasur"
+          />
+        </div>
+      </div>
+
+      <div class="metro">
+        <svg
+          viewBox="0 0 1456 560"
+          width="1456"
+          height="560"
+          role="img"
+          aria-label="Fases del trámite y sus tres vías"
+        >
+          <defs>
+            <style>
+              .t-fase {
+                font-size: 17px;
+                font-weight: 600;
+                fill: #0f172a;
+              }
+              .t-quien {
+                font-size: 13.5px;
+                font-weight: 500;
+                fill: #0a6aa3;
+              }
+              .t-que {
+                font-size: 13px;
+                fill: #64748b;
+              }
+              .t-n {
+                font-size: 12px;
+                font-weight: 600;
+                fill: #94a3b8;
+                letter-spacing: 0.1em;
+              }
+            </style>
+          </defs>
+          <!-- carriles: mayor y=120, paneles y=150, registro y=180 -->
+          <!-- vía mayor -->
+          <path
+            d="M 40 130 H 1416"
+            stroke="#008729"
+            stroke-width="7"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <!-- vía paneles: salta anteproyecto, comité y directorio -->
+          <path
+            d="M 40 160 H 120 C 160 160 160 160 200 160 H 640 C 680 160 680 160 720 160 H 1416"
+            stroke="#0189d3"
+            stroke-width="7"
+            stroke-linecap="round"
+            fill="none"
+            opacity=".9"
+          />
+          <!-- vía registro: salta hasta inicio de obra -->
+          <path
+            d="M 40 190 H 1416"
+            stroke="#94a3b8"
+            stroke-width="7"
+            stroke-linecap="round"
+            fill="none"
+            stroke-dasharray="0"
+          />
+
+          <!-- estaciones: x = 80 + i*160 -->
+          <g id="estaciones"></g>
+        </svg>
+        <div class="leyenda-vias">
+          <span class="via"
+            ><i style="background: #008729"></i><b>Vía mayor</b>&nbsp;obra nueva, remodelación,
+            anexo</span
+          >
+          <span class="via"
+            ><i style="background: #0189d3"></i><b>Paneles solares</b>&nbsp;de la autorización a
+            planos técnicos</span
+          >
+          <span class="via"
+            ><i style="background: #94a3b8"></i><b>Registro</b>&nbsp;mantenimiento, demolición,
+            paisajismo: directo a inicio de obra</span
+          >
+        </div>
+      </div>
+      <div class="info-pie">
+        <span
+          >Fases y controles según la base de datos (internal.phase_after_authorization y los gates
+          app.*)</span
+        ><span>Costasur CDE</span>
+      </div>
+    </section>
+
+    <!-- =========================================================================== 3 -->
+    <section class="info" id="organigrama">
+      <div class="info-cabecera">
+        <div>
+          <p class="info-numero">Infografía 3 · Las personas</p>
+          <h1>Quién es quién: los 13 perfiles</h1>
+          <p class="entrada">
+            Diez perfiles de Costasur, agrupados por lo que hacen en el CDE, y tres externos que
+            tramitan. Es una agrupación funcional del sistema, no el organigrama oficial de la
+            empresa.
+          </p>
+        </div>
+        <div class="marca">
+          <img
+            src="../../web/public/brand/04-costasur-imagotipo-horizontal-color.svg"
+            alt="Costasur"
+          />
+        </div>
+      </div>
+
+      <div class="organigrama">
+        <div class="raiz">
+          <img src="../../web/public/brand/03-costasur-isotipo-blanco.svg" alt="" />Costasur · Casa
+          de Campo
+        </div>
+        <div class="barra-ramas"></div>
+
+        <div class="rama">
+          <div class="rama-titulo">Dirección y supervisión</div>
+          <div class="nodo">
+            <span class="ficha-icono gris"><span class="icono">account_balance</span></span>
+            <div>
+              <h3>Administración General</h3>
+              <p>
+                Actúa como Directorio de Planificación: Carta de aprobación, prórrogas, áreas
+                anexas. Supervisa pendientes y atrasos, sin ver datos personales.
+              </p>
+            </div>
+          </div>
+          <div class="nodo">
+            <span class="ficha-icono gris"><span class="icono">admin_panel_settings</span></span>
+            <div>
+              <h3>Gobernanza</h3>
+              <p>
+                Altas de usuarios, roles y membresías, auditoría. No puede darse a sí misma permisos
+                de administrador.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rama">
+          <div class="rama-titulo">Planificación y Diseño</div>
+          <div class="nodo clave">
+            <span class="ficha-icono"><span class="icono">approval</span></span>
+            <div>
+              <h3>Arquitectura y Diseño</h3>
+              <p>
+                Revisión Técnica. Revisa, preside el Comité de Diseño y <b>sella</b>: es la única
+                que valida los planos.
+              </p>
+            </div>
+          </div>
+          <div class="sub">
+            <div class="nodo">
+              <span class="ficha-icono azul"><span class="icono">bolt</span></span>
+              <div>
+                <h3>Electricidad</h3>
+                <p>Dictamen de planos eléctricos y paneles solares.</p>
+              </div>
+            </div>
+            <div class="nodo">
+              <span class="ficha-icono azul"><span class="icono">water_drop</span></span>
+              <div>
+                <h3>Hidrosanitaria</h3>
+                <p>Dictamen de redes hidrosanitarias.</p>
+              </div>
+            </div>
+            <div class="nodo">
+              <span class="ficha-icono azul"><span class="icono">park</span></span>
+              <div>
+                <h3>Paisajismo</h3>
+                <p>Dictamen de paisajismo y áreas exteriores.</p>
+              </div>
+            </div>
+          </div>
+          <div class="nodo">
+            <span class="ficha-icono azul"><span class="icono">gavel</span></span>
+            <div>
+              <h3>Legal</h3>
+              <p>Valida autorizaciones y documentos legales en cualquier fase.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rama">
+          <div class="rama-titulo">Inspección en campo</div>
+          <div class="nodo">
+            <span class="ficha-icono ambar"><span class="icono">fact_check</span></span>
+            <div>
+              <h3>Control de Obras</h3>
+              <p>
+                Inspectores. Emite la licencia, verifica linderos, retiros, alturas y NPT, sanciona
+                con el catálogo y cierra la obra.
+              </p>
+            </div>
+          </div>
+          <div class="nodo">
+            <span class="ficha-icono ambar"><span class="icono">straighten</span></span>
+            <div>
+              <h3>Mensura</h3>
+              <p>
+                Levantamiento de límites y puntos de control: NPT, zapata, losas, techo, acceso
+                vehicular.
+              </p>
+            </div>
+          </div>
+          <div class="nodo">
+            <span class="ficha-icono ambar"><span class="icono">shield</span></span>
+            <div>
+              <h3>Seguridad</h3>
+              <p>Control de accesos y seguridad de la obra.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="externos">
+        <div class="rotulo">
+          <strong>Externos · tramitan</strong>
+          <span>Uno o dos de ellos son «quien tramita»: los autoriza el propietario.</span>
+        </div>
+        <div class="nodo">
+          <span class="ficha-icono gris"><span class="icono">home</span></span>
+          <div>
+            <h3>Propietario</h3>
+            <p>Entra directo a Mis Propiedades, sin métricas internas.</p>
+          </div>
+        </div>
+        <div class="nodo">
+          <span class="ficha-icono gris"><span class="icono">architecture</span></span>
+          <div>
+            <h3>Arquitecto</h3>
+            <p>Formulario de Entrega, planos y modificaciones.</p>
+          </div>
+        </div>
+        <div class="nodo">
+          <span class="ficha-icono gris"><span class="icono">engineering</span></span>
+          <div>
+            <h3>Contratista</h3>
+            <p>Registro de Obra, Mensura, prórroga y cierre.</p>
+          </div>
+        </div>
+      </div>
+      <div class="info-pie">
+        <span>13 roles definidos en la base de datos (ROLE_KEYS)</span><span>Costasur CDE</span>
+      </div>
+    </section>
+
+    <!-- =========================================================================== 4 -->
+    <section class="info" id="matriz">
+      <div class="info-cabecera">
+        <div>
+          <p class="info-numero">Infografía 4 · Responsabilidades</p>
+          <h1>Qué hace cada quien en cada fase</h1>
+        </div>
+        <div class="leyenda-matriz">
+          <span
+            ><i class="m d"><span class="icono">check</span></i
+            >Decide o sella</span
+          >
+          <span
+            ><i class="m r"><span class="icono">rate_review</span></i
+            >Revisa o dictamina</span
+          >
+          <span
+            ><i class="m h"><span class="icono">edit</span></i
+            >Hace o somete</span
+          >
+          <span
+            ><i class="m c"><span class="icono">visibility</span></i
+            >Consulta</span
+          >
+        </div>
+      </div>
+      <table class="matriz" id="tabla-matriz"></table>
+      <div class="info-pie">
+        <span
+          >Gobernanza no aparece: administra usuarios, roles y auditoría de forma transversal.</span
+        ><span>Costasur CDE</span>
+      </div>
+    </section>
+
+    <!-- =========================================================================== 5 -->
+    <section class="info" id="sello">
+      <div class="info-cabecera">
+        <div>
+          <p class="info-numero">Infografía 5 · Revisión de planos</p>
+          <h1>Un plano, de la carga al sello</h1>
+          <p class="entrada">
+            Los departamentos dan su dictamen; solo Arquitectura y Diseño pone el sello, y solo con
+            el dictamen favorable sobre esa misma versión. Si llega una versión nueva, se dictamina
+            otra vez.
+          </p>
+        </div>
+        <div class="marca">
+          <img
+            src="../../web/public/brand/04-costasur-imagotipo-horizontal-color.svg"
+            alt="Costasur"
+          />
+        </div>
+      </div>
+
+      <div class="pasos">
+        <div class="paso">
+          <span class="n">01</span>
+          <h3>Sube la versión</h3>
+          <p>PDF, DWG o IFC. El original no se toca; el servidor genera vistas DXF y 3D.</p>
+          <span class="quien"><span class="icono">architecture</span>Arquitecto</span>
+          <span class="insignia"><span class="icono">edit_note</span>Borrador</span>
+        </div>
+        <div class="paso">
+          <span class="n">02</span>
+          <h3>La somete</h3>
+          <p>Queda compartida con Costasur y entra en la bandeja del departamento.</p>
+          <span class="quien"><span class="icono">send</span>Quien tramita</span>
+          <span class="insignia ambar"><span class="icono">rate_review</span>En revisión</span>
+        </div>
+        <div class="paso">
+          <span class="n">03</span>
+          <h3>Dictamen de la disciplina</h3>
+          <p>Favorable, con comentarios, devuelto o rechazado, anotando sobre el plano.</p>
+          <span class="quien"
+            ><span class="icono">bolt</span>Electricidad · Hidrosanitaria · Paisajismo</span
+          >
+          <span class="insignia azul"><span class="icono">approval</span>Pendiente del sello</span>
+        </div>
+        <div class="paso sello">
+          <span class="n">04</span>
+          <h3>Sello de Arquitectura</h3>
+          <p>
+            Con el dictamen favorable, aprueba y publica. Sin él, el botón está bloqueado y dice por
+            qué.
+          </p>
+          <span class="quien"><span class="icono">approval</span>Arquitectura y Diseño</span>
+          <span class="insignia verde"><span class="icono">verified</span>Aprobado</span>
+        </div>
+        <div class="paso">
+          <span class="n">05</span>
+          <h3>Juego sellado con QR</h3>
+          <p>Cada hoja lleva el sello y un QR público que verifica versión, sha256 y licencia.</p>
+          <span class="quien"><span class="icono">qr_code_2</span>Verificación pública</span>
+          <span class="insignia"><span class="icono">download</span>Descargar sellado</span>
+        </div>
+      </div>
+
+      <div class="bucle">
+        <span class="icono">undo</span>
+        <span
+          ><b>Devuelto o rechazado:</b> el arquitecto sube la v2 y el ciclo empieza de nuevo. La v1
+          queda en el historial con su comentario.</span
+        >
+      </div>
+
+      <div class="franjas">
+        <div class="tarjeta-suave">
+          <span class="etiqueta">Estado del documento (ISO 19650)</span>
+          <div class="estados">
+            <div class="estado"><b>En trabajo</b><small>solo lo ve quien lo sube</small></div>
+            <span class="flecha icono">arrow_forward</span>
+            <div class="estado"><b>Compartido</b><small>en revisión</small></div>
+            <span class="flecha icono">arrow_forward</span>
+            <div class="estado"><b>Publicado</b><small>sellado, vigente</small></div>
+            <span class="flecha icono">arrow_forward</span>
+            <div class="estado"><b>Archivo</b><small>historial</small></div>
+          </div>
+        </div>
+        <div class="tarjeta-suave">
+          <span class="etiqueta">Lo que ven todos en el visor</span>
+          <div class="visor-mini">
+            <div class="barra">
+              Planos eléctricos · V2
+              <span class="insignia azul"
+                ><span class="icono">approval</span>Pendiente del sello</span
+              >
+              <span class="insignia verde"
+                ><span class="icono">check_circle</span>Electricidad: favorable</span
+              >
+            </div>
+            <div class="lienzo"></div>
+          </div>
+        </div>
+      </div>
+      <div class="reglas">
+        <div class="regla">
+          <span class="ficha-icono gris"><span class="icono">home</span></span>
+          <div>
+            <strong>El propietario ve el sello</strong
+            ><span
+              >Aprobado, en revisión o devuelto. Las revisiones internas y sus anotaciones no le
+              llegan.</span
+            >
+          </div>
+        </div>
+        <div class="regla">
+          <span class="ficha-icono gris"><span class="icono">architecture</span></span>
+          <div>
+            <strong>El arquitecto ve sello y dictamen</strong
+            ><span
+              >Con el comentario de cada revisión, para corregir y subir la versión siguiente.</span
+            >
+          </div>
+        </div>
+        <div class="regla">
+          <span class="ficha-icono azul"><span class="icono">draw</span></span>
+          <div>
+            <strong>Los revisores anotan sobre el plano</strong
+            ><span
+              >Rectángulos y comentarios por versión y página; quedan con esa versión para
+              siempre.</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="info-pie">
+        <span>ADR 0016 · migración 0083 · el propietario ve solo el sello</span
+        ><span>Costasur CDE</span>
+      </div>
+    </section>
+
+    <!-- =========================================================================== 6 -->
+    <section class="info" id="anteproyecto">
+      <div class="info-cabecera">
+        <div>
+          <p class="info-numero">Infografía 6 · Fase preliminar</p>
+          <h1>Del anteproyecto a la Carta de aprobación</h1>
+          <p class="entrada">
+            El Formulario de Entrega se compara en vivo con la normativa del sector. El Comité de
+            Diseño recomienda y el Directorio de Planificación decide. Sin su carta no hay planos
+            técnicos.
+          </p>
+        </div>
+        <div class="marca">
+          <img
+            src="../../web/public/brand/04-costasur-imagotipo-horizontal-color.svg"
+            alt="Costasur"
+          />
+        </div>
+      </div>
+
+      <div class="carril" style="grid-template-columns: 1fr 1.1fr 1fr 1fr">
+        <div class="bloque">
+          <h3>
+            <span class="ficha-icono gris"><span class="icono">verified_user</span></span
+            >Autorización
+          </h3>
+          <ul>
+            <li>
+              El propietario autoriza al profesional: en el CDE, por correo o con carta firmada.
+            </li>
+            <li>Define el alcance y quién somete (máximo dos).</li>
+            <li>Aviso si el correo no coincide con el registrado.</li>
+          </ul>
+          <div class="cuando">
+            <span class="insignia"><span class="icono">home</span>Propietario</span
+            ><span class="insignia azul"><span class="icono">gavel</span>Legal valida</span>
+          </div>
+        </div>
+        <div class="bloque destacado">
+          <h3>
+            <span class="ficha-icono"><span class="icono">calculate</span></span
+            >Formulario de Entrega
+          </h3>
+          <ul>
+            <li>Áreas, alturas, retiros, techos y estacionamientos del 01.01, o leídos del PDF.</li>
+            <li>Takeoff en vivo contra el sector: <b>cumple · aviso · falta dato</b>.</li>
+            <li>El propietario llena sus datos (§2).</li>
+            <li>Siempre obligatorio para cerrar la fase.</li>
+          </ul>
+          <div class="cuando">
+            <span class="insignia"><span class="icono">architecture</span>Arquitecto</span>
+          </div>
+        </div>
+        <div class="bloque">
+          <h3>
+            <span class="ficha-icono"><span class="icono">groups</span></span
+            >Comité de Diseño
+          </h3>
+          <ul>
+            <li>Sesión los martes a las 9:00.</li>
+            <li>
+              Arquitectura y Diseño emite la recomendación: favorable, condicionada o desfavorable.
+            </li>
+            <li>Es una recomendación: el expediente pasa siempre al Directorio.</li>
+          </ul>
+          <div class="cuando">
+            <span class="insignia verde"
+              ><span class="icono">approval</span>Arquitectura y Diseño</span
+            >
+          </div>
+        </div>
+        <div class="bloque oscuro">
+          <h3>
+            <span class="ficha-icono" style="background: rgba(255, 255, 255, 0.12); color: #fff"
+              ><span class="icono">account_balance</span></span
+            >Directorio
+          </h3>
+          <ul>
+            <li>Tercer jueves de cada mes a las 9:00.</li>
+            <li>Aprueba: genera y publica la Carta de aprobación y abre planos técnicos.</li>
+            <li>Devuelve con motivo: vuelve al anteproyecto y otra vez al Comité.</li>
+          </ul>
+          <div class="cuando">
+            <span class="insignia" style="background: rgba(255, 255, 255, 0.12); color: #fff"
+              ><span class="icono">account_balance</span>Administración General</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="reglas">
+        <div class="regla">
+          <span class="ficha-icono ambar"><span class="icono">warning</span></span>
+          <div>
+            <strong>Fuera de norma: avisa y deja someter</strong
+            ><span
+              >Ejemplo: construcción total 47,8 % con un límite de 45 %. La observación viaja al
+              Comité y al Directorio, que deciden.</span
+            >
+          </div>
+        </div>
+        <div class="regla">
+          <span class="ficha-icono" style="background: var(--rojo-suave); color: var(--rojo-tinta)"
+            ><span class="icono">block</span></span
+          >
+          <div>
+            <strong>Incompleto: no se somete</strong
+            ><span
+              >Faltan documentos o datos obligatorios. Es lo único que el sistema frena por sí
+              mismo.</span
+            >
+          </div>
+        </div>
+        <div class="regla">
+          <span class="ficha-icono azul"><span class="icono">schedule</span></span>
+          <div>
+            <strong>Plazos a la vista</strong
+            ><span
+              >Aviso si pasan más de tres semanas desde la entrada al Comité. La agenda de cada
+              responsable se llena sola.</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="ficha">
+        <div>
+          <span class="etiqueta">Ficha de cumplimiento</span
+          ><strong style="font-size: 15px; color: var(--grafito)"
+            >Ejemplo ficticio «Los Limones F-27»</strong
+          >
+        </div>
+        <div>
+          <span>Ocupación</span
+          ><span class="insignia verde"><span class="icono">check_circle</span>Cumple</span>
+        </div>
+        <div>
+          <span>Construcción total</span
+          ><span class="insignia ambar"><span class="icono">warning</span>Aviso</span
+          ><small>47,8 % · máximo 45 %</small>
+        </div>
+        <div>
+          <span>Alturas y NPT</span
+          ><span class="insignia verde"><span class="icono">check_circle</span>Cumple</span>
+        </div>
+        <div>
+          <span>Retiros</span
+          ><span class="insignia verde"><span class="icono">check_circle</span>Cumple</span>
+        </div>
+        <div>
+          <span>Estacionamientos</span
+          ><span class="insignia verde"><span class="icono">check_circle</span>Cumple</span>
+        </div>
+        <div>
+          <span>Documentos y datos</span
+          ><span class="insignia verde"><span class="icono">task_alt</span>Completos</span
+          ><small>se puede someter con el aviso</small>
+        </div>
+      </div>
+      <div class="info-pie">
+        <span
+          >Reglas del sector en la base de conocimiento normativa (kb): 33 sectores, Manual
+          CSD-PLD-POL-01.02</span
+        ><span>Costasur CDE</span>
+      </div>
+    </section>
+
+    <!-- =========================================================================== 7 -->
+    <section class="info" id="obra">
+      <div class="info-cabecera">
+        <div>
+          <p class="info-numero">Infografía 7 · Ejecución</p>
+          <h1>La obra: de la licencia al cierre</h1>
+          <p class="entrada">
+            El CDE no mide el avance de la obra: verifica que se construya lo aprobado y como dice
+            la normativa. Control de Obras, Mensura y Seguridad trabajan sobre el mismo expediente.
+          </p>
+        </div>
+        <div class="marca">
+          <img
+            src="../../web/public/brand/04-costasur-imagotipo-horizontal-color.svg"
+            alt="Costasur"
+          />
+        </div>
+      </div>
+
+      <div class="carril" style="grid-template-columns: 1fr 1fr 1.45fr 1fr">
+        <div class="bloque">
+          <h3>
+            <span class="ficha-icono gris"><span class="icono">contract</span></span
+            >Registro de Obra
+          </h3>
+          <ul>
+            <li>El propietario autoriza a su contratista.</li>
+            <li>El contratista llena el 01.05, sube cronograma y comprobante de la tasa.</li>
+            <li>
+              <b>Doble aceptación:</b> propietario y contratista. Si un dato cambia, se acepta de
+              nuevo.
+            </li>
+          </ul>
+          <div class="cuando">
+            <span class="insignia"><span class="icono">engineering</span>Contratista</span
+            ><span class="insignia"><span class="icono">home</span>Propietario</span>
+          </div>
+        </div>
+        <div class="bloque destacado">
+          <h3>
+            <span class="ficha-icono"><span class="icono">badge</span></span
+            >Licencia de inicio
+          </h3>
+          <ul>
+            <li>
+              Control de Obras registra la no objeción, la reunión en sitio y la inducción si el
+              contratista es nuevo.
+            </li>
+            <li>Licencia a 12 meses; mantenimiento y demolición 3, paisajismo 6.</li>
+          </ul>
+          <div class="cuando">
+            <span class="insignia ambar"
+              ><span class="icono">fact_check</span>Control de Obras</span
+            >
+          </div>
+        </div>
+        <div class="bloque">
+          <h3>
+            <span class="ficha-icono azul"><span class="icono">construction</span></span
+            >Obra activa
+          </h3>
+          <ul>
+            <li>
+              <b>Mensura:</b> límites y NPT, zapata, excavación, losas, techo y acceso vehicular,
+              pedidos con 10 días hábiles.
+            </li>
+            <li>
+              <b>Vigencia:</b> avisos a 60, 30 y 15 días; la prórroga la decide el Directorio.
+            </li>
+            <li>
+              <b>Modificaciones:</b> nuevas versiones de planos con dictamen y sello, sin detener la
+              obra.
+            </li>
+            <li>
+              <b>Sanciones:</b> 38 infracciones del catálogo, reincidencia ×2 y 5 días hábiles.
+              Montos de referencia.
+            </li>
+            <li><b>Alcance:</b> si un mantenimiento crece, se paraliza y pasa a trámite mayor.</li>
+          </ul>
+          <div class="cuando">
+            <span class="insignia ambar"><span class="icono">fact_check</span>Control de Obras</span
+            ><span class="insignia ambar"><span class="icono">straighten</span>Mensura</span
+            ><span class="insignia ambar"><span class="icono">shield</span>Seguridad</span>
+          </div>
+        </div>
+        <div class="bloque oscuro">
+          <h3>
+            <span class="ficha-icono" style="background: rgba(255, 255, 255, 0.12); color: #fff"
+              ><span class="icono">task_alt</span></span
+            >Cierre y archivo
+          </h3>
+          <ul>
+            <li>Acta de terminación y planos as built.</li>
+            <li>Inspección de retiro de escombros.</li>
+            <li>Puntos de Mensura verificados y sin modificaciones abiertas.</li>
+            <li>
+              El expediente se archiva; el solar pasa a <b>villa</b> en el historial del activo.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="reglas">
+        <div class="regla">
+          <span class="ficha-icono azul"><span class="icono">notifications</span></span>
+          <div>
+            <strong>Revisión diaria automática</strong
+            ><span
+              >Marca licencias vencidas, avisa a propietario, contratista y Control de Obras, y
+              propone el cambio de estatus.</span
+            >
+          </div>
+        </div>
+        <div class="regla">
+          <span class="ficha-icono gris"><span class="icono">swap_horiz</span></span>
+          <div>
+            <strong>El estatus nunca cambia solo</strong
+            ><span
+              >12 meses sin prórroga o 5 años desde la compra generan una propuesta; Control de
+              Obras acepta o descarta.</span
+            >
+          </div>
+        </div>
+        <div class="regla">
+          <span class="ficha-icono"><span class="icono">verified</span></span>
+          <div>
+            <strong>En obra vale lo aprobado</strong
+            ><span
+              >Una versión en revisión no sustituye al plano sellado hasta que se aprueba.</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="vigencia">
+        <span class="etiqueta">Vigencia de la licencia de una obra mayor</span>
+        <svg
+          viewBox="0 0 1404 92"
+          width="1404"
+          height="92"
+          role="img"
+          aria-label="Licencia de 12 meses con avisos a 60, 30 y 15 días y prórroga"
+        >
+          <rect x="0" y="40" width="1080" height="12" rx="6" fill="#e8f5ec" stroke="#bfe2ca" />
+          <rect
+            x="1086"
+            y="40"
+            width="318"
+            height="12"
+            rx="6"
+            fill="#e6f3fb"
+            stroke="#bfdcef"
+            stroke-dasharray="4 4"
+          />
+          <text x="0" y="28" style="font-size: 13.5px; font-weight: 600; fill: #006b21">
+            Emisión · 12 meses
+          </text>
+          <g style="font-size: 13px; font-weight: 500; fill: #a15c07">
+            <line x1="900" y1="34" x2="900" y2="58" stroke="#a15c07" stroke-width="2" />
+            <text x="900" y="78" text-anchor="middle">aviso 60 días</text>
+            <line x1="990" y1="34" x2="990" y2="58" stroke="#a15c07" stroke-width="2" />
+            <text x="990" y="78" text-anchor="middle">30</text>
+            <line x1="1035" y1="34" x2="1035" y2="58" stroke="#a15c07" stroke-width="2" />
+            <text x="1035" y="78" text-anchor="middle">15</text>
+          </g>
+          <circle cx="1080" cy="46" r="7" fill="#fff" stroke="#b42318" stroke-width="3" />
+          <text
+            x="1080"
+            y="28"
+            text-anchor="middle"
+            style="font-size: 13.5px; font-weight: 600; fill: #b42318"
+          >
+            Vence
+          </text>
+          <text
+            x="1404"
+            y="28"
+            text-anchor="end"
+            style="font-size: 13.5px; font-weight: 600; fill: #0a6aa3"
+          >
+            Prórroga: hasta 12 meses más
+          </text>
+          <text x="1404" y="78" text-anchor="end" style="font-size: 13px; fill: #64748b">
+            se pide antes de vencer; decide el Directorio
+          </text>
+        </svg>
+      </div>
+      <div class="info-pie">
+        <span>R3 y R4 del plan de reorientación · Registro de Obra 01.05 · Manual §6</span
+        ><span>Costasur CDE</span>
+      </div>
+    </section>
+
+    <!-- =========================================================================== 8 -->
+    <section class="info" id="arquitectura">
+      <div class="info-cabecera">
+        <div>
+          <p class="info-numero">Infografía 8 · Cómo está construido</p>
+          <h1>Tres capas, una sola verdad</h1>
+          <p class="entrada">
+            La web muestra, la API traduce y la base de datos decide. Por eso las reglas valen igual
+            desde cualquier pantalla, desde la API o desde un asistente de IA.
+          </p>
+        </div>
+        <div class="marca">
+          <img
+            src="../../web/public/brand/04-costasur-imagotipo-horizontal-color.svg"
+            alt="Costasur"
+          />
+        </div>
+      </div>
+
+      <div class="pila">
+        <div class="niveles">
+          <div class="nivel">
+            <span class="ficha-icono azul"><span class="icono">web</span></span>
+            <div>
+              <h3>Web · lo que ve cada perfil</h3>
+              <p>
+                Rutas por área, visor de PDF, DWG e IFC, gráficos sin datos financieros. Accesible
+                (axe) y en español.
+              </p>
+              <div class="chips">
+                <span class="chip">React 19</span><span class="chip">Vite</span
+                ><span class="chip">Tailwind</span><span class="chip">TanStack Query</span
+                ><span class="chip">ECharts</span>
+              </div>
+            </div>
+          </div>
+          <span class="conector icono">south</span>
+          <div class="nivel">
+            <span class="ficha-icono gris"><span class="icono">swap_vert</span></span>
+            <div>
+              <h3>API · una transacción por petición</h3>
+              <p>
+                Valida cada entrada, identifica a la persona y fija su identidad en la base de
+                datos. Cabeceras de seguridad, límites de tasa y registros sin datos personales.
+              </p>
+              <div class="chips">
+                <span class="chip">Node</span><span class="chip">Fastify</span
+                ><span class="chip">zod</span><span class="chip">CSP</span>
+              </div>
+            </div>
+          </div>
+          <span class="conector icono">south</span>
+          <div class="nivel bd">
+            <span class="ficha-icono" style="background: rgba(255, 255, 255, 0.12); color: #fff"
+              ><span class="icono">database</span></span
+            >
+            <div>
+              <h3>Base de datos · donde viven las reglas</h3>
+              <p>
+                Seguridad por fila para cada rol, funciones que controlan cada fase, disparadores de
+                auditoría y avisos, y la normativa de Costasur como datos consultables.
+              </p>
+              <div class="chips">
+                <span class="chip">PostgreSQL 17</span><span class="chip">RLS</span
+                ><span class="chip">funciones app.*</span><span class="chip">kb normativa</span
+                ><span class="chip">83 migraciones</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lateral">
+          <div class="tarjeta actor">
+            <span class="ficha-icono gris"><span class="icono">folder_zip</span></span>
+            <div>
+              <h3>Almacenamiento</h3>
+              <p>
+                Originales intactos con su sha256 y derivados para el visor (DXF, GLB), detrás de un
+                adaptador.
+              </p>
+            </div>
+          </div>
+          <div class="tarjeta actor">
+            <span class="ficha-icono gris"><span class="icono">view_in_ar</span></span>
+            <div>
+              <h3>Conversión de planos y modelos</h3>
+              <p>LibreDWG pasa DWG a DXF; IfcOpenShell pasa IFC a 3D y datos de elementos.</p>
+            </div>
+          </div>
+          <div class="tarjeta actor">
+            <span class="ficha-icono"><span class="icono">auto_awesome</span></span>
+            <div>
+              <h3>Asistentes de IA por rol</h3>
+              <p>
+                Cada perfil ve solo lo suyo; las respuestas citan la normativa. Nunca someten ni
+                deciden.
+              </p>
+            </div>
+          </div>
+          <div class="tarjeta actor">
+            <span class="ficha-icono azul"><span class="icono">verified</span></span>
+            <div>
+              <h3>Calidad comprobada</h3>
+              <p>
+                Pruebas de base de datos, API, web y de extremo a extremo con Playwright; CI con
+                gitleaks y Semgrep.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="viaje pasos">
+        <div class="paso">
+          <span class="n">CLIC</span>
+          <h3>«Aprobar» en el visor</h3>
+          <p>Arquitectura sella el plano eléctrico.</p>
+        </div>
+        <div class="paso">
+          <span class="n">API</span>
+          <h3>Valida y fija la identidad</h3>
+          <p>Revisa la petición; la persona queda en la transacción.</p>
+        </div>
+        <div class="paso">
+          <span class="n">REGLA</span>
+          <h3>La base de datos decide</h3>
+          <p>¿Hay dictamen favorable de Electricidad sobre esta versión?</p>
+        </div>
+        <div class="paso sello">
+          <span class="n">REGISTRO</span>
+          <h3>Audita y avisa</h3>
+          <p>Evento, auditoría y notificaciones por disparadores.</p>
+        </div>
+        <div class="paso">
+          <span class="n">PANTALLA</span>
+          <h3>Todos ven lo mismo</h3>
+          <p>El sello cambia en la hoja, la lista y el visor.</p>
+        </div>
+      </div>
+      <div class="info-pie">
+        <span
+          >ADR 0001 (reglas en la BD) · 0002 (identidad) · 0003 (almacenamiento) · 0007 (seguridad)
+          · 0013 (IA) · 0014 (visor)</span
+        ><span>Costasur CDE</span>
+      </div>
+    </section>
+
+    <script>
+      // ---- Infografía 2: estaciones del recorrido -------------------------------------
+      const FASES = [
+        {
+          n: "01",
+          fase: "Autorización",
+          quien: "Propietario · Legal",
+          que: ["Autoriza a quien", "tramita"],
+          vias: ["m", "p", "r"],
+        },
+        {
+          n: "02",
+          fase: "Anteproyecto",
+          quien: "Arquitecto",
+          que: ["Formulario de", "Entrega y takeoff"],
+          vias: ["m"],
+        },
+        {
+          n: "03",
+          fase: "Comité de Diseño",
+          quien: "Arquitectura y Diseño",
+          que: ["Recomienda los", "martes 9:00"],
+          vias: ["m"],
+        },
+        {
+          n: "04",
+          fase: "Directorio",
+          quien: "Administración General",
+          que: ["Decide y emite la", "Carta de aprobación"],
+          vias: ["m"],
+        },
+        {
+          n: "05",
+          fase: "Planos técnicos",
+          quien: "Disciplinas · Arquitectura",
+          que: ["Dictamen y sello", "de cada plano"],
+          vias: ["m", "p"],
+        },
+        {
+          n: "06",
+          fase: "Inicio de obra",
+          quien: "Contratista · Control",
+          que: ["Registro de Obra", "y licencia"],
+          vias: ["m", "p", "r"],
+        },
+        {
+          n: "07",
+          fase: "Obra activa",
+          quien: "Control · Mensura",
+          que: ["Inspecciones, puntos", "de control, sanciones"],
+          vias: ["m", "p", "r"],
+        },
+        {
+          n: "08",
+          fase: "Cierre",
+          quien: "Contratista · Control",
+          que: ["Acta, as built", "y escombros"],
+          vias: ["m", "p", "r"],
+        },
+        {
+          n: "09",
+          fase: "Archivo",
+          quien: "Automático",
+          que: ["Historial del activo;", "solar → villa"],
+          vias: ["m", "p", "r"],
+        },
+      ];
+      const Y = { m: 130, p: 160, r: 190 };
+      const COLOR = { m: "#008729", p: "#0189d3", r: "#94a3b8" };
+      const svgNS = "http://www.w3.org/2000/svg";
+      const g = document.getElementById("estaciones");
+      const el = (tag, attrs, text) => {
+        const node = document.createElementNS(svgNS, tag);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+        if (text) node.textContent = text;
+        g.appendChild(node);
+        return node;
+      };
+      FASES.forEach((f, i) => {
+        const x = 80 + i * 162;
+        // cápsula de la estación sobre los carriles que paran en ella
+        el("rect", {
+          x: x - 17,
+          y: 112,
+          width: 34,
+          height: 96,
+          rx: 17,
+          fill: "#fff",
+          stroke: "#e2e8f0",
+          "stroke-width": 1.5,
+        });
+        for (const v of ["m", "p", "r"]) {
+          const para = f.vias.includes(v);
+          el("circle", {
+            cx: x,
+            cy: Y[v],
+            r: para ? 8 : 4,
+            fill: para ? "#fff" : "#e2e8f0",
+            stroke: para ? COLOR[v] : "none",
+            "stroke-width": 4,
+          });
+        }
+        el("text", { x, y: 70, "text-anchor": "middle", class: "t-n" }, f.n);
+        el("text", { x, y: 96, "text-anchor": "middle", class: "t-fase" }, f.fase);
+        el("line", {
+          x1: x,
+          y1: 214,
+          x2: x,
+          y2: 262,
+          stroke: "#e2e8f0",
+          "stroke-width": 1.5,
+          "stroke-dasharray": "3 4",
+        });
+        el("text", { x, y: 290, "text-anchor": "middle", class: "t-quien" }, f.quien);
+        el("text", { x, y: 316, "text-anchor": "middle", class: "t-que" }, f.que[0]);
+        el("text", { x, y: 336, "text-anchor": "middle", class: "t-que" }, f.que[1]);
+      });
+      // Notas de control (gates) bajo las estaciones
+      const GATES = [
+        { i: 1, t: ["Sin Formulario", "no cierra"] },
+        { i: 3, t: ["Sin Carta", "no hay planos"] },
+        { i: 4, t: ["Sin dictamen", "no hay sello"] },
+        { i: 5, t: ["Sin doble aceptación", "no hay licencia"] },
+        { i: 7, t: ["Sin Mensura", "verificada no cierra"] },
+      ];
+      GATES.forEach(({ i, t }) => {
+        const x = 80 + i * 162;
+        el("rect", { x: x - 74, y: 362, width: 148, height: 62, rx: 14, fill: "#fdf3e1" });
+        el(
+          "text",
+          {
+            x,
+            y: 384,
+            "text-anchor": "middle",
+            style: "font-family:'Material Symbols Rounded';font-size:16px;fill:#a15c07",
+          },
+          "lock",
+        );
+        el(
+          "text",
+          {
+            x,
+            y: 401,
+            "text-anchor": "middle",
+            style: "font-size:13px;font-weight:600;fill:#a15c07",
+          },
+          t[0],
+        );
+        el(
+          "text",
+          {
+            x,
+            y: 417,
+            "text-anchor": "middle",
+            style: "font-size:13px;font-weight:500;fill:#a15c07",
+          },
+          t[1],
+        );
+      });
+      // Modificación: lazo de obra activa a planos técnicos
+      const xPT = 80 + 4 * 162,
+        xOA = 80 + 6 * 162;
+      el("path", {
+        d: `M ${xOA} 450 C ${xOA} 510, ${xPT} 510, ${xPT} 450`,
+        fill: "none",
+        stroke: "#0189d3",
+        "stroke-width": 2,
+        "stroke-dasharray": "5 6",
+      });
+      el(
+        "text",
+        {
+          x: (xPT + xOA) / 2,
+          y: 532,
+          "text-anchor": "middle",
+          style: "font-size:14px;font-weight:500;fill:#0a6aa3",
+        },
+        "Modificación con obra iniciada: nuevas versiones con dictamen y sello, sin parar la obra",
+      );
+      // Devolución del Directorio
+      const xAP = 80 + 1 * 162,
+        xDP = 80 + 3 * 162;
+      el("path", {
+        d: `M ${xDP} 450 C ${xDP} 500, ${xAP} 500, ${xAP} 450`,
+        fill: "none",
+        stroke: "#b42318",
+        "stroke-width": 2,
+        "stroke-dasharray": "5 6",
+      });
+      el(
+        "text",
+        {
+          x: (xAP + xDP) / 2,
+          y: 520,
+          "text-anchor": "middle",
+          style: "font-size:14px;font-weight:500;fill:#b42318",
+        },
+        "Devuelto: vuelve a anteproyecto",
+      );
+
+      // ---- Infografía 4: matriz de responsabilidades -----------------------------------
+      const COLS = [
+        "Autorización",
+        "Ante-\nproyecto",
+        "Comité\nde Diseño",
+        "Directorio",
+        "Planos\ntécnicos",
+        "Inicio\nde obra",
+        "Obra\nactiva",
+        "Cierre",
+      ];
+      const I = { d: "check", r: "rate_review", h: "edit", c: "visibility" };
+      const FILAS = [
+        ["Externos"],
+        ["Propietario", "h", "h", "c", "c", "h", "h", "c", "c"],
+        ["Arquitecto", "c", "h", "c", "c", "h", "", "h", "h"],
+        ["Contratista", "", "", "", "", "", "h", "h", "h"],
+        ["Planificación y Diseño"],
+        ["Arquitectura y Diseño", "d", "r", "d", "c", "d", "", "d", ""],
+        ["Electricidad", "", "", "", "", "r", "", "r", ""],
+        ["Hidrosanitaria", "", "", "", "", "r", "", "r", ""],
+        ["Paisajismo", "", "", "", "", "r", "", "r", ""],
+        ["Legal", "r", "c", "", "", "c", "c", "", ""],
+        ["Inspección en campo"],
+        ["Control de Obras", "", "", "", "", "c", "d", "d", "d"],
+        ["Mensura", "", "r", "", "", "", "c", "r", "r"],
+        ["Seguridad", "", "", "", "", "", "c", "r", ""],
+        ["Dirección"],
+        ["Administración General", "c", "c", "c", "d", "c", "c", "d", "c"],
+      ];
+      const tabla = document.getElementById("tabla-matriz");
+      const cab = tabla.insertRow();
+      cab.appendChild(Object.assign(document.createElement("th"), { textContent: "" }));
+      COLS.forEach((c) => {
+        const th = document.createElement("th");
+        th.innerHTML = c.replace("\n", "<br>");
+        cab.appendChild(th);
+      });
+      FILAS.forEach((fila) => {
+        const tr = tabla.insertRow();
+        if (fila.length === 1) {
+          tr.className = "grupo";
+          const td = tr.insertCell();
+          td.colSpan = COLS.length + 1;
+          td.textContent = fila[0];
+          return;
+        }
+        tr.insertCell().textContent = fila[0];
+        fila.slice(1).forEach((k) => {
+          const td = tr.insertCell();
+          if (k) td.innerHTML = `<i class="m ${k}"><span class="icono">${I[k]}</span></i>`;
+        });
+      });
+    </script>
+  </body>
+</html>

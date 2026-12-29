@@ -1,0 +1,22 @@
+{
+  "umbral_coherencia_programa_pct": 10,
+  "permisos_institucionales": [
+    {
+      "clave": "mivhed",
+      "nombre": "Licencia de construcción",
+      "institucion": "Ministerio de Vivienda, Hábitat y Edificaciones (MIVHED)"
+    },
+    {
+      "clave": "ayuntamiento",
+      "nombre": "No objeción de uso de suelo",
+      "institucion": "Ayuntamiento de La Romana"
+    },
+    {
+      "clave": "medio_ambiente",
+      "nombre": "Autorización ambiental",
+      "institucion": "Ministerio de Medio Ambiente y Recursos Naturales",
+      "nota": "Solo si el proyecto la requiere"
+    }
+  ],
+  "estado": "provisional y ajustable: umbral propuesto por el CDE y lista de permisos a validar con Costasur"
+}

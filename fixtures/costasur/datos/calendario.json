@@ -1,0 +1,22 @@
+{
+  "comite_diseno": {
+    "frecuencia": "semanal",
+    "dia": "martes",
+    "hora": "09:00",
+    "estado": "provisional y ajustable"
+  },
+  "directorio_planificacion": {
+    "frecuencia": "mensual",
+    "regla": "tercer jueves del mes",
+    "hora": "09:00",
+    "estado": "provisional y ajustable"
+  },
+  "mensura_antelacion_dias_habiles": 10,
+  "licencia_vigencia_meses": 12,
+  "alertas_vencimiento_dias": [60, 30, 15],
+  "plazos_dias_habiles": {
+    "revision_documental": 10,
+    "inspeccion": 10,
+    "solicitud_contratista": 5
+  }
+}

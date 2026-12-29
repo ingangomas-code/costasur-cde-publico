@@ -1,0 +1,49 @@
+{
+  "puntos": [
+    {
+      "clave": "limites_npt",
+      "nombre": "Replanteo de límites del solar y cota de NPT",
+      "fuente": "Manual §6.1",
+      "tipos": ["obra_nueva", "remodelacion", "anexo"]
+    },
+    {
+      "clave": "zapata_cal",
+      "nombre": "Replanteo en cal de zapata (con vuelos y aleros)",
+      "fuente": "Manual §6.2; Conv. §6.3",
+      "tipos": ["obra_nueva", "remodelacion", "anexo"]
+    },
+    {
+      "clave": "excavacion_relleno",
+      "nombre": "Verificación de excavaciones y rellenos",
+      "fuente": "Manual §6.3",
+      "tipos": ["obra_nueva", "remodelacion", "anexo"]
+    },
+    {
+      "clave": "losas",
+      "nombre": "Vaciado de losas y entrepisos",
+      "fuente": "Conv. §6.3",
+      "tipos": ["obra_nueva", "remodelacion", "anexo"]
+    },
+    {
+      "clave": "techo",
+      "nombre": "Vaciado de techo",
+      "fuente": "Conv. §6.3",
+      "tipos": ["obra_nueva", "remodelacion", "anexo"]
+    },
+    {
+      "clave": "niveles",
+      "nombre": "Verificación de niveles: piso, entrepiso y cumbrera de losa final",
+      "fuente": "Manual §6.4",
+      "tipos": ["obra_nueva", "remodelacion", "anexo"]
+    },
+    {
+      "clave": "acceso_vehicular",
+      "nombre": "Replanteo y validación de niveles del acceso vehicular",
+      "fuente": "Manual §5.3",
+      "aparte": true,
+      "tipos": ["obra_nueva"]
+    }
+  ],
+  "fuente_lista": "I9 (decisiones_normativas.json): unir Manual §6 y Conv. §6.3",
+  "estado": "Lista decidida (I9). Los tipos de trámite a los que aplica cada punto son provisionales, a validar con Costasur."
+}

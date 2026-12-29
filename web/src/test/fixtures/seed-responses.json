@@ -1,0 +1,993 @@
+{
+  "personas": {
+    "personas": [
+      {
+        "id": "a0000000-0000-4000-8000-000000000001",
+        "email": "admin.demo@costasur.com",
+        "roles": ["admin_general"],
+        "display_name": "Administrador General Demo"
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000004",
+        "email": "architect.demo@costasur.com",
+        "roles": ["arquitecto"],
+        "display_name": "Arquitecto Demo"
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000005",
+        "email": "contractor.demo@costasur.com",
+        "roles": ["contratista"],
+        "display_name": "Contratista Demo"
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000007",
+        "email": "control.demo@costasur.com",
+        "roles": ["control_obras"],
+        "display_name": "Control de Obras Demo"
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000009",
+        "email": "electrica.demo@costasur.com",
+        "roles": ["electrica"],
+        "display_name": "Electricidad Demo"
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000002",
+        "email": "gobernanza@costasur.com",
+        "roles": ["gobernanza"],
+        "display_name": "Gobernanza Demo"
+      },
+      {
+        "id": "a0000000-0000-4000-8000-00000000000a",
+        "email": "hidrosanitaria.demo@costasur.com",
+        "roles": ["hidrosanitaria"],
+        "display_name": "Hidrosanitaria Demo"
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000008",
+        "email": "legal.demo@costasur.com",
+        "roles": ["legal"],
+        "display_name": "Legal Demo"
+      },
+      {
+        "id": "a0000000-0000-4000-8000-00000000000c",
+        "email": "mensura.demo@costasur.com",
+        "roles": ["mensura"],
+        "display_name": "Mensura Demo"
+      },
+      {
+        "id": "a0000000-0000-4000-8000-00000000000b",
+        "email": "paisajismo.demo@costasur.com",
+        "roles": ["paisajismo"],
+        "display_name": "Paisajismo Demo"
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000003",
+        "email": "owner.demo@costasur.com",
+        "roles": ["propietario"],
+        "display_name": "Propietario Demo"
+      },
+      {
+        "id": "a0000000-0000-4000-8000-000000000006",
+        "email": "review.demo@costasur.com",
+        "roles": ["revision_tecnica"],
+        "display_name": "Revisión Técnica Demo"
+      },
+      {
+        "id": "a0000000-0000-4000-8000-00000000000d",
+        "email": "seguridad.demo@costasur.com",
+        "roles": ["seguridad"],
+        "display_name": "Seguridad Demo"
+      }
+    ]
+  },
+  "ownerProperties": {
+    "properties": [
+      {
+        "id": "3942080e-35e0-44c6-a047-1fcf71295364",
+        "property_code": "DEMO-LOTE-006",
+        "property_type": "solar",
+        "build_status": "solar",
+        "name": "Solar Riomar #56 (demo)",
+        "address": "Sector de expansión Norte, Costasur",
+        "sector": "Expansión Norte",
+        "owner_user_id": "a0000000-0000-4000-8000-000000000003",
+        "area_m2": null,
+        "latitude": "18.5472100",
+        "longitude": "-68.3576200",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": []
+      },
+      {
+        "id": "8afaea1e-bfb7-4d2b-b567-1fd269624363",
+        "property_code": "DEMO-LOTE-008",
+        "property_type": "solar",
+        "build_status": "solar",
+        "name": "Solar Vista Chavon #58 (demo)",
+        "address": "Sector de expansión Este, Costasur",
+        "sector": "Expansión Este",
+        "owner_user_id": "a0000000-0000-4000-8000-000000000003",
+        "area_m2": null,
+        "latitude": "18.5457600",
+        "longitude": "-68.3534400",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": []
+      },
+      {
+        "id": "1aff18ef-106d-4af3-a42d-6d2eb688b78b",
+        "property_code": "DEMO-VILLA-001",
+        "property_type": "solar",
+        "build_status": "villa",
+        "name": "Villa Punta Aguila I #51 (demo)",
+        "address": "Sector Punta Águila, Costasur",
+        "sector": "Punta Águila",
+        "owner_user_id": "a0000000-0000-4000-8000-000000000003",
+        "area_m2": null,
+        "latitude": "18.5402100",
+        "longitude": "-68.3654100",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": [
+          {
+            "id": "b0000000-0000-4000-8000-000000000001",
+            "phase": "obra_activa",
+            "title": "Punta Aguila I #51 (demo) — Expediente Integral",
+            "project_code": "CDE-DEMO-001",
+            "progress_percent": 38,
+            "operational_status": "obra_activa"
+          }
+        ]
+      },
+      {
+        "id": "8980012d-d4d3-43a9-81a9-6ddc01e16369",
+        "property_code": "DEMO-VILLA-004",
+        "property_type": "solar",
+        "build_status": "villa",
+        "name": "Villa Las Palmas #54 (demo)",
+        "address": "Sector Las Palmas, Costasur",
+        "sector": "Las Palmas",
+        "owner_user_id": "a0000000-0000-4000-8000-000000000003",
+        "area_m2": null,
+        "latitude": "18.5440300",
+        "longitude": "-68.3702500",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": [
+          {
+            "id": "b0000000-0000-4000-8000-000000000002",
+            "phase": "planos_tecnicos",
+            "title": "Las Palmas #54 (demo) — Ampliación: terraza y piscina",
+            "project_code": "CDE-DEMO-002",
+            "progress_percent": 0,
+            "operational_status": "en_revision"
+          }
+        ]
+      },
+      {
+        "id": "5512ab69-88ea-4c38-8ac8-ba1f02c200ed",
+        "property_code": "DEMO-VILLA-005",
+        "property_type": "solar",
+        "build_status": "villa",
+        "name": "Villa Dye Fore #55 (demo)",
+        "address": "Sector El Golf, Costasur",
+        "sector": "El Golf",
+        "owner_user_id": "a0000000-0000-4000-8000-000000000003",
+        "area_m2": null,
+        "latitude": "18.5369400",
+        "longitude": "-68.3608400",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": []
+      }
+    ],
+    "nextCursor": null
+  },
+  "ownerProject": {
+    "project": {
+      "id": "b0000000-0000-4000-8000-000000000001",
+      "property_id": "1aff18ef-106d-4af3-a42d-6d2eb688b78b",
+      "project_code": "CDE-DEMO-001",
+      "title": "Punta Aguila I #51 (demo) — Expediente Integral",
+      "project_type": "obra_nueva",
+      "phase": "obra_activa",
+      "cde_status": "shared",
+      "operational_status": "obra_activa",
+      "progress_percent": "38.00",
+      "created_by": "a0000000-0000-4000-8000-000000000001",
+      "start_date": "2026-06-15",
+      "target_end_date": "2027-04-30",
+      "created_at": "2026-11-14T23:55:35.219Z",
+      "updated_at": "2026-11-14T23:55:35.219Z",
+      "property": {
+        "id": "1aff18ef-106d-4af3-a42d-6d2eb688b78b",
+        "name": "Villa Punta Aguila I #51 (demo)",
+        "sector": "Punta Águila",
+        "status": "active",
+        "address": "Sector Punta Águila, Costasur",
+        "owner_user_id": "a0000000-0000-4000-8000-000000000003",
+        "property_code": "DEMO-VILLA-001",
+        "property_type": "solar",
+        "build_status": "villa"
+      },
+      "members": [
+        {
+          "id": "0b4c7e78-3e85-4a9f-8115-8e68726fe8a7",
+          "email": "architect.demo@costasur.com",
+          "status": "active",
+          "user_id": "a0000000-0000-4000-8000-000000000004",
+          "created_at": "2026-11-14T23:55:35.219764+00:00",
+          "display_name": "Arquitecto Demo",
+          "department_id": null,
+          "department_name": null,
+          "department_slug": null,
+          "membership_role": "arquitecto"
+        },
+        {
+          "id": "1d3b9b0e-05ba-42f7-bd51-f52887db4d41",
+          "email": "electrica.demo@costasur.com",
+          "status": "active",
+          "user_id": "a0000000-0000-4000-8000-000000000009",
+          "created_at": "2026-11-14T23:55:35.219764+00:00",
+          "display_name": "Electricidad Demo",
+          "department_id": "c060610d-66bb-479d-9533-a70e0aa94c3b",
+          "department_name": "Electricidad",
+          "department_slug": "electrica",
+          "membership_role": "revisor"
+        },
+        {
+          "id": "1d6beb2c-6090-4dd4-b1a5-5321b85439ed",
+          "email": "review.demo@costasur.com",
+          "status": "active",
+          "user_id": "a0000000-0000-4000-8000-000000000006",
+          "created_at": "2026-11-14T23:55:35.219764+00:00",
+          "display_name": "Revisión Técnica Demo",
+          "department_id": "1cd414b8-0913-4a7a-b93a-2f87b35a5cb5",
+          "department_name": "Arquitectura y Diseño",
+          "department_slug": "arquitectura",
+          "membership_role": "revisor"
+        },
+        {
+          "id": "4ffd0e18-7eb8-457f-9e7f-b9ffb3e48ad1",
+          "email": "mensura.demo@costasur.com",
+          "status": "active",
+          "user_id": "a0000000-0000-4000-8000-00000000000c",
+          "created_at": "2026-11-14T23:55:35.219764+00:00",
+          "display_name": "Mensura Demo",
+          "department_id": "4704b39d-98ad-4012-a17d-c705a9c268c6",
+          "department_name": "Mensura",
+          "department_slug": "mensura",
+          "membership_role": "revisor"
+        },
+        {
+          "id": "6b4ac048-597c-4f08-a5dc-5d95c561fe2a",
+          "email": "control.demo@costasur.com",
+          "status": "active",
+          "user_id": "a0000000-0000-4000-8000-000000000007",
+          "created_at": "2026-11-14T23:55:35.219764+00:00",
+          "display_name": "Control de Obras Demo",
+          "department_id": "ae5aa2f7-b1ff-42d6-bd9f-f9e28bb34c14",
+          "department_name": "Control de Obras",
+          "department_slug": "control_obras",
+          "membership_role": "control_obras"
+        },
+        {
+          "id": "80b0c3b1-c9ef-4f06-88a8-504dbf36c800",
+          "email": "seguridad.demo@costasur.com",
+          "status": "active",
+          "user_id": "a0000000-0000-4000-8000-00000000000d",
+          "created_at": "2026-11-14T23:55:35.219764+00:00",
+          "display_name": "Seguridad Demo",
+          "department_id": "d9975c00-154a-49b5-989f-c021e57b87b7",
+          "department_name": "Seguridad y Guardianes",
+          "department_slug": "seguridad",
+          "membership_role": "revisor"
+        },
+        {
+          "id": "8f0c1077-5bef-49a7-8e78-c5bd9ff07e6a",
+          "email": "owner.demo@costasur.com",
+          "status": "active",
+          "user_id": "a0000000-0000-4000-8000-000000000003",
+          "created_at": "2026-11-14T23:55:35.219764+00:00",
+          "display_name": "Propietario Demo",
+          "department_id": null,
+          "department_name": null,
+          "department_slug": null,
+          "membership_role": "propietario"
+        },
+        {
+          "id": "8fed7332-edbb-4933-ad91-50bab8325e3a",
+          "email": "legal.demo@costasur.com",
+          "status": "active",
+          "user_id": "a0000000-0000-4000-8000-000000000008",
+          "created_at": "2026-11-14T23:55:35.219764+00:00",
+          "display_name": "Legal Demo",
+          "department_id": "5f891e2c-5543-45a8-8cd9-e160a5a9a725",
+          "department_name": "Legal",
+          "department_slug": "legal",
+          "membership_role": "revisor"
+        },
+        {
+          "id": "9e7d4a71-5ac8-40e4-aede-703132aaf423",
+          "email": "contractor.demo@costasur.com",
+          "status": "active",
+          "user_id": "a0000000-0000-4000-8000-000000000005",
+          "created_at": "2026-11-14T23:55:35.219764+00:00",
+          "display_name": "Contratista Demo",
+          "department_id": null,
+          "department_name": null,
+          "department_slug": null,
+          "membership_role": "contratista"
+        },
+        {
+          "id": "b1b1eea4-c6bf-476e-985b-778d670894e3",
+          "email": "paisajismo.demo@costasur.com",
+          "status": "active",
+          "user_id": "a0000000-0000-4000-8000-00000000000b",
+          "created_at": "2026-11-14T23:55:35.219764+00:00",
+          "display_name": "Paisajismo Demo",
+          "department_id": "ffd92ad8-659c-4a55-b1cf-e4464ccd1e37",
+          "department_name": "Paisajismo",
+          "department_slug": "paisajismo",
+          "membership_role": "revisor"
+        },
+        {
+          "id": "b996b9da-da59-4fa4-a93d-c32ccf5d67de",
+          "email": "hidrosanitaria.demo@costasur.com",
+          "status": "active",
+          "user_id": "a0000000-0000-4000-8000-00000000000a",
+          "created_at": "2026-11-14T23:55:35.219764+00:00",
+          "display_name": "Hidrosanitaria Demo",
+          "department_id": "f73d99fb-6c7b-4016-941b-baa41e42c65d",
+          "department_name": "Hidrosanitaria",
+          "department_slug": "hidrosanitaria",
+          "membership_role": "revisor"
+        }
+      ],
+      "summary": {
+        "reviews": 0,
+        "documents": 4,
+        "open_incidents": 0,
+        "active_licenses": 1,
+        "logbook_entries": 0,
+        "open_inspections": 0,
+        "pending_requests": 0
+      }
+    }
+  },
+  "ownerDocuments": {
+    "documents": [
+      {
+        "id": "c0000000-0000-4000-8000-000000000106",
+        "title": "Reporte de avance — septiembre",
+        "category": "reporte",
+        "cde_state": "shared",
+        "created_at": "2026-11-14T23:55:35.266208+00:00",
+        "created_by": "a0000000-0000-4000-8000-000000000005",
+        "project_id": "b0000000-0000-4000-8000-000000000001",
+        "updated_at": "2026-11-14T23:55:35.266208+00:00",
+        "description": "Estructura de primer nivel terminada.",
+        "current_version": null,
+        "visible_to_owner": true,
+        "current_version_id": "d0000000-0000-4000-8000-000000010601"
+      },
+      {
+        "id": "c0000000-0000-4000-8000-000000000104",
+        "title": "Licencia de inicio de obra COSTASUR-LIC-0001",
+        "category": "licencia",
+        "cde_state": "published",
+        "created_at": "2026-06-10T15:00:00+00:00",
+        "created_by": "a0000000-0000-4000-8000-000000000007",
+        "project_id": "b0000000-0000-4000-8000-000000000001",
+        "updated_at": "2026-11-14T23:55:35.266208+00:00",
+        "description": null,
+        "current_version": {
+          "id": "d0000000-0000-4000-8000-000000010401",
+          "cde_state": "published",
+          "mime_type": "application/pdf",
+          "created_at": "2026-06-10T15:00:00+00:00",
+          "approved_at": "2026-06-10T15:00:00+00:00",
+          "document_id": "c0000000-0000-4000-8000-000000000104",
+          "rejected_at": null,
+          "reviewed_at": "2026-06-10T15:00:00+00:00",
+          "uploaded_by": "a0000000-0000-4000-8000-000000000007",
+          "submitted_at": "2026-06-10T15:00:00+00:00",
+          "version_number": 1,
+          "checksum_sha256": "2cd747c87fa1f3cabd6f38ff7f13e44169e89d5c637ea045709181e2b74bddff",
+          "file_size_bytes": 1897,
+          "rejection_reason": null,
+          "original_filename": "licencia_inicio_obra.pdf"
+        },
+        "visible_to_owner": true,
+        "current_version_id": "d0000000-0000-4000-8000-000000010401"
+      },
+      {
+        "id": "c0000000-0000-4000-8000-000000000102",
+        "title": "Planos estructurales aprobados",
+        "category": "estructural",
+        "cde_state": "published",
+        "created_at": "2026-05-20T14:05:00+00:00",
+        "created_by": "a0000000-0000-4000-8000-000000000004",
+        "project_id": "b0000000-0000-4000-8000-000000000001",
+        "updated_at": "2026-11-14T23:55:35.266208+00:00",
+        "description": null,
+        "current_version": {
+          "id": "d0000000-0000-4000-8000-000000010201",
+          "cde_state": "published",
+          "mime_type": "application/pdf",
+          "created_at": "2026-05-20T14:05:00+00:00",
+          "approved_at": "2026-05-28T16:10:00+00:00",
+          "document_id": "c0000000-0000-4000-8000-000000000102",
+          "rejected_at": null,
+          "reviewed_at": "2026-05-28T16:10:00+00:00",
+          "uploaded_by": "a0000000-0000-4000-8000-000000000004",
+          "submitted_at": "2026-05-20T14:05:00+00:00",
+          "version_number": 1,
+          "checksum_sha256": "439fb6323283b7057f4db06daa0b6166abbf7b27e3becd3c401d0e8e10a33b61",
+          "file_size_bytes": 1875,
+          "rejection_reason": null,
+          "original_filename": "planos_estructurales.pdf"
+        },
+        "visible_to_owner": true,
+        "current_version_id": "d0000000-0000-4000-8000-000000010201"
+      },
+      {
+        "id": "c0000000-0000-4000-8000-000000000101",
+        "title": "Planos arquitectónicos aprobados",
+        "category": "arquitectonico",
+        "cde_state": "published",
+        "created_at": "2026-05-20T14:00:00+00:00",
+        "created_by": "a0000000-0000-4000-8000-000000000004",
+        "project_id": "b0000000-0000-4000-8000-000000000001",
+        "updated_at": "2026-11-14T23:55:35.266208+00:00",
+        "description": "Juego aprobado para construcción.",
+        "current_version": {
+          "id": "d0000000-0000-4000-8000-000000010101",
+          "cde_state": "published",
+          "mime_type": "application/pdf",
+          "created_at": "2026-05-20T14:00:00+00:00",
+          "approved_at": "2026-05-28T16:00:00+00:00",
+          "document_id": "c0000000-0000-4000-8000-000000000101",
+          "rejected_at": null,
+          "reviewed_at": "2026-05-28T16:00:00+00:00",
+          "uploaded_by": "a0000000-0000-4000-8000-000000000004",
+          "submitted_at": "2026-05-20T14:00:00+00:00",
+          "version_number": 1,
+          "checksum_sha256": "435e4f31d27ab84ba5593e2757b0198a35ce8bcfd2f1b8372eecb82411f4125a",
+          "file_size_bytes": 1887,
+          "rejection_reason": null,
+          "original_filename": "planos_arquitectonicos.pdf"
+        },
+        "visible_to_owner": true,
+        "current_version_id": "d0000000-0000-4000-8000-000000010101"
+      }
+    ],
+    "nextCursor": null
+  },
+  "ownerDocuments2": {
+    "documents": [
+      {
+        "id": "c0000000-0000-4000-8000-000000000106",
+        "title": "Reporte de avance — septiembre",
+        "category": "reporte",
+        "cde_state": "shared",
+        "created_at": "2026-11-14T23:55:35.266208+00:00",
+        "created_by": "a0000000-0000-4000-8000-000000000005",
+        "project_id": "b0000000-0000-4000-8000-000000000001",
+        "updated_at": "2026-11-14T23:55:35.266208+00:00",
+        "description": "Estructura de primer nivel terminada.",
+        "current_version": null,
+        "visible_to_owner": true,
+        "current_version_id": "d0000000-0000-4000-8000-000000010601"
+      },
+      {
+        "id": "c0000000-0000-4000-8000-000000000104",
+        "title": "Licencia de inicio de obra COSTASUR-LIC-0001",
+        "category": "licencia",
+        "cde_state": "published",
+        "created_at": "2026-06-10T15:00:00+00:00",
+        "created_by": "a0000000-0000-4000-8000-000000000007",
+        "project_id": "b0000000-0000-4000-8000-000000000001",
+        "updated_at": "2026-11-14T23:55:35.266208+00:00",
+        "description": null,
+        "current_version": {
+          "id": "d0000000-0000-4000-8000-000000010401",
+          "cde_state": "published",
+          "mime_type": "application/pdf",
+          "created_at": "2026-06-10T15:00:00+00:00",
+          "approved_at": "2026-06-10T15:00:00+00:00",
+          "document_id": "c0000000-0000-4000-8000-000000000104",
+          "rejected_at": null,
+          "reviewed_at": "2026-06-10T15:00:00+00:00",
+          "uploaded_by": "a0000000-0000-4000-8000-000000000007",
+          "submitted_at": "2026-06-10T15:00:00+00:00",
+          "version_number": 1,
+          "checksum_sha256": "2cd747c87fa1f3cabd6f38ff7f13e44169e89d5c637ea045709181e2b74bddff",
+          "file_size_bytes": 1897,
+          "rejection_reason": null,
+          "original_filename": "licencia_inicio_obra.pdf"
+        },
+        "visible_to_owner": true,
+        "current_version_id": "d0000000-0000-4000-8000-000000010401"
+      },
+      {
+        "id": "c0000000-0000-4000-8000-000000000102",
+        "title": "Planos estructurales aprobados",
+        "category": "estructural",
+        "cde_state": "published",
+        "created_at": "2026-05-20T14:05:00+00:00",
+        "created_by": "a0000000-0000-4000-8000-000000000004",
+        "project_id": "b0000000-0000-4000-8000-000000000001",
+        "updated_at": "2026-11-14T23:55:35.266208+00:00",
+        "description": null,
+        "current_version": {
+          "id": "d0000000-0000-4000-8000-000000010201",
+          "cde_state": "published",
+          "mime_type": "application/pdf",
+          "created_at": "2026-05-20T14:05:00+00:00",
+          "approved_at": "2026-05-28T16:10:00+00:00",
+          "document_id": "c0000000-0000-4000-8000-000000000102",
+          "rejected_at": null,
+          "reviewed_at": "2026-05-28T16:10:00+00:00",
+          "uploaded_by": "a0000000-0000-4000-8000-000000000004",
+          "submitted_at": "2026-05-20T14:05:00+00:00",
+          "version_number": 1,
+          "checksum_sha256": "439fb6323283b7057f4db06daa0b6166abbf7b27e3becd3c401d0e8e10a33b61",
+          "file_size_bytes": 1875,
+          "rejection_reason": null,
+          "original_filename": "planos_estructurales.pdf"
+        },
+        "visible_to_owner": true,
+        "current_version_id": "d0000000-0000-4000-8000-000000010201"
+      },
+      {
+        "id": "c0000000-0000-4000-8000-000000000101",
+        "title": "Planos arquitectónicos aprobados",
+        "category": "arquitectonico",
+        "cde_state": "published",
+        "created_at": "2026-05-20T14:00:00+00:00",
+        "created_by": "a0000000-0000-4000-8000-000000000004",
+        "project_id": "b0000000-0000-4000-8000-000000000001",
+        "updated_at": "2026-11-14T23:55:35.266208+00:00",
+        "description": "Juego aprobado para construcción.",
+        "current_version": {
+          "id": "d0000000-0000-4000-8000-000000010101",
+          "cde_state": "published",
+          "mime_type": "application/pdf",
+          "created_at": "2026-05-20T14:00:00+00:00",
+          "approved_at": "2026-05-28T16:00:00+00:00",
+          "document_id": "c0000000-0000-4000-8000-000000000101",
+          "rejected_at": null,
+          "reviewed_at": "2026-05-28T16:00:00+00:00",
+          "uploaded_by": "a0000000-0000-4000-8000-000000000004",
+          "submitted_at": "2026-05-20T14:00:00+00:00",
+          "version_number": 1,
+          "checksum_sha256": "435e4f31d27ab84ba5593e2757b0198a35ce8bcfd2f1b8372eecb82411f4125a",
+          "file_size_bytes": 1887,
+          "rejection_reason": null,
+          "original_filename": "planos_arquitectonicos.pdf"
+        },
+        "visible_to_owner": true,
+        "current_version_id": "d0000000-0000-4000-8000-000000010101"
+      }
+    ],
+    "nextCursor": null
+  },
+  "ownerEvents": {
+    "events": [
+      {
+        "id": "ab3c9f24-1dd3-4e75-a2d6-58ea1165f365",
+        "project_id": "b0000000-0000-4000-8000-000000000001",
+        "actor_id": "a0000000-0000-4000-8000-000000000005",
+        "actor_role": "contratista",
+        "event_type": "document_registered",
+        "from_state": null,
+        "to_state": "shared",
+        "entity_type": "document",
+        "entity_id": "c0000000-0000-4000-8000-000000000106",
+        "comment": "Reporte de avance — septiembre",
+        "metadata": {
+          "version": 1,
+          "category": "reporte"
+        },
+        "visible_to_owner": true,
+        "created_at": "2026-11-14T23:55:35.266Z",
+        "actor_name": "Contratista Demo"
+      },
+      {
+        "id": "e92c6362-ef22-46ef-86e5-df9f78d16ba4",
+        "project_id": "b0000000-0000-4000-8000-000000000001",
+        "actor_id": null,
+        "actor_role": "system",
+        "event_type": "project_update",
+        "from_state": "obra_activa",
+        "to_state": "obra_activa",
+        "entity_type": "project",
+        "entity_id": "b0000000-0000-4000-8000-000000000001",
+        "comment": null,
+        "metadata": {
+          "phase_after": "obra_activa",
+          "phase_before": "obra_activa",
+          "progress_after": 12,
+          "progress_before": 0,
+          "cde_status_after": "shared",
+          "cde_status_before": "shared"
+        },
+        "visible_to_owner": true,
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "actor_name": null
+      },
+      {
+        "id": "e0704873-ac45-45b7-bc98-c020b8a29e62",
+        "project_id": "b0000000-0000-4000-8000-000000000001",
+        "actor_id": null,
+        "actor_role": "system",
+        "event_type": "project_update",
+        "from_state": "obra_activa",
+        "to_state": "obra_activa",
+        "entity_type": "project",
+        "entity_id": "b0000000-0000-4000-8000-000000000001",
+        "comment": null,
+        "metadata": {
+          "phase_after": "obra_activa",
+          "phase_before": "obra_activa",
+          "progress_after": 38,
+          "progress_before": 12,
+          "cde_status_after": "shared",
+          "cde_status_before": "shared"
+        },
+        "visible_to_owner": true,
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "actor_name": null
+      }
+    ],
+    "nextCursor": null
+  },
+  "controlRequests": {
+    "requests": [
+      {
+        "id": "b52ba18d-0af9-4367-95c1-e04f94280377",
+        "project_id": "b0000000-0000-4000-8000-000000000001",
+        "requested_by": "a0000000-0000-4000-8000-000000000005",
+        "request_type": "inspeccion_topografica",
+        "status": "submitted",
+        "requested_date": "2026-11-21",
+        "description": "Verificación de niveles y replanteo previo al vaciado del segundo nivel.",
+        "metadata": {},
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "requested_by_name": "Contratista Demo",
+        "project_code": "CDE-DEMO-001",
+        "project_title": "Punta Aguila I #51 (demo) — Expediente Integral",
+        "project_phase": "obra_activa"
+      }
+    ],
+    "nextCursor": null
+  },
+  "controlProperties": {
+    "properties": [
+      {
+        "id": "3942080e-35e0-44c6-a047-1fcf71295364",
+        "property_code": "DEMO-LOTE-006",
+        "property_type": "solar",
+        "build_status": "solar",
+        "name": "Solar Riomar #56 (demo)",
+        "address": "Sector de expansión Norte, Costasur",
+        "sector": "Expansión Norte",
+        "owner_user_id": "a0000000-0000-4000-8000-000000000003",
+        "area_m2": null,
+        "latitude": "18.5472100",
+        "longitude": "-68.3576200",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": []
+      },
+      {
+        "id": "c3f040da-aacb-4222-94bd-18b2800bf185",
+        "property_code": "DEMO-LOTE-007",
+        "property_type": "solar",
+        "build_status": "solar",
+        "name": "Solar Riomar #57 (demo)",
+        "address": "Sector de expansión Norte, Costasur",
+        "sector": "Expansión Norte",
+        "owner_user_id": null,
+        "area_m2": null,
+        "latitude": "18.5484000",
+        "longitude": "-68.3559800",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": []
+      },
+      {
+        "id": "8afaea1e-bfb7-4d2b-b567-1fd269624363",
+        "property_code": "DEMO-LOTE-008",
+        "property_type": "solar",
+        "build_status": "solar",
+        "name": "Solar Vista Chavon #58 (demo)",
+        "address": "Sector de expansión Este, Costasur",
+        "sector": "Expansión Este",
+        "owner_user_id": "a0000000-0000-4000-8000-000000000003",
+        "area_m2": null,
+        "latitude": "18.5457600",
+        "longitude": "-68.3534400",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": []
+      },
+      {
+        "id": "ea018b06-b451-4e61-a49e-f67d03fee2e7",
+        "property_code": "DEMO-LOTE-009",
+        "property_type": "solar",
+        "build_status": "solar",
+        "name": "Solar Vista Chavon #59 (demo)",
+        "address": "Sector de expansión Este, Costasur",
+        "sector": "Expansión Este",
+        "owner_user_id": null,
+        "area_m2": null,
+        "latitude": "18.5439500",
+        "longitude": "-68.3518900",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": []
+      },
+      {
+        "id": "3c80c375-52bd-46cb-98a1-64faa30cc3a3",
+        "property_code": "DEMO-LOTE-010",
+        "property_type": "solar",
+        "build_status": "solar",
+        "name": "Solar Rio Arriba #60 (demo)",
+        "address": "Sector de expansión Sur, Costasur",
+        "sector": "Expansión Sur",
+        "owner_user_id": null,
+        "area_m2": null,
+        "latitude": "18.5338200",
+        "longitude": "-68.3547200",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": []
+      },
+      {
+        "id": "1aff18ef-106d-4af3-a42d-6d2eb688b78b",
+        "property_code": "DEMO-VILLA-001",
+        "property_type": "solar",
+        "build_status": "villa",
+        "name": "Villa Punta Aguila I #51 (demo)",
+        "address": "Sector Punta Águila, Costasur",
+        "sector": "Punta Águila",
+        "owner_user_id": "a0000000-0000-4000-8000-000000000003",
+        "area_m2": null,
+        "latitude": "18.5402100",
+        "longitude": "-68.3654100",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": [
+          {
+            "id": "b0000000-0000-4000-8000-000000000001",
+            "phase": "obra_activa",
+            "title": "Punta Aguila I #51 (demo) — Expediente Integral",
+            "project_code": "CDE-DEMO-001",
+            "progress_percent": 38,
+            "operational_status": "obra_activa"
+          }
+        ]
+      },
+      {
+        "id": "373a09dd-001b-4fd4-9c9d-23caab9f04ed",
+        "property_code": "DEMO-VILLA-002",
+        "property_type": "solar",
+        "build_status": "villa",
+        "name": "Villa Costamar #52 (demo)",
+        "address": "Sector La Romana, Costasur",
+        "sector": "La Romana",
+        "owner_user_id": null,
+        "area_m2": null,
+        "latitude": "18.5421800",
+        "longitude": "-68.3629000",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": []
+      },
+      {
+        "id": "4a72d37d-edce-4cd1-9024-0ab922702f18",
+        "property_code": "DEMO-VILLA-003",
+        "property_type": "solar",
+        "build_status": "villa",
+        "name": "Villa Los Mangos #53 (demo)",
+        "address": "Sector Los Mangos, Costasur",
+        "sector": "Los Mangos",
+        "owner_user_id": null,
+        "area_m2": null,
+        "latitude": "18.5386200",
+        "longitude": "-68.3681200",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": []
+      },
+      {
+        "id": "8980012d-d4d3-43a9-81a9-6ddc01e16369",
+        "property_code": "DEMO-VILLA-004",
+        "property_type": "solar",
+        "build_status": "villa",
+        "name": "Villa Las Palmas #54 (demo)",
+        "address": "Sector Las Palmas, Costasur",
+        "sector": "Las Palmas",
+        "owner_user_id": "a0000000-0000-4000-8000-000000000003",
+        "area_m2": null,
+        "latitude": "18.5440300",
+        "longitude": "-68.3702500",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": [
+          {
+            "id": "b0000000-0000-4000-8000-000000000002",
+            "phase": "planos_tecnicos",
+            "title": "Las Palmas #54 (demo) — Ampliación: terraza y piscina",
+            "project_code": "CDE-DEMO-002",
+            "progress_percent": 0,
+            "operational_status": "en_revision"
+          }
+        ]
+      },
+      {
+        "id": "5512ab69-88ea-4c38-8ac8-ba1f02c200ed",
+        "property_code": "DEMO-VILLA-005",
+        "property_type": "solar",
+        "build_status": "villa",
+        "name": "Villa Dye Fore #55 (demo)",
+        "address": "Sector El Golf, Costasur",
+        "sector": "El Golf",
+        "owner_user_id": "a0000000-0000-4000-8000-000000000003",
+        "area_m2": null,
+        "latitude": "18.5369400",
+        "longitude": "-68.3608400",
+        "status": "active",
+        "legal_reference": null,
+        "data_source": "Inventario demo de día cero",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "projects": []
+      }
+    ],
+    "nextCursor": null
+  },
+  "controlMetrics": {
+    "overview": {
+      "works": {
+        "active": 1,
+        "averagePhysicalProgress": 38
+      },
+      "projects": {
+        "total": 2,
+        "byPhase": {
+          "obra_activa": 1,
+          "planos_tecnicos": 1
+        },
+        "byStatus": {
+          "en_revision": 1,
+          "obra_activa": 1
+        }
+      },
+      "incidents": {
+        "open": 1,
+        "critical": 0
+      },
+      "properties": {
+        "total": 10,
+        "byType": {
+          "solar": 10
+        },
+        "byBuildStatus": {
+          "villa": 5,
+          "solar": 5
+        }
+      },
+      "inspections": {
+        "pending": 0
+      },
+      "contractorRequests": {
+        "pending": 1
+      },
+      "contractorProjectRequests": {
+        "pending": 0
+      }
+    }
+  },
+  "controlProjectRequests": {
+    "requests": [],
+    "nextCursor": null
+  },
+  "controlProjects": {
+    "projects": [
+      {
+        "id": "b0000000-0000-4000-8000-000000000002",
+        "property_id": "8980012d-d4d3-43a9-81a9-6ddc01e16369",
+        "project_code": "CDE-DEMO-002",
+        "title": "Las Palmas #54 (demo) — Ampliación: terraza y piscina",
+        "project_type": "remodelacion",
+        "phase": "planos_tecnicos",
+        "cde_status": "shared",
+        "operational_status": "en_revision",
+        "progress_percent": "0.00",
+        "created_by": "a0000000-0000-4000-8000-000000000003",
+        "start_date": null,
+        "target_end_date": "2027-09-30",
+        "created_at": "2026-11-14T23:55:35.266Z",
+        "updated_at": "2026-11-14T23:55:35.266Z",
+        "property": {
+          "id": "8980012d-d4d3-43a9-81a9-6ddc01e16369",
+          "name": "Villa Las Palmas #54 (demo)",
+          "property_code": "DEMO-VILLA-004",
+          "property_type": "solar",
+          "build_status": "villa"
+        }
+      },
+      {
+        "id": "b0000000-0000-4000-8000-000000000001",
+        "property_id": "1aff18ef-106d-4af3-a42d-6d2eb688b78b",
+        "project_code": "CDE-DEMO-001",
+        "title": "Punta Aguila I #51 (demo) — Expediente Integral",
+        "project_type": "obra_nueva",
+        "phase": "obra_activa",
+        "cde_status": "shared",
+        "operational_status": "obra_activa",
+        "progress_percent": "38.00",
+        "created_by": "a0000000-0000-4000-8000-000000000001",
+        "start_date": "2026-06-15",
+        "target_end_date": "2027-04-30",
+        "created_at": "2026-11-14T23:55:35.219Z",
+        "updated_at": "2026-11-14T23:55:35.219Z",
+        "property": {
+          "id": "1aff18ef-106d-4af3-a42d-6d2eb688b78b",
+          "name": "Villa Punta Aguila I #51 (demo)",
+          "property_code": "DEMO-VILLA-001",
+          "property_type": "solar",
+          "build_status": "villa"
+        }
+      }
+    ],
+    "nextCursor": null
+  }
+}

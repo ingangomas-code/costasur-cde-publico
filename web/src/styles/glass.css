@@ -1,0 +1,126 @@
+/*
+ * Acabado Cristal (ADR 0020, variante D): la misma interfaz que el acabado Sólido con paneles
+ * translúcidos sobre la foto de Casa de Campo desenfocada y controles en pastilla.
+ * Todo está acotado a [data-finish="glass"] en <html> (web/src/lib/finish.ts): sin el
+ * atributo no se aplica nada. El plano, los diálogos y el texto largo siguen opacos.
+ * Reglas fuera de capas: ganan a las utilidades de Tailwind sin !important.
+ */
+
+[data-finish="glass"] {
+  --glass: rgb(255 255 255 / 0.56);
+  --glass-strong: rgb(255 255 255 / 0.8);
+  --glass-line: rgb(255 255 255 / 0.72);
+  --glass-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px rgb(17 40 30 / 0.05),
+    0 10px 34px rgb(17 40 30 / 0.08);
+  --glass-blur: blur(26px) saturate(170%);
+}
+
+/* Fondo: la portada de Casa de Campo desenfocada y aclarada. */
+[data-finish="glass"] body {
+  background-color: #eef3f0;
+}
+[data-finish="glass"] body::before,
+[data-finish="glass"] body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+[data-finish="glass"] body::before {
+  inset: -80px;
+  background: url("/brand/fondos/casa-de-campo-portada.webp") center / cover no-repeat;
+  filter: blur(46px) saturate(1.25);
+  opacity: 0.62;
+}
+[data-finish="glass"] body::after {
+  inset: 0;
+  background:
+    radial-gradient(900px 620px at 8% 0%, rgb(221 238 228 / 0.75), transparent 62%),
+    radial-gradient(900px 700px at 100% 100%, rgb(225 238 250 / 0.8), transparent 62%),
+    rgb(255 255 255 / 0.62);
+}
+[data-finish="glass"] [data-glass="app"] {
+  background: transparent;
+}
+
+/* Superficies de cristal: la hoja, los paneles y las tarjetas del contenido. */
+[data-finish="glass"] [data-glass="side"],
+[data-finish="glass"] [data-glass="bar"] {
+  background: transparent;
+  border-color: transparent;
+}
+[data-finish="glass"] [data-glass="sheet"],
+[data-finish="glass"] main .rounded-panel.bg-surface,
+[data-finish="glass"] main .rounded-panel.bg-canvas-sunken {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: var(--glass-line);
+  box-shadow: var(--glass-shadow);
+}
+
+/*
+ * La hoja de trabajo es el panel de cristal; el menú queda directamente sobre el fondo y la barra
+ * superior forma parte de la hoja (ADR 0023). En el teléfono la barra lleva su propio velo.
+ */
+[data-finish="glass"] [data-glass="side"] [aria-current="page"] {
+  background: var(--glass-strong);
+}
+@media (width < 48rem) {
+  [data-finish="glass"] [data-glass="bar"] {
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+}
+
+/* Visor: el contenedor es cristal; las columnas, un velo más claro; el lienzo deja ver el fondo. */
+[data-finish="glass"] [data-glass="pane"] {
+  background: rgb(255 255 255 / 0.42);
+}
+[data-finish="glass"] .canvas-dots {
+  background-color: rgb(244 244 245 / 0.45);
+}
+
+/* Pastillas: botones, campos y segmentados. */
+[data-finish="glass"] .cde-btn,
+[data-finish="glass"] .cde-field,
+[data-finish="glass"] .cde-seg,
+[data-finish="glass"] .cde-seg > button,
+[data-finish="glass"] .cde-seg-ind {
+  border-radius: 999px;
+}
+[data-finish="glass"] .cde-btn-primary,
+[data-finish="glass"] .cde-btn-dark {
+  background: linear-gradient(180deg, rgb(18 143 66 / 0.96), rgb(0 107 37 / 0.96));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 6px 18px rgb(0 107 37 / 0.24);
+}
+[data-finish="glass"] .cde-btn-confirm {
+  background: linear-gradient(180deg, rgb(18 143 66 / 0.96), rgb(0 107 37 / 0.96));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 6px 18px rgb(0 107 37 / 0.3);
+}
+[data-finish="glass"] .cde-btn-secondary,
+[data-finish="glass"] .cde-field {
+  background: rgb(255 255 255 / 0.62);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+[data-finish="glass"] .cde-seg {
+  background: rgb(255 255 255 / 0.42);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.75),
+    inset 0 1px 2px rgb(17 17 19 / 0.04);
+}
+
+/* Si el navegador no desenfoca, el cristal se vuelve casi opaco para que el texto se lea. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-finish="glass"] [data-glass="sheet"],
+  [data-finish="glass"] main .rounded-panel.bg-surface {
+    background: rgb(255 255 255 / 0.95);
+  }
+}

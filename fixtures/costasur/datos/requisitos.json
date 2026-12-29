@@ -1,0 +1,422 @@
+[
+  {
+    "fase": "autorizacion",
+    "requisito": "Autorización escrita del propietario (correo o carta firmada)",
+    "fuente": "Conv. 1.2.2; Form. 01.01 §5",
+    "categoria_cde": "autorizacion",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "autorizacion",
+    "requisito": "Tramitador designado por el propietario (acciones vinculantes)",
+    "fuente": "Manual §1; Form. 01.01 §4",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "autorizacion",
+    "requisito": "Colegiatura CODIA del autor (o firma de colegiado local)",
+    "fuente": "Form. 01.01 §3",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "autorizacion",
+    "requisito": "Reunión inicial con Planificación y Diseño",
+    "fuente": "Manual §2.1",
+    "categoria_cde": null,
+    "estado_cde": "parcial"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Formulario de Entrega CSD-PLD-FOR-01.01 (datos estructurados)",
+    "fuente": "Form. 01.01",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Índice de contenidos",
+    "fuente": "Form. 01.01 §5",
+    "categoria_cde": "anexos",
+    "estado_cde": "parcial"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Planta de localización, ubicación y curvas (georreferenciada)",
+    "fuente": "Form. §5; Conv. 2.3",
+    "categoria_cde": "curvas_nivel",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Planta de conjunto de techos (% inclinados/planos)",
+    "fuente": "Form. §5; Conv. 2.3",
+    "categoria_cde": "planta_conjunto",
+    "estado_cde": "parcial"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Planta de cálculo de áreas (huella, total, área verde)",
+    "fuente": "Form. §5; Conv. 2.3",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Plantas amuebladas por nivel con cotas y NPT",
+    "fuente": "Form. §5; Manual §4",
+    "categoria_cde": "planta_nivel",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Plantas dimensionadas por nivel",
+    "fuente": "Form. §5",
+    "categoria_cde": "planta_nivel",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Plano de paisajismo con especies y árboles existentes",
+    "fuente": "Form. §5; Conv. 5.1",
+    "categoria_cde": "paisajismo",
+    "estado_cde": "parcial"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Elevaciones (x4) con NTN y altura máxima",
+    "fuente": "Form. §5; Conv. 2.3",
+    "categoria_cde": "elevaciones",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Secciones con NTN, relleno, NTT y NPT",
+    "fuente": "Form. §5; Conv. 2.3",
+    "categoria_cde": "secciones",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Especificación de materiales de fachada",
+    "fuente": "Form. §5; Conv. 4.3",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Perspectivas 3D (renders o isométricas)",
+    "fuente": "Form. §5; Manual §4",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Libreto PDF 11x17 compilado",
+    "fuente": "Form. §5",
+    "categoria_cde": "anteproyecto",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Libreto PDF 36x24 compilado a escala",
+    "fuente": "Form. §5",
+    "categoria_cde": "anteproyecto",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Set DWG único, en metros y georreferenciado",
+    "fuente": "Form. §5; Manual §4",
+    "categoria_cde": "cad",
+    "estado_cde": "parcial"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Equipos adicionales (paneles, tanques, parábolas)",
+    "fuente": "Conv. 2.3; 4.5",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Contexto de colindantes (elevaciones y secciones)",
+    "fuente": "Conv. 2.3",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Datos descriptivos: áreas, habitaciones, niveles, techos",
+    "fuente": "Form. 01.01 §6-11",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Comité de Diseño (semanal) y Directorio (mensual)",
+    "fuente": "Conv. 2.2-2.3; Manual §2.1",
+    "categoria_cde": null,
+    "estado_cde": "parcial"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Carta de aprobación del Directorio",
+    "fuente": "Manual §2.2",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "anteproyecto",
+    "requisito": "Validación de límites del título (huella o recuadro en punto de villa, linderos en solar): confirmar límite con Mensura, someter propuesta, evaluación de Costasur (y área anexa si aplica) y confirmación escrita",
+    "fuente": "Manual 2026 §1.1, §2.4 y §7.6; Conv. 3.6.5",
+    "categoria_cde": "levantamiento_limites",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "planos_tecnicos",
+    "requisito": "Planos ejecutivos arquitectónicos",
+    "fuente": "Manual §2.2",
+    "categoria_cde": "arquitectonico",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "planos_tecnicos",
+    "requisito": "Estructurales aprobados por el Departamento de Diseño (Arquitectura)",
+    "fuente": "Manual §2.2",
+    "categoria_cde": "estructural",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "planos_tecnicos",
+    "requisito": "Eléctricos con cargas, aprobados por Costasur",
+    "fuente": "Manual §2.2; Conv. 6.8",
+    "categoria_cde": "electrico",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "planos_tecnicos",
+    "requisito": "Sanitarios aprobados por Costasur",
+    "fuente": "Manual §2.2",
+    "categoria_cde": "hidrosanitario",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "planos_tecnicos",
+    "requisito": "Climatización y maquinaria",
+    "fuente": "Manual §4; Conv. 2.5",
+    "categoria_cde": "climatizacion",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "planos_tecnicos",
+    "requisito": "Paisajismo ejecutivo",
+    "fuente": "Conv. 2.5",
+    "categoria_cde": "paisajismo",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "planos_tecnicos",
+    "requisito": "Coherencia con el anteproyecto aprobado",
+    "fuente": "Manual §2.2; Conv. 2.5",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "planos_tecnicos",
+    "requisito": "Planos ejecutivos sellados por Costasur",
+    "fuente": "Manual §2.2; Conv. 2.3",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "planos_tecnicos",
+    "requisito": "Permisos de instituciones de la República Dominicana",
+    "fuente": "Manual §2.2",
+    "categoria_cde": "permiso_institucional",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "planos_tecnicos",
+    "requisito": "Paneles solares: ficha de instalación (inclinación, separación ≤ 10 cm, centrado, negro con marco, cableado oculto, antepecho ≤ 25 cm) y revisión de Eléctrica",
+    "fuente": "Manual 2026 §X.2",
+    "categoria_cde": null,
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "inicio_obra",
+    "requisito": "Formulario de Registro de Obra CSD-PLD-FOR-01.05 (doble firma)",
+    "fuente": "Form. 01.05",
+    "categoria_cde": "registro_obra",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "inicio_obra",
+    "requisito": "No objeción interna",
+    "fuente": "Manual §2.3",
+    "categoria_cde": null,
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "inicio_obra",
+    "requisito": "Registro en la plataforma de contratistas (externa)",
+    "fuente": "Manual §2.3, §8",
+    "categoria_cde": null,
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "inicio_obra",
+    "requisito": "Pago de tasas (licencia RD$1 000) como evidencia",
+    "fuente": "Manual §2.3; Form. 01.05",
+    "categoria_cde": "comprobante_tasa",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "inicio_obra",
+    "requisito": "Reunión de inicio en sitio",
+    "fuente": "Manual §2.3",
+    "categoria_cde": null,
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "inicio_obra",
+    "requisito": "Inducción de contratista nuevo",
+    "fuente": "Manual §2.3",
+    "categoria_cde": null,
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "inicio_obra",
+    "requisito": "Cronograma de construcción",
+    "fuente": "Conv. 6.1-6.2; Manual §2.5",
+    "categoria_cde": "cronograma",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "inicio_obra",
+    "requisito": "Licencia de inicio de obra emitida",
+    "fuente": "Manual §2.3",
+    "categoria_cde": "licencia",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "inicio_obra",
+    "requisito": "Sin deudas con Costasur y arbitrios municipales pagados",
+    "fuente": "Conv. 6.1",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "inicio_obra",
+    "requisito": "Mantenimiento: registro directo con descripción de los trabajos, alcance validado por Control de Obras y licencia corta",
+    "fuente": "Manual §2.4",
+    "categoria_cde": null,
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "obra",
+    "requisito": "Cuatro inspecciones de mensura obligatorias",
+    "fuente": "Manual §6",
+    "categoria_cde": "inspeccion",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "obra",
+    "requisito": "Antelación de 10 días laborables y escalamiento",
+    "fuente": "Manual §6",
+    "categoria_cde": null,
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "obra",
+    "requisito": "Actividades importantes (zapata, losas, techo)",
+    "fuente": "Conv. 6.3",
+    "categoria_cde": "inspeccion",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "obra",
+    "requisito": "Validación de niveles del acceso vehicular",
+    "fuente": "Manual §5.3",
+    "categoria_cde": null,
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "obra",
+    "requisito": "Juego sellado y licencia vigente en sitio",
+    "fuente": "Manual §7.1; Conv. 6.2",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "obra",
+    "requisito": "Prórroga antes del vencimiento con nuevo cronograma",
+    "fuente": "Manual §2.5",
+    "categoria_cde": null,
+    "estado_cde": "falta"
+  },
+  {
+    "fase": "obra",
+    "requisito": "Modificaciones con obra iniciada (Planificación)",
+    "fuente": "Manual §11",
+    "categoria_cde": "otro",
+    "estado_cde": "parcial"
+  },
+  {
+    "fase": "obra",
+    "requisito": "Cambio de licencia menor a mayor",
+    "fuente": "Manual §2.3",
+    "categoria_cde": null,
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "obra",
+    "requisito": "Bitácora e incidencias",
+    "fuente": "Conv. 6.3",
+    "categoria_cde": "reporte",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "obra",
+    "requisito": "Multas según tarifario, reincidencia y plazo de pago",
+    "fuente": "Manual §9",
+    "categoria_cde": null,
+    "estado_cde": "parcial"
+  },
+  {
+    "fase": "cierre",
+    "requisito": "Acta de terminación",
+    "fuente": "Manual §10",
+    "categoria_cde": "acta_terminacion",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "cierre",
+    "requisito": "Planos as built (exteriores y equipos)",
+    "fuente": "Manual §10",
+    "categoria_cde": "as_built",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "cierre",
+    "requisito": "Retiro total de escombros y provisionales",
+    "fuente": "Manual §10",
+    "categoria_cde": "inspeccion",
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "cierre",
+    "requisito": "Cambio de estatus de solar a villa",
+    "fuente": "Manual §2.5, §10",
+    "categoria_cde": null,
+    "estado_cde": "cubierto"
+  },
+  {
+    "fase": "cierre",
+    "requisito": "Devolución de garantías",
+    "fuente": "Manual §10",
+    "categoria_cde": null,
+    "estado_cde": "fuera_alcance"
+  }
+]

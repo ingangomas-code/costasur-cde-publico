@@ -1,0 +1,86 @@
+# CI de Costasur CDE: toda la verificacion la hacen herramientas, no agentes.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Calidad (lint, formato, tipos, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run style:guard -w web
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run build
+
+  test:
+    name: Pruebas (BD + API sobre Postgres real)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: costasur_cde
+          POSTGRES_USER: cde_owner
+          POSTGRES_PASSWORD: cde_owner_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cde_owner -d costasur_cde"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL_OWNER: postgres://cde_owner:cde_owner_ci@localhost:5432/costasur_cde
+      DATABASE_URL_APP: postgres://cde_app:cde_app_ci@localhost:5432/costasur_cde
+      CDE_APP_PASSWORD: cde_app_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db:reset
+      - run: npm run test
+
+  security:
+    name: Seguridad (secretos, SAST, dependencias)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secretos en el historial (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Analisis estatico (Semgrep OSS)
+        run: >-
+          docker run --rm -v "${{ github.workspace }}:/src" semgrep/semgrep
+          semgrep scan --config p/default --config p/typescript --config p/nodejs
+          --error --metrics=off
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Vulnerabilidades en dependencias de produccion
+        run: npm audit --omit=dev --audit-level=high

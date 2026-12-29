@@ -1,0 +1,1387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Trámite de obra del Costasur CDE en BPMN 2.0, con un carril por perfil.
+     Generado por docs/guia/bpmn/generar-bpmn.mjs: edítelo ahí y vuelva a generarlo.
+     Se abre en Camunda Modeler, bpmn.io, Signavio o Bizagi. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Costasur_CDE_tramite" targetNamespace="https://costasur.com/cde/bpmn" exporter="Costasur CDE (generar-bpmn.mjs)" exporterVersion="1.0">
+  <bpmn:collaboration id="Colaboracion_tramite">
+    <bpmn:participant id="P_tramite" name="Trámite de obra · Costasur CDE" processRef="Proceso_tramite" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proceso_tramite" name="Trámite de obra" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_perfiles">
+      <bpmn:lane id="L_prop" name="Propietario">
+        <bpmn:flowNodeRef>S_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_abrir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_rech</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_autcon</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_regprop</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_arq" name="Arquitecto (profesional)">
+        <bpmn:flowNodeRef>T_aceptar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_acepta</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_alt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_pedir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_alt1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_via</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_m1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_ante</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_corr1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_m2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_tec</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_areas</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_corr2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_con" name="Contratista">
+        <bpmn:flowNodeRef>G_m3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_reg</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_p3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_solini</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_p4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_p5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_bit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_pc</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_p6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_cierre</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_pend</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_ayd" name="Arquitectura y Diseño">
+        <bpmn:flowNodeRef>T_valcarta</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_revante</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_rev1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_comite</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_m4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_or1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_rarq</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_or2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_fav</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_sello</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ESP_mod</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_ele" name="Eléctrica">
+        <bpmn:flowNodeRef>T_ele</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_hid" name="Hidrosanitaria">
+        <bpmn:flowNodeRef>T_hid</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_pai" name="Paisajismo">
+        <bpmn:flowNodeRef>T_pai</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_adm" name="Administración General · Directorio">
+        <bpmn:flowNodeRef>T_dir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_dir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ESP_pro</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_leg" name="Legal">
+        <bpmn:flowNodeRef>T_legal</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_alt2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_ctl" name="Control de Obras">
+        <bpmn:flowNodeRef>T_ctlsol</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_noobj</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_lic</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_insp</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ESP_san</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_esc</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_listo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_cert</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_men" name="Mensura">
+        <bpmn:flowNodeRef>T_men</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_pc</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_sis" name="Sistema CDE">
+        <bpmn:flowNodeRef>T_carta</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_cartadir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_qr</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ESP_vig</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_arch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="S_start" name="Quiere hacer una obra en su propiedad">
+      <bpmn:outgoing>F_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="T_abrir" name="Abrir el expediente e indicar a su profesional">
+      <bpmn:incoming>F_1</bpmn:incoming>
+      <bpmn:outgoing>F_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="T_carta" name="Generar código, carta de autorización y aviso">
+      <bpmn:incoming>F_2</bpmn:incoming>
+      <bpmn:outgoing>F_3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="T_aceptar" name="Aceptar el encargo">
+      <bpmn:incoming>F_3</bpmn:incoming>
+      <bpmn:outgoing>F_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_acepta" name="¿Acepta?">
+      <bpmn:incoming>F_4</bpmn:incoming>
+      <bpmn:outgoing>F_5</bpmn:outgoing>
+      <bpmn:outgoing>F_6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="E_rech" name="Encargo rechazado">
+      <bpmn:incoming>F_6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="S_alt" name="El propietario no usa el CDE">
+      <bpmn:outgoing>F_7</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="T_pedir" name="Pedir la apertura y subir la carta firmada">
+      <bpmn:incoming>F_7</bpmn:incoming>
+      <bpmn:outgoing>F_8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="G_alt1">
+      <bpmn:incoming>F_8</bpmn:incoming>
+      <bpmn:outgoing>F_9</bpmn:outgoing>
+      <bpmn:outgoing>F_10</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="T_legal" name="Confirmar la propiedad y su titular">
+      <bpmn:incoming>F_9</bpmn:incoming>
+      <bpmn:outgoing>F_11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_ctlsol" name="Revisar la solicitud de apertura">
+      <bpmn:incoming>F_10</bpmn:incoming>
+      <bpmn:outgoing>F_12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="G_alt2">
+      <bpmn:incoming>F_11</bpmn:incoming>
+      <bpmn:incoming>F_12</bpmn:incoming>
+      <bpmn:outgoing>F_13</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="T_valcarta" name="Validar la carta firmada">
+      <bpmn:incoming>F_13</bpmn:incoming>
+      <bpmn:outgoing>F_14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_merge">
+      <bpmn:incoming>F_5</bpmn:incoming>
+      <bpmn:incoming>F_14</bpmn:incoming>
+      <bpmn:outgoing>F_15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G_via" name="¿Qué vía?">
+      <bpmn:incoming>F_15</bpmn:incoming>
+      <bpmn:outgoing>F_16</bpmn:outgoing>
+      <bpmn:outgoing>F_17</bpmn:outgoing>
+      <bpmn:outgoing>F_18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G_m1">
+      <bpmn:incoming>F_16</bpmn:incoming>
+      <bpmn:incoming>F_28</bpmn:incoming>
+      <bpmn:incoming>F_32</bpmn:incoming>
+      <bpmn:outgoing>F_19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T_ante" name="Llenar el Formulario de Entrega y cargar el anteproyecto">
+      <bpmn:incoming>F_19</bpmn:incoming>
+      <bpmn:outgoing>F_20</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_revante" name="Revisar el anteproyecto: comentar y dictaminar">
+      <bpmn:incoming>F_20</bpmn:incoming>
+      <bpmn:incoming>F_24</bpmn:incoming>
+      <bpmn:outgoing>F_21</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_rev1" name="¿Aprobado?">
+      <bpmn:incoming>F_21</bpmn:incoming>
+      <bpmn:outgoing>F_22</bpmn:outgoing>
+      <bpmn:outgoing>F_23</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T_corr1" name="Responder comentarios y subir la versión nueva">
+      <bpmn:incoming>F_23</bpmn:incoming>
+      <bpmn:outgoing>F_24</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_comite" name="Recomendación del Comité de Diseño">
+      <bpmn:incoming>F_22</bpmn:incoming>
+      <bpmn:outgoing>F_25</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_dir" name="Decidir en el Directorio de Planificación">
+      <bpmn:incoming>F_25</bpmn:incoming>
+      <bpmn:outgoing>F_26</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_dir" name="¿Aprueba?">
+      <bpmn:incoming>F_26</bpmn:incoming>
+      <bpmn:outgoing>F_27</bpmn:outgoing>
+      <bpmn:outgoing>F_28</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="T_cartadir" name="Publicar la Carta de aprobación del Directorio">
+      <bpmn:incoming>F_27</bpmn:incoming>
+      <bpmn:outgoing>F_29</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="G_m2">
+      <bpmn:incoming>F_17</bpmn:incoming>
+      <bpmn:incoming>F_29</bpmn:incoming>
+      <bpmn:outgoing>F_30</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T_tec" name="Cargar planos técnicos y declarar el programa de áreas">
+      <bpmn:incoming>F_30</bpmn:incoming>
+      <bpmn:outgoing>F_31</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_areas" name="¿El programa cambia más del 10 %?">
+      <bpmn:incoming>F_31</bpmn:incoming>
+      <bpmn:outgoing>F_32</bpmn:outgoing>
+      <bpmn:outgoing>F_33</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G_m4">
+      <bpmn:incoming>F_33</bpmn:incoming>
+      <bpmn:incoming>F_46</bpmn:incoming>
+      <bpmn:outgoing>F_34</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:inclusiveGateway id="G_or1" name="Disciplinas que aplican">
+      <bpmn:incoming>F_34</bpmn:incoming>
+      <bpmn:outgoing>F_35</bpmn:outgoing>
+      <bpmn:outgoing>F_36</bpmn:outgoing>
+      <bpmn:outgoing>F_37</bpmn:outgoing>
+      <bpmn:outgoing>F_38</bpmn:outgoing>
+    </bpmn:inclusiveGateway>
+    <bpmn:userTask id="T_rarq" name="Revisar arquitectura y estructurales">
+      <bpmn:incoming>F_35</bpmn:incoming>
+      <bpmn:outgoing>F_39</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_ele" name="Dictamen eléctrico">
+      <bpmn:incoming>F_36</bpmn:incoming>
+      <bpmn:outgoing>F_40</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_hid" name="Dictamen hidrosanitario">
+      <bpmn:incoming>F_37</bpmn:incoming>
+      <bpmn:outgoing>F_41</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_pai" name="Dictamen de paisajismo">
+      <bpmn:incoming>F_38</bpmn:incoming>
+      <bpmn:outgoing>F_42</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:inclusiveGateway id="G_or2">
+      <bpmn:incoming>F_39</bpmn:incoming>
+      <bpmn:incoming>F_40</bpmn:incoming>
+      <bpmn:incoming>F_41</bpmn:incoming>
+      <bpmn:incoming>F_42</bpmn:incoming>
+      <bpmn:outgoing>F_43</bpmn:outgoing>
+    </bpmn:inclusiveGateway>
+    <bpmn:exclusiveGateway id="G_fav" name="¿Todo favorable?">
+      <bpmn:incoming>F_43</bpmn:incoming>
+      <bpmn:outgoing>F_44</bpmn:outgoing>
+      <bpmn:outgoing>F_45</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T_corr2" name="Corregir y subir la versión nueva">
+      <bpmn:incoming>F_45</bpmn:incoming>
+      <bpmn:outgoing>F_46</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_sello" name="Sellar los planos (único que sella)">
+      <bpmn:incoming>F_44</bpmn:incoming>
+      <bpmn:outgoing>F_47</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="T_qr" name="Emitir el juego ejecutivo sellado con QR">
+      <bpmn:incoming>F_47</bpmn:incoming>
+      <bpmn:outgoing>F_48</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="T_autcon" name="Autorizar al contratista">
+      <bpmn:incoming>F_48</bpmn:incoming>
+      <bpmn:outgoing>F_49</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_m3">
+      <bpmn:incoming>F_18</bpmn:incoming>
+      <bpmn:incoming>F_49</bpmn:incoming>
+      <bpmn:outgoing>F_50</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T_reg" name="Llenar el Registro de Obra 01.05 y aceptarlo">
+      <bpmn:incoming>F_50</bpmn:incoming>
+      <bpmn:outgoing>F_51</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="G_p3">
+      <bpmn:incoming>F_51</bpmn:incoming>
+      <bpmn:outgoing>F_52</bpmn:outgoing>
+      <bpmn:outgoing>F_53</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="T_regprop" name="Aceptar el Registro de Obra">
+      <bpmn:incoming>F_52</bpmn:incoming>
+      <bpmn:outgoing>F_54</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_solini" name="Solicitar el inicio de obra">
+      <bpmn:incoming>F_53</bpmn:incoming>
+      <bpmn:outgoing>F_55</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="G_p4">
+      <bpmn:incoming>F_54</bpmn:incoming>
+      <bpmn:incoming>F_55</bpmn:incoming>
+      <bpmn:outgoing>F_56</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="T_noobj" name="No objeción y reunión de inicio en sitio">
+      <bpmn:incoming>F_56</bpmn:incoming>
+      <bpmn:outgoing>F_57</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_lic" name="Emitir la licencia de inicio de obra (12 meses)">
+      <bpmn:incoming>F_57</bpmn:incoming>
+      <bpmn:outgoing>F_58</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="G_p5">
+      <bpmn:incoming>F_58</bpmn:incoming>
+      <bpmn:outgoing>F_59</bpmn:outgoing>
+      <bpmn:outgoing>F_60</bpmn:outgoing>
+      <bpmn:outgoing>F_61</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="T_bit" name="Ejecutar la obra y llevar la bitácora">
+      <bpmn:incoming>F_59</bpmn:incoming>
+      <bpmn:outgoing>F_66</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_pc" name="Solicitar el punto de control (10 días hábiles)">
+      <bpmn:incoming>F_60</bpmn:incoming>
+      <bpmn:incoming>F_64</bpmn:incoming>
+      <bpmn:outgoing>F_62</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_men" name="Programar y registrar el resultado">
+      <bpmn:incoming>F_62</bpmn:incoming>
+      <bpmn:outgoing>F_63</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_insp" name="Inspeccionar el cumplimiento en obra">
+      <bpmn:incoming>F_61</bpmn:incoming>
+      <bpmn:outgoing>F_67</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_pc" name="¿Faltan puntos?">
+      <bpmn:incoming>F_63</bpmn:incoming>
+      <bpmn:outgoing>F_64</bpmn:outgoing>
+      <bpmn:outgoing>F_65</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:parallelGateway id="G_p6">
+      <bpmn:incoming>F_65</bpmn:incoming>
+      <bpmn:incoming>F_66</bpmn:incoming>
+      <bpmn:incoming>F_67</bpmn:incoming>
+      <bpmn:outgoing>F_68</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:subProcess id="ESP_mod" name="Modificación del proyecto (sin parar la obra)" triggeredByEvent="true">
+      <bpmn:startEvent id="ESP_mod_1" name="Se pide una modificación" isInterrupting="false">
+        <bpmn:outgoing>ESP_mod_F1</bpmn:outgoing>
+        <bpmn:messageEventDefinition />
+      </bpmn:startEvent>
+      <bpmn:userTask id="ESP_mod_2" name="Cargar la versión nueva (arquitecto o contratista)">
+        <bpmn:incoming>ESP_mod_F1</bpmn:incoming>
+        <bpmn:outgoing>ESP_mod_F2</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="ESP_mod_3" name="Dictamen de las disciplinas y sello de Arquitectura">
+        <bpmn:incoming>ESP_mod_F2</bpmn:incoming>
+        <bpmn:outgoing>ESP_mod_F3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:endEvent id="ESP_mod_4" name="Modificación aprobada">
+        <bpmn:incoming>ESP_mod_F3</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="ESP_mod_F1" sourceRef="ESP_mod_1" targetRef="ESP_mod_2" />
+      <bpmn:sequenceFlow id="ESP_mod_F2" sourceRef="ESP_mod_2" targetRef="ESP_mod_3" />
+      <bpmn:sequenceFlow id="ESP_mod_F3" sourceRef="ESP_mod_3" targetRef="ESP_mod_4" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="ESP_pro" name="Prórroga de la licencia (decide el Directorio)" triggeredByEvent="true">
+      <bpmn:startEvent id="ESP_pro_1" name="Se pide antes del vencimiento" isInterrupting="false">
+        <bpmn:outgoing>ESP_pro_F1</bpmn:outgoing>
+        <bpmn:messageEventDefinition />
+      </bpmn:startEvent>
+      <bpmn:userTask id="ESP_pro_2" name="Presentar el cronograma nuevo">
+        <bpmn:incoming>ESP_pro_F1</bpmn:incoming>
+        <bpmn:outgoing>ESP_pro_F2</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="ESP_pro_3" name="Decidir la prórroga en el Directorio">
+        <bpmn:incoming>ESP_pro_F2</bpmn:incoming>
+        <bpmn:outgoing>ESP_pro_F3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:endEvent id="ESP_pro_4" name="Prórroga decidida">
+        <bpmn:incoming>ESP_pro_F3</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="ESP_pro_F1" sourceRef="ESP_pro_1" targetRef="ESP_pro_2" />
+      <bpmn:sequenceFlow id="ESP_pro_F2" sourceRef="ESP_pro_2" targetRef="ESP_pro_3" />
+      <bpmn:sequenceFlow id="ESP_pro_F3" sourceRef="ESP_pro_3" targetRef="ESP_pro_4" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="ESP_san" name="Sanción por infracción (catálogo de 38)" triggeredByEvent="true">
+      <bpmn:startEvent id="ESP_san_1" name="Infracción detectada" isInterrupting="false">
+        <bpmn:outgoing>ESP_san_F1</bpmn:outgoing>
+        <bpmn:conditionalEventDefinition><bpmn:condition xsi:type="bpmn:tFormalExpression">infraccion_detectada</bpmn:condition></bpmn:conditionalEventDefinition>
+      </bpmn:startEvent>
+      <bpmn:userTask id="ESP_san_2" name="Registrar la infracción del catálogo">
+        <bpmn:incoming>ESP_san_F1</bpmn:incoming>
+        <bpmn:outgoing>ESP_san_F2</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:userTask id="ESP_san_3" name="Registrar el pago (5 días hábiles)">
+        <bpmn:incoming>ESP_san_F2</bpmn:incoming>
+        <bpmn:outgoing>ESP_san_F3</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:endEvent id="ESP_san_4" name="Sanción saldada">
+        <bpmn:incoming>ESP_san_F3</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="ESP_san_F1" sourceRef="ESP_san_1" targetRef="ESP_san_2" />
+      <bpmn:sequenceFlow id="ESP_san_F2" sourceRef="ESP_san_2" targetRef="ESP_san_3" />
+      <bpmn:sequenceFlow id="ESP_san_F3" sourceRef="ESP_san_3" targetRef="ESP_san_4" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="ESP_vig" name="Aviso de vigencia (60, 30 y 15 días)" triggeredByEvent="true">
+      <bpmn:startEvent id="ESP_vig_1" name="Revisión diaria" isInterrupting="false">
+        <bpmn:outgoing>ESP_vig_F1</bpmn:outgoing>
+        <bpmn:timerEventDefinition><bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R/P1D</bpmn:timeCycle></bpmn:timerEventDefinition>
+      </bpmn:startEvent>
+      <bpmn:serviceTask id="ESP_vig_2" name="Avisar al propietario, al contratista y a Control de Obras">
+        <bpmn:incoming>ESP_vig_F1</bpmn:incoming>
+        <bpmn:outgoing>ESP_vig_F2</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:endEvent id="ESP_vig_3" name="Aviso enviado">
+        <bpmn:incoming>ESP_vig_F2</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="ESP_vig_F1" sourceRef="ESP_vig_1" targetRef="ESP_vig_2" />
+      <bpmn:sequenceFlow id="ESP_vig_F2" sourceRef="ESP_vig_2" targetRef="ESP_vig_3" />
+    </bpmn:subProcess>
+    <bpmn:userTask id="T_cierre" name="Solicitar el cierre y subir acta y as built">
+      <bpmn:incoming>F_68</bpmn:incoming>
+      <bpmn:outgoing>F_69</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_esc" name="Inspección de retiro de escombros">
+      <bpmn:incoming>F_69</bpmn:incoming>
+      <bpmn:incoming>F_72</bpmn:incoming>
+      <bpmn:outgoing>F_70</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_listo" name="¿Listo para cerrar?">
+      <bpmn:incoming>F_70</bpmn:incoming>
+      <bpmn:outgoing>F_71</bpmn:outgoing>
+      <bpmn:outgoing>F_73</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T_pend" name="Completar los pendientes del cierre">
+      <bpmn:incoming>F_71</bpmn:incoming>
+      <bpmn:outgoing>F_72</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_cert" name="Verificar 11 puntos y emitir el Certificado de Terminación">
+      <bpmn:incoming>F_73</bpmn:incoming>
+      <bpmn:outgoing>F_74</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="T_arch" name="Archivar el expediente y, si era solar, pasarlo a villa">
+      <bpmn:incoming>F_74</bpmn:incoming>
+      <bpmn:outgoing>F_75</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="E_end" name="Obra cerrada y archivada">
+      <bpmn:incoming>F_75</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F_1" sourceRef="S_start" targetRef="T_abrir" />
+    <bpmn:sequenceFlow id="F_2" sourceRef="T_abrir" targetRef="T_carta" />
+    <bpmn:sequenceFlow id="F_3" sourceRef="T_carta" targetRef="T_aceptar" />
+    <bpmn:sequenceFlow id="F_4" sourceRef="T_aceptar" targetRef="G_acepta" />
+    <bpmn:sequenceFlow id="F_5" name="sí" sourceRef="G_acepta" targetRef="G_merge" />
+    <bpmn:sequenceFlow id="F_6" name="no" sourceRef="G_acepta" targetRef="E_rech" />
+    <bpmn:sequenceFlow id="F_7" sourceRef="S_alt" targetRef="T_pedir" />
+    <bpmn:sequenceFlow id="F_8" sourceRef="T_pedir" targetRef="G_alt1" />
+    <bpmn:sequenceFlow id="F_9" sourceRef="G_alt1" targetRef="T_legal" />
+    <bpmn:sequenceFlow id="F_10" sourceRef="G_alt1" targetRef="T_ctlsol" />
+    <bpmn:sequenceFlow id="F_11" sourceRef="T_legal" targetRef="G_alt2" />
+    <bpmn:sequenceFlow id="F_12" sourceRef="T_ctlsol" targetRef="G_alt2" />
+    <bpmn:sequenceFlow id="F_13" sourceRef="G_alt2" targetRef="T_valcarta" />
+    <bpmn:sequenceFlow id="F_14" sourceRef="T_valcarta" targetRef="G_merge" />
+    <bpmn:sequenceFlow id="F_15" sourceRef="G_merge" targetRef="G_via" />
+    <bpmn:sequenceFlow id="F_16" name="mayor" sourceRef="G_via" targetRef="G_m1" />
+    <bpmn:sequenceFlow id="F_17" name="paneles" sourceRef="G_via" targetRef="G_m2" />
+    <bpmn:sequenceFlow id="F_18" name="registro" sourceRef="G_via" targetRef="G_m3" />
+    <bpmn:sequenceFlow id="F_19" sourceRef="G_m1" targetRef="T_ante" />
+    <bpmn:sequenceFlow id="F_20" sourceRef="T_ante" targetRef="T_revante" />
+    <bpmn:sequenceFlow id="F_21" sourceRef="T_revante" targetRef="G_rev1" />
+    <bpmn:sequenceFlow id="F_22" name="aprobado" sourceRef="G_rev1" targetRef="T_comite" />
+    <bpmn:sequenceFlow id="F_23" name="devuelto" sourceRef="G_rev1" targetRef="T_corr1" />
+    <bpmn:sequenceFlow id="F_24" sourceRef="T_corr1" targetRef="T_revante" />
+    <bpmn:sequenceFlow id="F_25" sourceRef="T_comite" targetRef="T_dir" />
+    <bpmn:sequenceFlow id="F_26" sourceRef="T_dir" targetRef="G_dir" />
+    <bpmn:sequenceFlow id="F_27" name="aprobado" sourceRef="G_dir" targetRef="T_cartadir" />
+    <bpmn:sequenceFlow id="F_28" name="devuelto" sourceRef="G_dir" targetRef="G_m1" />
+    <bpmn:sequenceFlow id="F_29" sourceRef="T_cartadir" targetRef="G_m2" />
+    <bpmn:sequenceFlow id="F_30" sourceRef="G_m2" targetRef="T_tec" />
+    <bpmn:sequenceFlow id="F_31" sourceRef="T_tec" targetRef="G_areas" />
+    <bpmn:sequenceFlow id="F_32" name="sí" sourceRef="G_areas" targetRef="G_m1" />
+    <bpmn:sequenceFlow id="F_33" name="no" sourceRef="G_areas" targetRef="G_m4" />
+    <bpmn:sequenceFlow id="F_34" sourceRef="G_m4" targetRef="G_or1" />
+    <bpmn:sequenceFlow id="F_35" sourceRef="G_or1" targetRef="T_rarq" />
+    <bpmn:sequenceFlow id="F_36" sourceRef="G_or1" targetRef="T_ele" />
+    <bpmn:sequenceFlow id="F_37" sourceRef="G_or1" targetRef="T_hid" />
+    <bpmn:sequenceFlow id="F_38" sourceRef="G_or1" targetRef="T_pai" />
+    <bpmn:sequenceFlow id="F_39" sourceRef="T_rarq" targetRef="G_or2" />
+    <bpmn:sequenceFlow id="F_40" sourceRef="T_ele" targetRef="G_or2" />
+    <bpmn:sequenceFlow id="F_41" sourceRef="T_hid" targetRef="G_or2" />
+    <bpmn:sequenceFlow id="F_42" sourceRef="T_pai" targetRef="G_or2" />
+    <bpmn:sequenceFlow id="F_43" sourceRef="G_or2" targetRef="G_fav" />
+    <bpmn:sequenceFlow id="F_44" name="sí" sourceRef="G_fav" targetRef="T_sello" />
+    <bpmn:sequenceFlow id="F_45" name="no" sourceRef="G_fav" targetRef="T_corr2" />
+    <bpmn:sequenceFlow id="F_46" sourceRef="T_corr2" targetRef="G_m4" />
+    <bpmn:sequenceFlow id="F_47" sourceRef="T_sello" targetRef="T_qr" />
+    <bpmn:sequenceFlow id="F_48" sourceRef="T_qr" targetRef="T_autcon" />
+    <bpmn:sequenceFlow id="F_49" sourceRef="T_autcon" targetRef="G_m3" />
+    <bpmn:sequenceFlow id="F_50" sourceRef="G_m3" targetRef="T_reg" />
+    <bpmn:sequenceFlow id="F_51" sourceRef="T_reg" targetRef="G_p3" />
+    <bpmn:sequenceFlow id="F_52" sourceRef="G_p3" targetRef="T_regprop" />
+    <bpmn:sequenceFlow id="F_53" sourceRef="G_p3" targetRef="T_solini" />
+    <bpmn:sequenceFlow id="F_54" sourceRef="T_regprop" targetRef="G_p4" />
+    <bpmn:sequenceFlow id="F_55" sourceRef="T_solini" targetRef="G_p4" />
+    <bpmn:sequenceFlow id="F_56" sourceRef="G_p4" targetRef="T_noobj" />
+    <bpmn:sequenceFlow id="F_57" sourceRef="T_noobj" targetRef="T_lic" />
+    <bpmn:sequenceFlow id="F_58" sourceRef="T_lic" targetRef="G_p5" />
+    <bpmn:sequenceFlow id="F_59" sourceRef="G_p5" targetRef="T_bit" />
+    <bpmn:sequenceFlow id="F_60" sourceRef="G_p5" targetRef="T_pc" />
+    <bpmn:sequenceFlow id="F_61" sourceRef="G_p5" targetRef="T_insp" />
+    <bpmn:sequenceFlow id="F_62" sourceRef="T_pc" targetRef="T_men" />
+    <bpmn:sequenceFlow id="F_63" sourceRef="T_men" targetRef="G_pc" />
+    <bpmn:sequenceFlow id="F_64" name="sí" sourceRef="G_pc" targetRef="T_pc" />
+    <bpmn:sequenceFlow id="F_65" name="no" sourceRef="G_pc" targetRef="G_p6" />
+    <bpmn:sequenceFlow id="F_66" sourceRef="T_bit" targetRef="G_p6" />
+    <bpmn:sequenceFlow id="F_67" sourceRef="T_insp" targetRef="G_p6" />
+    <bpmn:sequenceFlow id="F_68" sourceRef="G_p6" targetRef="T_cierre" />
+    <bpmn:sequenceFlow id="F_69" sourceRef="T_cierre" targetRef="T_esc" />
+    <bpmn:sequenceFlow id="F_70" sourceRef="T_esc" targetRef="G_listo" />
+    <bpmn:sequenceFlow id="F_71" name="no" sourceRef="G_listo" targetRef="T_pend" />
+    <bpmn:sequenceFlow id="F_72" sourceRef="T_pend" targetRef="T_esc" />
+    <bpmn:sequenceFlow id="F_73" name="sí" sourceRef="G_listo" targetRef="T_cert" />
+    <bpmn:sequenceFlow id="F_74" sourceRef="T_cert" targetRef="T_arch" />
+    <bpmn:sequenceFlow id="F_75" sourceRef="T_arch" targetRef="E_end" />
+    <bpmn:textAnnotation id="A_alt">
+      <bpmn:text>Si el propietario no usa el CDE: Legal y Control de Obras confirman la propiedad y Arquitectura valida la carta firmada.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="A_alt_as" sourceRef="A_alt" targetRef="T_legal" />
+    <bpmn:textAnnotation id="A_via">
+      <bpmn:text>Vía mayor: obra nueva, remodelación y anexo. Paneles: paneles solares. Registro: mantenimiento, demolición y paisajismo.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="A_via_as" sourceRef="A_via" targetRef="G_via" />
+    <bpmn:textAnnotation id="A_takeoff">
+      <bpmn:text>Takeoff en vivo contra la normativa: lo que falta bloquea el envío; lo que está fuera de norma solo avisa.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="A_takeoff_as" sourceRef="A_takeoff" targetRef="T_ante" />
+    <bpmn:textAnnotation id="A_carta">
+      <bpmn:text>Sin la carta del Directorio no hay planos técnicos (control en la base de datos).</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="A_carta_as" sourceRef="A_carta" targetRef="T_cartadir" />
+    <bpmn:textAnnotation id="A_paneles">
+      <bpmn:text>Vía mayor: las tres disciplinas. Vía paneles: solo Eléctrica, con la ficha de instalación.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="A_paneles_as" sourceRef="A_paneles" targetRef="G_or1" />
+    <bpmn:textAnnotation id="A_sello">
+      <bpmn:text>Solo Arquitectura sella, y solo con el dictamen favorable vigente de cada disciplina sobre esa versión.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="A_sello_as" sourceRef="A_sello" targetRef="T_sello" />
+    <bpmn:textAnnotation id="A_lic">
+      <bpmn:text>Sin las dos aceptaciones del 01.05 no hay licencia. En la vía registro, Control valida el alcance.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="A_lic_as" sourceRef="A_lic" targetRef="T_lic" />
+    <bpmn:textAnnotation id="A_cierre">
+      <bpmn:text>Bloquea lo incompleto: acta, as built, escombros, puntos de Mensura y modificaciones abiertas.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="A_cierre_as" sourceRef="A_cierre" targetRef="G_listo" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagrama_tramite" name="Trámite de obra">
+    <bpmndi:BPMNPlane id="Plano_tramite" bpmnElement="Colaboracion_tramite">
+      <bpmndi:BPMNShape id="P_tramite_di" bpmnElement="P_tramite" isHorizontal="true">
+        <dc:Bounds x="0" y="0" width="7222" height="1936" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_prop_di" bpmnElement="L_prop" isHorizontal="true" bioc:stroke="#0f172a" bioc:fill="#fbfcfd" color:border-color="#0f172a" color:background-color="#fbfcfd">
+        <dc:Bounds x="30" y="0" width="7192" height="126" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_arq_di" bpmnElement="L_arq" isHorizontal="true" bioc:stroke="#0f172a" bioc:fill="#fbfcfd" color:border-color="#0f172a" color:background-color="#fbfcfd">
+        <dc:Bounds x="30" y="126" width="7192" height="232" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_con_di" bpmnElement="L_con" isHorizontal="true" bioc:stroke="#0f172a" bioc:fill="#fbfcfd" color:border-color="#0f172a" color:background-color="#fbfcfd">
+        <dc:Bounds x="30" y="358" width="7192" height="232" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_ayd_di" bpmnElement="L_ayd" isHorizontal="true" bioc:stroke="#008729" bioc:fill="#f6fbf7" color:border-color="#008729" color:background-color="#f6fbf7">
+        <dc:Bounds x="30" y="590" width="7192" height="232" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_ele_di" bpmnElement="L_ele" isHorizontal="true" bioc:stroke="#0189d3" bioc:fill="#f5fafd" color:border-color="#0189d3" color:background-color="#f5fafd">
+        <dc:Bounds x="30" y="822" width="7192" height="126" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_hid_di" bpmnElement="L_hid" isHorizontal="true" bioc:stroke="#0189d3" bioc:fill="#f5fafd" color:border-color="#0189d3" color:background-color="#f5fafd">
+        <dc:Bounds x="30" y="948" width="7192" height="126" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_pai_di" bpmnElement="L_pai" isHorizontal="true" bioc:stroke="#0189d3" bioc:fill="#f5fafd" color:border-color="#0189d3" color:background-color="#f5fafd">
+        <dc:Bounds x="30" y="1074" width="7192" height="126" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_adm_di" bpmnElement="L_adm" isHorizontal="true" bioc:stroke="#334155" bioc:fill="#f9fafb" color:border-color="#334155" color:background-color="#f9fafb">
+        <dc:Bounds x="30" y="1200" width="7192" height="126" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_leg_di" bpmnElement="L_leg" isHorizontal="true" bioc:stroke="#334155" bioc:fill="#f9fafb" color:border-color="#334155" color:background-color="#f9fafb">
+        <dc:Bounds x="30" y="1326" width="7192" height="126" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_ctl_di" bpmnElement="L_ctl" isHorizontal="true" bioc:stroke="#b45309" bioc:fill="#fefaf4" color:border-color="#b45309" color:background-color="#fefaf4">
+        <dc:Bounds x="30" y="1452" width="7192" height="232" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_men_di" bpmnElement="L_men" isHorizontal="true" bioc:stroke="#b45309" bioc:fill="#fefaf4" color:border-color="#b45309" color:background-color="#fefaf4">
+        <dc:Bounds x="30" y="1684" width="7192" height="126" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_sis_di" bpmnElement="L_sis" isHorizontal="true" bioc:stroke="#64748b" bioc:fill="#f8f9fb" color:border-color="#64748b" color:background-color="#f8f9fb">
+        <dc:Bounds x="30" y="1810" width="7192" height="126" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_start_di" bpmnElement="S_start" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="112" y="45" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_abrir_di" bpmnElement="T_abrir" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="221" y="19" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_carta_di" bpmnElement="T_carta" bioc:stroke="#64748b" bioc:fill="#f1f5f9" color:border-color="#64748b" color:background-color="#f1f5f9">
+        <dc:Bounds x="379" y="1829" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_aceptar_di" bpmnElement="T_aceptar" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="537" y="145" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_acepta_di" bpmnElement="G_acepta" isMarkerVisible="true" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="737" y="164" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="733" y="218" width="59" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_rech_di" bpmnElement="E_rech" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="902" y="45" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_alt_di" bpmnElement="S_alt" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="112" y="277" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_pedir_di" bpmnElement="T_pedir" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="221" y="251" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_alt1_di" bpmnElement="G_alt1" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="421" y="270" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_legal_di" bpmnElement="T_legal" bioc:stroke="#334155" bioc:fill="#f1f5f9" color:border-color="#334155" color:background-color="#f1f5f9">
+        <dc:Bounds x="537" y="1345" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_ctlsol_di" bpmnElement="T_ctlsol" bioc:stroke="#b45309" bioc:fill="#fdf3e7" color:border-color="#b45309" color:background-color="#fdf3e7">
+        <dc:Bounds x="537" y="1471" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_alt2_di" bpmnElement="G_alt2" bioc:stroke="#334155" bioc:fill="#f1f5f9" color:border-color="#334155" color:background-color="#f1f5f9">
+        <dc:Bounds x="737" y="1364" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_valcarta_di" bpmnElement="T_valcarta" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="853" y="609" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_merge_di" bpmnElement="G_merge" isMarkerVisible="true" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="1053" y="164" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_via_di" bpmnElement="G_via" isMarkerVisible="true" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="1211" y="164" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1145" y="154" width="64" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_m1_di" bpmnElement="G_m1" isMarkerVisible="true" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="1369" y="164" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_ante_di" bpmnElement="T_ante" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="1485" y="145" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_revante_di" bpmnElement="T_revante" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="1643" y="609" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_rev1_di" bpmnElement="G_rev1" isMarkerVisible="true" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="1843" y="628" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1833" y="682" width="70" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_corr1_di" bpmnElement="T_corr1" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="1801" y="145" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_comite_di" bpmnElement="T_comite" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="1959" y="609" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_dir_di" bpmnElement="T_dir" bioc:stroke="#334155" bioc:fill="#f1f5f9" color:border-color="#334155" color:background-color="#f1f5f9">
+        <dc:Bounds x="2117" y="1219" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_dir_di" bpmnElement="G_dir" isMarkerVisible="true" bioc:stroke="#334155" bioc:fill="#f1f5f9" color:border-color="#334155" color:background-color="#f1f5f9">
+        <dc:Bounds x="2317" y="1238" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2371" y="1256" width="64" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_cartadir_di" bpmnElement="T_cartadir" bioc:stroke="#64748b" bioc:fill="#f1f5f9" color:border-color="#64748b" color:background-color="#f1f5f9">
+        <dc:Bounds x="2433" y="1829" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_m2_di" bpmnElement="G_m2" isMarkerVisible="true" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="2633" y="164" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_tec_di" bpmnElement="T_tec" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="2749" y="145" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_areas_di" bpmnElement="G_areas" isMarkerVisible="true" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="2949" y="164" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3003" y="175" width="118" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_m4_di" bpmnElement="G_m4" isMarkerVisible="true" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="3107" y="628" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_or1_di" bpmnElement="G_or1" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="3265" y="628" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3231" y="596" width="118" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_rarq_di" bpmnElement="T_rarq" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="3381" y="609" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_ele_di" bpmnElement="T_ele" bioc:stroke="#0189d3" bioc:fill="#e6f4fb" color:border-color="#0189d3" color:background-color="#e6f4fb">
+        <dc:Bounds x="3381" y="841" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_hid_di" bpmnElement="T_hid" bioc:stroke="#0189d3" bioc:fill="#e6f4fb" color:border-color="#0189d3" color:background-color="#e6f4fb">
+        <dc:Bounds x="3381" y="967" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_pai_di" bpmnElement="T_pai" bioc:stroke="#0189d3" bioc:fill="#e6f4fb" color:border-color="#0189d3" color:background-color="#e6f4fb">
+        <dc:Bounds x="3381" y="1093" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_or2_di" bpmnElement="G_or2" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="3581" y="628" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_fav_di" bpmnElement="G_fav" isMarkerVisible="true" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="3739" y="628" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3712" y="682" width="104" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_corr2_di" bpmnElement="T_corr2" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="3697" y="145" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_sello_di" bpmnElement="T_sello" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="3855" y="609" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_qr_di" bpmnElement="T_qr" bioc:stroke="#64748b" bioc:fill="#f1f5f9" color:border-color="#64748b" color:background-color="#f1f5f9">
+        <dc:Bounds x="4013" y="1829" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_autcon_di" bpmnElement="T_autcon" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="4171" y="19" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_m3_di" bpmnElement="G_m3" isMarkerVisible="true" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="4371" y="396" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_reg_di" bpmnElement="T_reg" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="4487" y="377" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_p3_di" bpmnElement="G_p3" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="4687" y="396" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_regprop_di" bpmnElement="T_regprop" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="4803" y="19" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_solini_di" bpmnElement="T_solini" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="4803" y="377" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_p4_di" bpmnElement="G_p4" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="5003" y="396" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_noobj_di" bpmnElement="T_noobj" bioc:stroke="#b45309" bioc:fill="#fdf3e7" color:border-color="#b45309" color:background-color="#fdf3e7">
+        <dc:Bounds x="5119" y="1471" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_lic_di" bpmnElement="T_lic" bioc:stroke="#b45309" bioc:fill="#fdf3e7" color:border-color="#b45309" color:background-color="#fdf3e7">
+        <dc:Bounds x="5277" y="1471" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_p5_di" bpmnElement="G_p5" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="5477" y="396" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_bit_di" bpmnElement="T_bit" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="5593" y="377" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_pc_di" bpmnElement="T_pc" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="5593" y="483" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_men_di" bpmnElement="T_men" bioc:stroke="#b45309" bioc:fill="#fdf3e7" color:border-color="#b45309" color:background-color="#fdf3e7">
+        <dc:Bounds x="5751" y="1703" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_insp_di" bpmnElement="T_insp" bioc:stroke="#b45309" bioc:fill="#fdf3e7" color:border-color="#b45309" color:background-color="#fdf3e7">
+        <dc:Bounds x="5751" y="1471" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_pc_di" bpmnElement="G_pc" isMarkerVisible="true" bioc:stroke="#b45309" bioc:fill="#fdf3e7" color:border-color="#b45309" color:background-color="#fdf3e7">
+        <dc:Bounds x="5951" y="1722" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5927" y="1704" width="98" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_p6_di" bpmnElement="G_p6" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="6109" y="396" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_mod_di" bpmnElement="ESP_mod" isExpanded="false" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="5829" y="713" width="136" height="92" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_pro_di" bpmnElement="ESP_pro" isExpanded="false" bioc:stroke="#334155" bioc:fill="#f1f5f9" color:border-color="#334155" color:background-color="#f1f5f9">
+        <dc:Bounds x="5829" y="1217" width="136" height="92" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_san_di" bpmnElement="ESP_san" isExpanded="false" bioc:stroke="#b45309" bioc:fill="#fdf3e7" color:border-color="#b45309" color:background-color="#fdf3e7">
+        <dc:Bounds x="5829" y="1575" width="136" height="92" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_vig_di" bpmnElement="ESP_vig" isExpanded="false" bioc:stroke="#64748b" bioc:fill="#f1f5f9" color:border-color="#64748b" color:background-color="#f1f5f9">
+        <dc:Bounds x="5829" y="1827" width="136" height="92" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_cierre_di" bpmnElement="T_cierre" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="6225" y="377" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_esc_di" bpmnElement="T_esc" bioc:stroke="#b45309" bioc:fill="#fdf3e7" color:border-color="#b45309" color:background-color="#fdf3e7">
+        <dc:Bounds x="6383" y="1471" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_listo_di" bpmnElement="G_listo" isMarkerVisible="true" bioc:stroke="#b45309" bioc:fill="#fdf3e7" color:border-color="#b45309" color:background-color="#fdf3e7">
+        <dc:Bounds x="6583" y="1490" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6549" y="1544" width="118" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_pend_di" bpmnElement="T_pend" bioc:stroke="#0f172a" bioc:fill="#f8fafc" color:border-color="#0f172a" color:background-color="#f8fafc">
+        <dc:Bounds x="6541" y="483" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_cert_di" bpmnElement="T_cert" bioc:stroke="#b45309" bioc:fill="#fdf3e7" color:border-color="#b45309" color:background-color="#fdf3e7">
+        <dc:Bounds x="6699" y="1471" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_arch_di" bpmnElement="T_arch" bioc:stroke="#64748b" bioc:fill="#f1f5f9" color:border-color="#64748b" color:background-color="#f1f5f9">
+        <dc:Bounds x="6857" y="1829" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_end_di" bpmnElement="E_end" bioc:stroke="#64748b" bioc:fill="#f1f5f9" color:border-color="#64748b" color:background-color="#f1f5f9">
+        <dc:Bounds x="7064" y="1855" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F_1_di" bpmnElement="F_1" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="148" y="63" />
+        <di:waypoint x="221" y="63" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_2_di" bpmnElement="F_2" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="355" y="63" />
+        <di:waypoint x="367" y="63" />
+        <di:waypoint x="367" y="1873" />
+        <di:waypoint x="379" y="1873" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_3_di" bpmnElement="F_3" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="513" y="1873" />
+        <di:waypoint x="525" y="1873" />
+        <di:waypoint x="525" y="189" />
+        <di:waypoint x="537" y="189" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_4_di" bpmnElement="F_4" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="671" y="189" />
+        <di:waypoint x="737" y="189" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_5_di" bpmnElement="F_5" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="787" y="189" />
+        <di:waypoint x="1053" y="189" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="793" y="171" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_6_di" bpmnElement="F_6" bioc:stroke="#c2410c" color:border-color="#c2410c">
+        <di:waypoint x="762" y="164" />
+        <di:waypoint x="762" y="63" />
+        <di:waypoint x="902" y="63" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="768" y="146" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_7_di" bpmnElement="F_7" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="148" y="295" />
+        <di:waypoint x="221" y="295" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_8_di" bpmnElement="F_8" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="355" y="295" />
+        <di:waypoint x="421" y="295" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_9_di" bpmnElement="F_9" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="446" y="320" />
+        <di:waypoint x="446" y="1389" />
+        <di:waypoint x="537" y="1389" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_10_di" bpmnElement="F_10" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="446" y="320" />
+        <di:waypoint x="446" y="1515" />
+        <di:waypoint x="537" y="1515" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_11_di" bpmnElement="F_11" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="671" y="1389" />
+        <di:waypoint x="737" y="1389" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_12_di" bpmnElement="F_12" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="671" y="1515" />
+        <di:waypoint x="762" y="1515" />
+        <di:waypoint x="762" y="1414" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_13_di" bpmnElement="F_13" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="762" y="1364" />
+        <di:waypoint x="762" y="653" />
+        <di:waypoint x="853" y="653" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_14_di" bpmnElement="F_14" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="987" y="653" />
+        <di:waypoint x="1078" y="653" />
+        <di:waypoint x="1078" y="214" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_15_di" bpmnElement="F_15" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="1103" y="189" />
+        <di:waypoint x="1211" y="189" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_16_di" bpmnElement="F_16" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="1261" y="189" />
+        <di:waypoint x="1369" y="189" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1267" y="171" width="39" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_17_di" bpmnElement="F_17" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="1236" y="164" />
+        <di:waypoint x="1236" y="63" />
+        <di:waypoint x="2658" y="63" />
+        <di:waypoint x="2658" y="164" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1242" y="146" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_18_di" bpmnElement="F_18" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="1236" y="214" />
+        <di:waypoint x="1236" y="421" />
+        <di:waypoint x="4371" y="421" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1242" y="218" width="55" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_19_di" bpmnElement="F_19" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="1419" y="189" />
+        <di:waypoint x="1485" y="189" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_20_di" bpmnElement="F_20" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="1619" y="189" />
+        <di:waypoint x="1631" y="189" />
+        <di:waypoint x="1631" y="653" />
+        <di:waypoint x="1643" y="653" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_21_di" bpmnElement="F_21" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="1777" y="653" />
+        <di:waypoint x="1843" y="653" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_22_di" bpmnElement="F_22" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="1893" y="653" />
+        <di:waypoint x="1959" y="653" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1899" y="635" width="55" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_23_di" bpmnElement="F_23" bioc:stroke="#c2410c" color:border-color="#c2410c">
+        <di:waypoint x="1868" y="628" />
+        <di:waypoint x="1868" y="233" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1874" y="610" width="55" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_24_di" bpmnElement="F_24" bioc:stroke="#c2410c" color:border-color="#c2410c">
+        <di:waypoint x="1801" y="189" />
+        <di:waypoint x="1710" y="189" />
+        <di:waypoint x="1710" y="609" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_25_di" bpmnElement="F_25" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="2093" y="653" />
+        <di:waypoint x="2105" y="653" />
+        <di:waypoint x="2105" y="1263" />
+        <di:waypoint x="2117" y="1263" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_26_di" bpmnElement="F_26" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="2251" y="1263" />
+        <di:waypoint x="2317" y="1263" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_27_di" bpmnElement="F_27" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="2342" y="1288" />
+        <di:waypoint x="2342" y="1873" />
+        <di:waypoint x="2433" y="1873" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2348" y="1292" width="55" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_28_di" bpmnElement="F_28" bioc:stroke="#c2410c" color:border-color="#c2410c">
+        <di:waypoint x="2342" y="1238" />
+        <di:waypoint x="2342" y="527" />
+        <di:waypoint x="1394" y="527" />
+        <di:waypoint x="1394" y="214" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2348" y="1220" width="55" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_29_di" bpmnElement="F_29" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="2567" y="1873" />
+        <di:waypoint x="2658" y="1873" />
+        <di:waypoint x="2658" y="214" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_30_di" bpmnElement="F_30" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="2683" y="189" />
+        <di:waypoint x="2749" y="189" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_31_di" bpmnElement="F_31" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="2883" y="189" />
+        <di:waypoint x="2949" y="189" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_32_di" bpmnElement="F_32" bioc:stroke="#c2410c" color:border-color="#c2410c">
+        <di:waypoint x="2974" y="164" />
+        <di:waypoint x="2974" y="140" />
+        <di:waypoint x="1394" y="140" />
+        <di:waypoint x="1394" y="164" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2980" y="146" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_33_di" bpmnElement="F_33" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="2974" y="214" />
+        <di:waypoint x="2974" y="653" />
+        <di:waypoint x="3107" y="653" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2980" y="218" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_34_di" bpmnElement="F_34" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="3157" y="653" />
+        <di:waypoint x="3265" y="653" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_35_di" bpmnElement="F_35" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="3315" y="653" />
+        <di:waypoint x="3381" y="653" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_36_di" bpmnElement="F_36" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="3290" y="678" />
+        <di:waypoint x="3290" y="885" />
+        <di:waypoint x="3381" y="885" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_37_di" bpmnElement="F_37" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="3290" y="678" />
+        <di:waypoint x="3290" y="1011" />
+        <di:waypoint x="3381" y="1011" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_38_di" bpmnElement="F_38" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="3290" y="678" />
+        <di:waypoint x="3290" y="1137" />
+        <di:waypoint x="3381" y="1137" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_39_di" bpmnElement="F_39" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="3515" y="653" />
+        <di:waypoint x="3581" y="653" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_40_di" bpmnElement="F_40" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="3515" y="885" />
+        <di:waypoint x="3606" y="885" />
+        <di:waypoint x="3606" y="678" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_41_di" bpmnElement="F_41" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="3515" y="1011" />
+        <di:waypoint x="3606" y="1011" />
+        <di:waypoint x="3606" y="678" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_42_di" bpmnElement="F_42" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="3515" y="1137" />
+        <di:waypoint x="3606" y="1137" />
+        <di:waypoint x="3606" y="678" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_43_di" bpmnElement="F_43" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="3631" y="653" />
+        <di:waypoint x="3739" y="653" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_44_di" bpmnElement="F_44" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="3789" y="653" />
+        <di:waypoint x="3855" y="653" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3795" y="635" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_45_di" bpmnElement="F_45" bioc:stroke="#c2410c" color:border-color="#c2410c">
+        <di:waypoint x="3764" y="628" />
+        <di:waypoint x="3764" y="233" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3770" y="610" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_46_di" bpmnElement="F_46" bioc:stroke="#c2410c" color:border-color="#c2410c">
+        <di:waypoint x="3697" y="189" />
+        <di:waypoint x="3132" y="189" />
+        <di:waypoint x="3132" y="628" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_47_di" bpmnElement="F_47" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="3989" y="653" />
+        <di:waypoint x="4001" y="653" />
+        <di:waypoint x="4001" y="1873" />
+        <di:waypoint x="4013" y="1873" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_48_di" bpmnElement="F_48" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="4147" y="1873" />
+        <di:waypoint x="4159" y="1873" />
+        <di:waypoint x="4159" y="63" />
+        <di:waypoint x="4171" y="63" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_49_di" bpmnElement="F_49" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="4305" y="63" />
+        <di:waypoint x="4396" y="63" />
+        <di:waypoint x="4396" y="396" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_50_di" bpmnElement="F_50" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="4421" y="421" />
+        <di:waypoint x="4487" y="421" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_51_di" bpmnElement="F_51" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="4621" y="421" />
+        <di:waypoint x="4687" y="421" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_52_di" bpmnElement="F_52" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="4712" y="396" />
+        <di:waypoint x="4712" y="63" />
+        <di:waypoint x="4803" y="63" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_53_di" bpmnElement="F_53" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="4737" y="421" />
+        <di:waypoint x="4803" y="421" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_54_di" bpmnElement="F_54" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="4937" y="63" />
+        <di:waypoint x="5028" y="63" />
+        <di:waypoint x="5028" y="396" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_55_di" bpmnElement="F_55" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="4937" y="421" />
+        <di:waypoint x="5003" y="421" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_56_di" bpmnElement="F_56" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="5028" y="446" />
+        <di:waypoint x="5028" y="1515" />
+        <di:waypoint x="5119" y="1515" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_57_di" bpmnElement="F_57" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="5253" y="1515" />
+        <di:waypoint x="5277" y="1515" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_58_di" bpmnElement="F_58" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="5411" y="1515" />
+        <di:waypoint x="5502" y="1515" />
+        <di:waypoint x="5502" y="446" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_59_di" bpmnElement="F_59" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="5527" y="421" />
+        <di:waypoint x="5593" y="421" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_60_di" bpmnElement="F_60" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="5502" y="446" />
+        <di:waypoint x="5502" y="527" />
+        <di:waypoint x="5593" y="527" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_61_di" bpmnElement="F_61" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="5502" y="446" />
+        <di:waypoint x="5502" y="1515" />
+        <di:waypoint x="5751" y="1515" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_62_di" bpmnElement="F_62" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="5727" y="527" />
+        <di:waypoint x="5739" y="527" />
+        <di:waypoint x="5739" y="1747" />
+        <di:waypoint x="5751" y="1747" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_63_di" bpmnElement="F_63" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="5885" y="1747" />
+        <di:waypoint x="5951" y="1747" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_64_di" bpmnElement="F_64" bioc:stroke="#c2410c" color:border-color="#c2410c">
+        <di:waypoint x="5976" y="1772" />
+        <di:waypoint x="5976" y="1800" />
+        <di:waypoint x="5660" y="1800" />
+        <di:waypoint x="5660" y="571" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5982" y="1776" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_65_di" bpmnElement="F_65" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="6001" y="1747" />
+        <di:waypoint x="6134" y="1747" />
+        <di:waypoint x="6134" y="446" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6007" y="1729" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_66_di" bpmnElement="F_66" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="5727" y="421" />
+        <di:waypoint x="6109" y="421" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_67_di" bpmnElement="F_67" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="5885" y="1515" />
+        <di:waypoint x="6134" y="1515" />
+        <di:waypoint x="6134" y="446" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_68_di" bpmnElement="F_68" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="6159" y="421" />
+        <di:waypoint x="6225" y="421" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_69_di" bpmnElement="F_69" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="6359" y="421" />
+        <di:waypoint x="6371" y="421" />
+        <di:waypoint x="6371" y="1515" />
+        <di:waypoint x="6383" y="1515" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_70_di" bpmnElement="F_70" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="6517" y="1515" />
+        <di:waypoint x="6583" y="1515" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_71_di" bpmnElement="F_71" bioc:stroke="#c2410c" color:border-color="#c2410c">
+        <di:waypoint x="6608" y="1490" />
+        <di:waypoint x="6608" y="571" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6614" y="1472" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_72_di" bpmnElement="F_72" bioc:stroke="#c2410c" color:border-color="#c2410c">
+        <di:waypoint x="6541" y="527" />
+        <di:waypoint x="6450" y="527" />
+        <di:waypoint x="6450" y="1471" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_73_di" bpmnElement="F_73" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="6633" y="1515" />
+        <di:waypoint x="6699" y="1515" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6639" y="1497" width="23" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_74_di" bpmnElement="F_74" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="6833" y="1515" />
+        <di:waypoint x="6845" y="1515" />
+        <di:waypoint x="6845" y="1873" />
+        <di:waypoint x="6857" y="1873" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_75_di" bpmnElement="F_75" bioc:stroke="#475569" color:border-color="#475569">
+        <di:waypoint x="6991" y="1873" />
+        <di:waypoint x="7064" y="1873" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A_alt_di" bpmnElement="A_alt">
+        <dc:Bounds x="890" y="1358" width="250" height="63" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="A_alt_as_di" bpmnElement="A_alt_as">
+        <di:waypoint x="890" y="1389" />
+        <di:waypoint x="671" y="1389" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A_via_di" bpmnElement="A_via">
+        <dc:Bounds x="716" y="496" width="250" height="63" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="A_via_as_di" bpmnElement="A_via_as">
+        <di:waypoint x="966" y="496" />
+        <di:waypoint x="1236" y="214" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A_takeoff_di" bpmnElement="A_takeoff">
+        <dc:Bounds x="2032" y="264" width="240" height="63" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="A_takeoff_as_di" bpmnElement="A_takeoff_as">
+        <di:waypoint x="2032" y="264" />
+        <di:waypoint x="1552" y="233" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A_carta_di" bpmnElement="A_carta">
+        <dc:Bounds x="2801" y="1842" width="220" height="63" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="A_carta_as_di" bpmnElement="A_carta_as">
+        <di:waypoint x="2801" y="1873" />
+        <di:waypoint x="2567" y="1873" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A_paneles_di" bpmnElement="A_paneles">
+        <dc:Bounds x="3217" y="728" width="210" height="63" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="A_paneles_as_di" bpmnElement="A_paneles_as">
+        <di:waypoint x="3290" y="728" />
+        <di:waypoint x="3290" y="678" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A_sello_di" bpmnElement="A_sello">
+        <dc:Bounds x="3902" y="728" width="230" height="63" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="A_sello_as_di" bpmnElement="A_sello_as">
+        <di:waypoint x="3922" y="728" />
+        <di:waypoint x="3922" y="697" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A_lic_di" bpmnElement="A_lic">
+        <dc:Bounds x="5155" y="1590" width="220" height="63" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="A_lic_as_di" bpmnElement="A_lic_as">
+        <di:waypoint x="5344" y="1590" />
+        <di:waypoint x="5344" y="1559" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A_cierre_di" bpmnElement="A_cierre">
+        <dc:Bounds x="6578" y="1590" width="250" height="63" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="A_cierre_as_di" bpmnElement="A_cierre_as">
+        <di:waypoint x="6608" y="1590" />
+        <di:waypoint x="6608" y="1540" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="ESP_mod_diagram">
+    <bpmndi:BPMNPlane id="ESP_mod_plane" bpmnElement="ESP_mod">
+      <bpmndi:BPMNShape id="ESP_mod_1_di" bpmnElement="ESP_mod_1" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="162" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_mod_2_di" bpmnElement="ESP_mod_2" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="303" y="156" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_mod_3_di" bpmnElement="ESP_mod_3" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="493" y="156" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_mod_4_di" bpmnElement="ESP_mod_4" bioc:stroke="#008729" bioc:fill="#e8f5ec" color:border-color="#008729" color:background-color="#e8f5ec">
+        <dc:Bounds x="732" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ESP_mod_F1_di" bpmnElement="ESP_mod_F1">
+        <di:waypoint x="198" y="200" />
+        <di:waypoint x="303" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ESP_mod_F2_di" bpmnElement="ESP_mod_F2">
+        <di:waypoint x="437" y="200" />
+        <di:waypoint x="493" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ESP_mod_F3_di" bpmnElement="ESP_mod_F3">
+        <di:waypoint x="627" y="200" />
+        <di:waypoint x="732" y="200" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="ESP_pro_diagram">
+    <bpmndi:BPMNPlane id="ESP_pro_plane" bpmnElement="ESP_pro">
+      <bpmndi:BPMNShape id="ESP_pro_1_di" bpmnElement="ESP_pro_1" bioc:stroke="#334155" bioc:fill="#f1f5f9" color:border-color="#334155" color:background-color="#f1f5f9">
+        <dc:Bounds x="162" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_pro_2_di" bpmnElement="ESP_pro_2" bioc:stroke="#334155" bioc:fill="#f1f5f9" color:border-color="#334155" color:background-color="#f1f5f9">
+        <dc:Bounds x="303" y="156" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_pro_3_di" bpmnElement="ESP_pro_3" bioc:stroke="#334155" bioc:fill="#f1f5f9" color:border-color="#334155" color:background-color="#f1f5f9">
+        <dc:Bounds x="493" y="156" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_pro_4_di" bpmnElement="ESP_pro_4" bioc:stroke="#334155" bioc:fill="#f1f5f9" color:border-color="#334155" color:background-color="#f1f5f9">
+        <dc:Bounds x="732" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ESP_pro_F1_di" bpmnElement="ESP_pro_F1">
+        <di:waypoint x="198" y="200" />
+        <di:waypoint x="303" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ESP_pro_F2_di" bpmnElement="ESP_pro_F2">
+        <di:waypoint x="437" y="200" />
+        <di:waypoint x="493" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ESP_pro_F3_di" bpmnElement="ESP_pro_F3">
+        <di:waypoint x="627" y="200" />
+        <di:waypoint x="732" y="200" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="ESP_san_diagram">
+    <bpmndi:BPMNPlane id="ESP_san_plane" bpmnElement="ESP_san">
+      <bpmndi:BPMNShape id="ESP_san_1_di" bpmnElement="ESP_san_1" bioc:stroke="#b45309" bioc:fill="#fdf3e7" color:border-color="#b45309" color:background-color="#fdf3e7">
+        <dc:Bounds x="162" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_san_2_di" bpmnElement="ESP_san_2" bioc:stroke="#b45309" bioc:fill="#fdf3e7" color:border-color="#b45309" color:background-color="#fdf3e7">
+        <dc:Bounds x="303" y="156" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_san_3_di" bpmnElement="ESP_san_3" bioc:stroke="#b45309" bioc:fill="#fdf3e7" color:border-color="#b45309" color:background-color="#fdf3e7">
+        <dc:Bounds x="493" y="156" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_san_4_di" bpmnElement="ESP_san_4" bioc:stroke="#b45309" bioc:fill="#fdf3e7" color:border-color="#b45309" color:background-color="#fdf3e7">
+        <dc:Bounds x="732" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ESP_san_F1_di" bpmnElement="ESP_san_F1">
+        <di:waypoint x="198" y="200" />
+        <di:waypoint x="303" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ESP_san_F2_di" bpmnElement="ESP_san_F2">
+        <di:waypoint x="437" y="200" />
+        <di:waypoint x="493" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ESP_san_F3_di" bpmnElement="ESP_san_F3">
+        <di:waypoint x="627" y="200" />
+        <di:waypoint x="732" y="200" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="ESP_vig_diagram">
+    <bpmndi:BPMNPlane id="ESP_vig_plane" bpmnElement="ESP_vig">
+      <bpmndi:BPMNShape id="ESP_vig_1_di" bpmnElement="ESP_vig_1" bioc:stroke="#64748b" bioc:fill="#f1f5f9" color:border-color="#64748b" color:background-color="#f1f5f9">
+        <dc:Bounds x="162" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_vig_2_di" bpmnElement="ESP_vig_2" bioc:stroke="#64748b" bioc:fill="#f1f5f9" color:border-color="#64748b" color:background-color="#f1f5f9">
+        <dc:Bounds x="303" y="156" width="134" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESP_vig_3_di" bpmnElement="ESP_vig_3" bioc:stroke="#64748b" bioc:fill="#f1f5f9" color:border-color="#64748b" color:background-color="#f1f5f9">
+        <dc:Bounds x="542" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="ESP_vig_F1_di" bpmnElement="ESP_vig_F1">
+        <di:waypoint x="198" y="200" />
+        <di:waypoint x="303" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ESP_vig_F2_di" bpmnElement="ESP_vig_F2">
+        <di:waypoint x="437" y="200" />
+        <di:waypoint x="542" y="200" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

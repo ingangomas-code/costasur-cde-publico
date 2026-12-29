@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cómo funciona el Costasur CDE</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm 17mm 20mm;
+      }
+      @page :first {
+        margin: 0;
+      }
+      html,
+      body {
+        background: #fff;
+      }
+      body {
+        font-size: 10.5pt;
+        line-height: 1.6;
+      }
+      .hoja {
+        max-width: 176mm;
+        margin: 0 auto;
+      }
+
+      /* Portada */
+      .portada {
+        position: relative;
+        height: 297mm;
+        width: 210mm;
+        margin: 0 auto;
+        overflow: hidden;
+        break-after: page;
+        background: var(--grafito);
+        color: #fff;
+      }
+      .portada img.foto {
+        position: absolute;
+        inset: 0 0 auto 0;
+        width: 100%;
+        height: 62%;
+        object-fit: cover;
+      }
+      .portada .velo {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 62%;
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0) 55%, var(--grafito) 100%);
+      }
+      .portada .texto {
+        position: absolute;
+        left: 20mm;
+        right: 20mm;
+        bottom: 26mm;
+      }
+      .portada .logo {
+        height: 13mm;
+        margin-bottom: 14mm;
+      }
+      .portada .ante {
+        font-size: 10pt;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #7fd39a;
+        margin: 0 0 4mm;
+      }
+      .portada h1 {
+        margin: 0;
+        font-size: 34pt;
+        line-height: 1.08;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .portada .bajada {
+        margin: 6mm 0 0;
+        max-width: 140mm;
+        font-size: 13pt;
+        line-height: 1.5;
+        font-weight: 300;
+        color: rgba(255, 255, 255, 0.82);
+      }
+      .portada .datos {
+        margin-top: 14mm;
+        display: flex;
+        gap: 10mm;
+        font-size: 9pt;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      /* Texto */
+      h2 {
+        margin: 0 0 3mm;
+        font-size: 20pt;
+        line-height: 1.15;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: var(--grafito);
+      }
+      h3 {
+        margin: 7mm 0 2mm;
+        font-size: 12.5pt;
+        font-weight: 600;
+        color: var(--grafito);
+      }
+      p {
+        margin: 0 0 3mm;
+        color: var(--texto);
+      }
+      .seccion {
+        break-before: page;
+      }
+      .junto {
+        break-inside: avoid;
+      }
+      .numero {
+        font-size: 9pt;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--verde);
+        margin: 0 0 2mm;
+      }
+      .entrada-sec {
+        font-size: 12pt;
+        line-height: 1.55;
+        color: var(--texto-2);
+        font-weight: 400;
+        margin-bottom: 6mm;
+      }
+      ul.lista {
+        margin: 0 0 4mm;
+        padding-left: 5mm;
+      }
+      ul.lista li {
+        margin: 0 0 1.6mm;
+      }
+      figure {
+        margin: 4mm 0;
+        break-inside: avoid;
+      }
+      figure img {
+        width: 100%;
+        display: block;
+        border-radius: 3mm;
+        border: 0.3mm solid var(--borde);
+      }
+      figure.foto img {
+        border: none;
+        height: 62mm;
+        object-fit: cover;
+      }
+      figcaption {
+        margin-top: 2mm;
+        font-size: 8.5pt;
+        color: var(--texto-3);
+      }
+      .nota {
+        display: flex;
+        gap: 3mm;
+        align-items: flex-start;
+        padding: 4mm 5mm;
+        border-radius: 3mm;
+        background: var(--verde-suave);
+        color: var(--verde-tinta);
+        font-size: 10pt;
+        margin: 4mm 0;
+        break-inside: avoid;
+      }
+      .nota.ambar {
+        background: var(--ambar-suave);
+        color: var(--ambar-tinta);
+      }
+      .nota .icono {
+        font-size: 18px;
+        margin-top: 1px;
+      }
+
+      /* Tablas */
+      table.t {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.5pt;
+        margin: 3mm 0 5mm;
+      }
+      table.t th {
+        text-align: left;
+        font-size: 8pt;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--texto-3);
+        padding: 0 3mm 2mm 0;
+        border-bottom: 0.3mm solid var(--borde);
+      }
+      table.t td {
+        vertical-align: top;
+        padding: 2.4mm 3mm 2.4mm 0;
+        border-bottom: 0.3mm solid var(--borde-suave);
+        line-height: 1.45;
+      }
+      table.t td:first-child {
+        font-weight: 600;
+        color: var(--grafito);
+        white-space: nowrap;
+      }
+      table.t tr {
+        break-inside: avoid;
+      }
+
+      /* Fichas de fase */
+      .fase {
+        break-inside: avoid;
+        border: 0.3mm solid var(--borde);
+        border-radius: 3.5mm;
+        padding: 5mm 6mm 4mm;
+        margin: 0 0 4mm;
+      }
+      .fase-cab {
+        display: flex;
+        align-items: baseline;
+        gap: 3mm;
+        margin-bottom: 2mm;
+      }
+      .fase-cab .n {
+        font-size: 9pt;
+        font-weight: 600;
+        color: var(--texto-3);
+        letter-spacing: 0.1em;
+      }
+      .fase-cab h3 {
+        margin: 0;
+      }
+      .fase dl {
+        display: grid;
+        grid-template-columns: 30mm 1fr;
+        gap: 1.5mm 4mm;
+        margin: 0;
+        font-size: 9.8pt;
+      }
+      .fase dt {
+        font-weight: 600;
+        color: var(--texto-2);
+        font-size: 8.5pt;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding-top: 0.6mm;
+      }
+      .fase dd {
+        margin: 0;
+        line-height: 1.5;
+      }
+      .fase dd.control {
+        color: var(--ambar-tinta);
+      }
+
+      .indice {
+        columns: 2;
+        column-gap: 10mm;
+        padding: 0;
+        list-style: none;
+        margin: 6mm 0;
+      }
+      .indice li {
+        display: flex;
+        gap: 3mm;
+        padding: 2.2mm 0;
+        border-bottom: 0.3mm solid var(--borde-suave);
+        break-inside: avoid;
+      }
+      .indice b {
+        color: var(--verde);
+        font-weight: 600;
+        width: 7mm;
+      }
+      @media screen {
+        body {
+          background: var(--fondo);
+        }
+        .hoja {
+          background: #fff;
+          padding: 18mm 17mm;
+          margin: 10mm auto;
+          max-width: 210mm;
+          box-shadow: var(--sombra);
+          border-radius: 4mm;
+        }
+        .seccion {
+          margin-top: 16mm;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Portada -->
+    <section class="portada">
+      <img
+        class="foto"
+        src="img/portada.png"
+        alt="Vista aérea ilustrativa de una urbanización caribeña con villas, campo de golf y mar"
+      />
+      <div class="velo"></div>
+      <div class="texto">
+        <img
+          class="logo"
+          src="../../web/public/brand/05-costasur-imagotipo-horizontal-blanco.svg"
+          alt="Costasur Casa de Campo"
+        />
+        <p class="ante">Guía del sistema</p>
+        <h1>Cómo funciona el<br />Costasur CDE</h1>
+        <p class="bajada">
+          El entorno común de datos para revisar e inspeccionar las obras de Casa de Campo: qué es,
+          quién hace qué y qué pasa en cada fase de un trámite.
+        </p>
+        <div class="datos">
+          <span>Versión 1 · noviembre de 2026</span><span>Trabajo Fin de Máster</span
+          ><span>Datos de ejemplo ficticios</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="hoja">
+      <!-- Índice -->
+      <p class="numero">Contenido</p>
+      <h2>En esta guía</h2>
+      <ul class="indice">
+        <li><b>1</b>Qué es el CDE y para qué sirve</li>
+        <li><b>2</b>Las reglas de fondo</li>
+        <li><b>3</b>Quién es quién</li>
+        <li><b>4</b>El recorrido de un trámite</li>
+        <li><b>5</b>Fase por fase</li>
+        <li><b>6</b>La revisión de planos: dictamen y sello</li>
+        <li><b>7</b>El visor, fuente de revisión</li>
+        <li><b>8</b>Qué hace cada quien en cada fase</li>
+        <li><b>9</b>Cómo está construido</li>
+        <li><b>10</b>Glosario</li>
+      </ul>
+      <div class="nota">
+        <span class="icono">info</span>
+        <span
+          >Las infografías de esta guía también están sueltas, en PNG y en un PDF apaisado, para
+          usarlas en presentaciones. Todos los nombres, expedientes y cifras de ejemplo son
+          ficticios.</span
+        >
+      </div>
+
+      <!-- 1 -->
+      <section class="seccion">
+        <p class="numero">1 · El sistema</p>
+        <h2>Qué es el CDE y para qué sirve</h2>
+        <p class="entrada-sec">
+          El Costasur CDE es el lugar común donde propietarios, arquitectos, contratistas y los
+          departamentos de Costasur tramitan, revisan e inspeccionan cada obra de Casa de Campo, con
+          la normativa de la urbanización como referencia.
+        </p>
+        <p>
+          Un CDE (<i>Common Data Environment</i>, entorno común de datos) es, según la norma ISO
+          19650, la fuente única de la información de un proyecto: los documentos viven en un solo
+          sitio, con sus versiones, su estado y el registro de quién hizo qué. En Costasur ese
+          principio se aplica al control de las obras: en lugar de carpetas, correos y papeles
+          sueltos, cada trámite tiene un expediente donde se suben los planos, se revisan, se sellan
+          y se inspecciona la obra.
+        </p>
+        <p>
+          El centro del sistema es el <b>activo</b>: el solar, el punto de villa o la villa. Es
+          permanente. Los expedientes (una obra nueva, una remodelación, un mantenimiento…) y las
+          personas que los llevan son temporales: pasan, y el activo conserva su historia completa.
+        </p>
+        <figure>
+          <img
+            src="exportes/infografia-1-sistema.png"
+            alt="Infografía: el Costasur CDE en una imagen"
+          />
+          <figcaption>
+            Infografía 1. El activo en el centro, los externos que tramitan y los departamentos que
+            revisan.
+          </figcaption>
+        </figure>
+        <div class="junto">
+          <h3>Lo que el CDE no es</h3>
+          <ul class="lista">
+            <li>
+              <b>No es un sistema de seguimiento de obra.</b> No mide el avance ni lleva cronogramas
+              de ejecución: verifica que se construya lo aprobado y como dice la normativa.
+            </li>
+            <li>
+              <b>No maneja dinero.</b> No hay presupuestos, costos ni cobros. Las multas y la tasa
+              de licencia aparecen solo como montos de referencia.
+            </li>
+            <li>
+              <b>No decide las excepciones.</b> Si algo sale fuera de norma, el sistema avisa; quien
+              decide es Costasur, en el Comité de Diseño o el Directorio de Planificación.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="seccion">
+        <p class="numero">2 · Principios</p>
+        <h2>Las reglas de fondo</h2>
+        <p class="entrada-sec">Seis ideas explican casi todo lo que hace el sistema.</p>
+        <table class="t">
+          <tr>
+            <th style="width: 52mm">Regla</th>
+            <th>Qué significa en la práctica</th>
+          </tr>
+          <tr>
+            <td>El activo es permanente</td>
+            <td>
+              Un solar no se duplica por una obra nueva. Cuando la obra termina, el expediente se
+              archiva y el solar pasa a villa en su propio historial.
+            </td>
+          </tr>
+          <tr>
+            <td>Las reglas viven en la base de datos</td>
+            <td>
+              Cada fase tiene controles reales: si falta la Carta de aprobación, no se abren los
+              planos técnicos, aunque alguien intente saltarse la pantalla.
+            </td>
+          </tr>
+          <tr>
+            <td>Avisa, no bloquea</td>
+            <td>
+              Un dato fuera de norma (por ejemplo, 47,8 % de construcción con un límite de 45 %) se
+              marca como aviso y deja someter. Costasur decide.
+            </td>
+          </tr>
+          <tr>
+            <td>Solo bloquea lo incompleto</td>
+            <td>
+              Lo único que el sistema frena por sí mismo son los documentos y datos obligatorios que
+              faltan.
+            </td>
+          </tr>
+          <tr>
+            <td>Nada se borra</td>
+            <td>
+              Cada versión de un plano queda con su huella digital (sha256). Decisiones, eventos y
+              cambios quedan auditados.
+            </td>
+          </tr>
+          <tr>
+            <td>Cada quien ve lo suyo</td>
+            <td>
+              El propietario ve sus propiedades y el sello de sus planos, sin datos internos.
+              Administración General supervisa el trabajo, pero no ve datos personales de
+              propietarios.
+            </td>
+          </tr>
+        </table>
+        <div class="nota ambar">
+          <span class="icono">warning</span>
+          <span
+            ><b>Una sola puerta de entrada.</b> Todo trámite empieza con «Nuevo trámite». El tipo de
+            obra ajusta los requisitos y el recorrido; no hay caminos paralelos. Tampoco existe la
+            «obra menor»: los trabajos pequeños son mantenimiento.</span
+          >
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="seccion">
+        <p class="numero">3 · Las personas</p>
+        <h2>Quién es quién</h2>
+        <p class="entrada-sec">
+          El CDE tiene trece perfiles. Tres son externos y tramitan; diez son de Costasur y revisan,
+          inspeccionan o supervisan. Cada persona entra con su perfil y ve solo lo que le
+          corresponde.
+        </p>
+        <figure>
+          <img
+            src="exportes/infografia-3-organigrama.png"
+            alt="Organigrama funcional de los 13 perfiles"
+          />
+          <figcaption>
+            Infografía 3. Agrupación funcional del sistema; no es el organigrama oficial de
+            Costasur.
+          </figcaption>
+        </figure>
+        <h3>Los perfiles uno a uno</h3>
+        <table class="t">
+          <tr>
+            <th style="width: 40mm">Perfil</th>
+            <th>Qué hace en el CDE</th>
+          </tr>
+          <tr>
+            <td>Propietario</td>
+            <td>
+              Entra directo a «Mis Propiedades». Autoriza a quien tramita, llena sus datos del
+              Formulario de Entrega, autoriza a su contratista, acepta el Registro de Obra y sigue
+              su expediente. Ve el sello de sus planos, no las revisiones internas.
+            </td>
+          </tr>
+          <tr>
+            <td>Arquitecto</td>
+            <td>
+              Llena el Formulario de Entrega con el takeoff en vivo, sube los planos de cada hoja,
+              somete versiones, corrige lo devuelto y pide modificaciones con la obra en marcha.
+            </td>
+          </tr>
+          <tr>
+            <td>Contratista</td>
+            <td>
+              Llena el Registro de Obra (01.05), sube el cronograma y el comprobante de la tasa,
+              pide los puntos de control de Mensura, la prórroga y el cierre.
+            </td>
+          </tr>
+          <tr>
+            <td>Arquitectura y Diseño</td>
+            <td>
+              Revisión Técnica. Revisa el anteproyecto, emite la recomendación del Comité de Diseño
+              y es el único departamento que sella los planos. Evalúa también los límites en puntos
+              de villa.
+            </td>
+          </tr>
+          <tr>
+            <td>Electricidad</td>
+            <td>Da su dictamen sobre los planos eléctricos y la ficha de paneles solares.</td>
+          </tr>
+          <tr>
+            <td>Hidrosanitaria</td>
+            <td>Da su dictamen sobre los planos hidrosanitarios.</td>
+          </tr>
+          <tr>
+            <td>Paisajismo</td>
+            <td>Da su dictamen sobre los planos de paisajismo y áreas exteriores.</td>
+          </tr>
+          <tr>
+            <td>Legal</td>
+            <td>Valida autorizaciones y documentos legales en cualquier fase abierta.</td>
+          </tr>
+          <tr>
+            <td>Control de Obras</td>
+            <td>
+              Inspectores. Registran la no objeción y la reunión en sitio, emiten la licencia,
+              verifican linderos, retiros, alturas y NPT, sancionan con el catálogo de 38
+              infracciones y cierran la obra.
+            </td>
+          </tr>
+          <tr>
+            <td>Mensura</td>
+            <td>
+              Hace el levantamiento de límites y confirma los puntos de control: límites y NPT,
+              zapata, excavación y relleno, losas, techo y acceso vehicular.
+            </td>
+          </tr>
+          <tr>
+            <td>Seguridad</td>
+            <td>Control de accesos y seguridad de la obra.</td>
+          </tr>
+          <tr>
+            <td>Administración General</td>
+            <td>
+              Actúa como Directorio de Planificación: emite la Carta de aprobación, decide prórrogas
+              y áreas anexas. Supervisa pendientes, atrasos y responsables de cada departamento.
+            </td>
+          </tr>
+          <tr>
+            <td>Gobernanza</td>
+            <td>
+              Aprueba altas de usuarios, asigna roles y membresías y revisa la auditoría. No puede
+              darse a sí misma permisos de administrador.
+            </td>
+          </tr>
+        </table>
+        <div class="nota">
+          <span class="icono">person_check</span>
+          <span
+            ><b>Quien tramita.</b> No es un perfil más: es el papel de uno o dos externos
+            (arquitecto, contratista o el propio propietario) a quienes el propietario autoriza a
+            someter. Solo ellos suben versiones y pasan fases.</span
+          >
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="seccion">
+        <p class="numero">4 · El workflow</p>
+        <h2>El recorrido de un trámite</h2>
+        <p class="entrada-sec">
+          Nueve fases, tres vías. El tipo de obra decide por cuáles pasa el expediente, y cada salto
+          entre fases lo controla la base de datos.
+        </p>
+        <figure>
+          <img
+            src="exportes/infografia-2-recorrido.png"
+            alt="Infografía del recorrido de un trámite en tres vías"
+          />
+          <figcaption>
+            Infografía 2. Las tres vías, los responsables de cada fase y los controles que impiden
+            avanzar.
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="exportes/workflow-nodos.png"
+            alt="El workflow del trámite dibujado como nodos conectados"
+          />
+          <figcaption>
+            El mismo workflow en nodos, al estilo de un editor de automatización: disparadores,
+            condiciones sí/no, ramas por vía y bucles de devolución. Cada condición es un control de
+            la base de datos.
+          </figcaption>
+        </figure>
+        <table class="t junto">
+          <tr>
+            <th style="width: 32mm">Vía</th>
+            <th style="width: 52mm">Tipos de trámite</th>
+            <th>Recorrido</th>
+          </tr>
+          <tr>
+            <td>Mayor</td>
+            <td>Obra nueva, remodelación, anexo</td>
+            <td>
+              Autorización → anteproyecto → Comité de Diseño → Directorio → planos técnicos → inicio
+              de obra → obra activa → cierre → archivo.
+            </td>
+          </tr>
+          <tr>
+            <td>Paneles</td>
+            <td>Paneles solares</td>
+            <td>
+              Autorización → planos técnicos (con la ficha de instalación) → inicio de obra → obra
+              activa → cierre → archivo.
+            </td>
+          </tr>
+          <tr>
+            <td>Registro</td>
+            <td>Mantenimiento, demolición, paisajismo</td>
+            <td>
+              Autorización → inicio de obra → obra activa → cierre → archivo. Licencia corta; si el
+              alcance crece, pasa a la vía mayor.
+            </td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- 5 -->
+      <section class="seccion">
+        <p class="numero">5 · Paso a paso</p>
+        <h2>Fase por fase</h2>
+        <p class="entrada-sec">
+          Para cada fase: quién actúa, qué se entrega, qué decide y qué impide avanzar.
+        </p>
+
+        <div class="fase">
+          <div class="fase-cab">
+            <span class="n">01</span>
+            <h3>Autorización inicial</h3>
+          </div>
+          <dl>
+            <dt>Quién</dt>
+            <dd>El propietario; Legal valida la evidencia.</dd>
+            <dt>Qué pasa</dt>
+            <dd>
+              El propietario autoriza al profesional desde el CDE (la vía más directa), por correo o
+              con carta firmada. Define el alcance (anteproyecto, técnicos, registro o todo) y quién
+              somete, como máximo dos personas.
+            </dd>
+            <dt>Control</dt>
+            <dd class="control">
+              Si el correo no coincide con el registrado del propietario, aparece un aviso. La
+              confirmación en el CDE abre la fase siguiente sin esperar a Revisión Técnica.
+            </dd>
+          </dl>
+        </div>
+
+        <div class="fase">
+          <div class="fase-cab">
+            <span class="n">02</span>
+            <h3>Anteproyecto</h3>
+          </div>
+          <dl>
+            <dt>Quién</dt>
+            <dd>El arquitecto (o quien tramita) y el propietario.</dd>
+            <dt>Qué pasa</dt>
+            <dd>
+              Se llena el Formulario de Entrega 01.01 (áreas, alturas, retiros, techos, dormitorios
+              y estacionamientos), escrito o leído del PDF oficial. El takeoff lo compara en vivo
+              con las reglas del sector: cumple, aviso o falta dato. El propietario llena sus
+              propios datos.
+            </dd>
+            <dt>Control</dt>
+            <dd class="control">
+              Sin Formulario de Entrega la fase no cierra. En un punto de villa, además, hace falta
+              la confirmación escrita de los límites.
+            </dd>
+          </dl>
+        </div>
+
+        <div class="fase">
+          <div class="fase-cab">
+            <span class="n">03</span>
+            <h3>Comité de Diseño</h3>
+          </div>
+          <dl>
+            <dt>Quién</dt>
+            <dd>Arquitectura y Diseño.</dd>
+            <dt>Qué pasa</dt>
+            <dd>
+              El anteproyecto completo entra a la sesión del martes a las 9:00. Arquitectura emite
+              la recomendación: favorable, condicionada o desfavorable (las dos últimas con texto).
+            </dd>
+            <dt>Control</dt>
+            <dd class="control">
+              Es una recomendación: el expediente pasa siempre al Directorio. Aviso si pasan más de
+              tres semanas desde la entrada al Comité.
+            </dd>
+          </dl>
+        </div>
+
+        <div class="fase">
+          <div class="fase-cab">
+            <span class="n">04</span>
+            <h3>Directorio de Planificación</h3>
+          </div>
+          <dl>
+            <dt>Quién</dt>
+            <dd>Administración General, en representación del Directorio.</dd>
+            <dt>Qué pasa</dt>
+            <dd>
+              Sesión el tercer jueves de cada mes. Aprueba y el sistema genera la Carta de
+              aprobación en PDF, la publica para el propietario y abre los planos técnicos; o
+              devuelve con motivo y el expediente vuelve al anteproyecto.
+            </dd>
+            <dt>Control</dt>
+            <dd class="control">Sin Carta de aprobación no hay planos técnicos.</dd>
+          </dl>
+        </div>
+
+        <figure class="foto">
+          <img
+            src="img/revision.png"
+            alt="Ilustración: planos y tableta sobre una mesa de trabajo"
+          />
+        </figure>
+
+        <div class="fase">
+          <div class="fase-cab">
+            <span class="n">05</span>
+            <h3>Planos técnicos</h3>
+          </div>
+          <dl>
+            <dt>Quién</dt>
+            <dd>
+              El arquitecto sube; Electricidad, Hidrosanitaria y Paisajismo dictaminan; Arquitectura
+              y Diseño sella.
+            </dd>
+            <dt>Qué pasa</dt>
+            <dd>
+              Se sube el juego ejecutivo: arquitectónico, estructural, eléctrico, hidrosanitario,
+              climatización, paisajismo y memoria. Quien tramita declara la huella y la construcción
+              total. El propietario marca los permisos de instituciones dominicanas (constancia o
+              «no aplica»).
+            </dd>
+            <dt>Control</dt>
+            <dd class="control">
+              Sin dictamen favorable de la disciplina, Arquitectura no puede sellar. Si el programa
+              de áreas cambia más de un 10 % respecto al Formulario, el expediente vuelve al
+              anteproyecto. La etapa cierra sola con el último sello.
+            </dd>
+          </dl>
+        </div>
+
+        <div class="fase">
+          <div class="fase-cab">
+            <span class="n">06</span>
+            <h3>Inicio de obra</h3>
+          </div>
+          <dl>
+            <dt>Quién</dt>
+            <dd>El propietario, el contratista y Control de Obras.</dd>
+            <dt>Qué pasa</dt>
+            <dd>
+              El propietario autoriza a su contratista. El contratista llena el Registro de Obra
+              01.05 y sube el cronograma y el comprobante de la tasa. Propietario y contratista lo
+              aceptan. Control de Obras registra la no objeción, la reunión en sitio y la inducción
+              si el contratista es nuevo.
+            </dd>
+            <dt>Control</dt>
+            <dd class="control">
+              Sin las dos aceptaciones no hay licencia. Si un dato cambia, las aceptaciones se
+              anulan. Con todo completo se emite la licencia: 12 meses para la vía mayor, 3 para
+              mantenimiento y demolición, 6 para paisajismo.
+            </dd>
+          </dl>
+        </div>
+
+        <figure class="foto">
+          <img src="img/obra.png" alt="Ilustración: villa en construcción con un inspector" />
+        </figure>
+
+        <div class="fase">
+          <div class="fase-cab">
+            <span class="n">07</span>
+            <h3>Obra activa</h3>
+          </div>
+          <dl>
+            <dt>Quién</dt>
+            <dd>
+              Control de Obras, Mensura y Seguridad; el contratista pide y el arquitecto modifica.
+            </dd>
+            <dt>Qué pasa</dt>
+            <dd>
+              Mensura confirma los puntos de control, que se piden con 10 días hábiles de
+              antelación. Control inspecciona linderos, retiros, alturas, NPT, verja y horarios, y
+              sanciona con el catálogo. Se pueden subir modificaciones de los planos sin detener la
+              obra.
+            </dd>
+            <dt>Control</dt>
+            <dd class="control">
+              La revisión diaria avisa a 60, 30 y 15 días del vencimiento. La prórroga la decide el
+              Directorio. Si un mantenimiento crece, la obra se paraliza hasta pasar a trámite
+              mayor. En obra vale siempre la última versión sellada.
+            </dd>
+          </dl>
+        </div>
+
+        <div class="fase">
+          <div class="fase-cab">
+            <span class="n">08</span>
+            <h3>Cierre</h3>
+          </div>
+          <dl>
+            <dt>Quién</dt>
+            <dd>El contratista (o quien tramita) y Control de Obras.</dd>
+            <dt>Qué pasa</dt>
+            <dd>
+              Se suben el acta de terminación y los planos as built. Control de Obras inspecciona el
+              retiro total de escombros y provisionales.
+            </dd>
+            <dt>Control</dt>
+            <dd class="control">
+              No cierra con puntos de Mensura sin verificar ni con una modificación abierta.
+            </dd>
+          </dl>
+        </div>
+
+        <div class="fase">
+          <div class="fase-cab">
+            <span class="n">09</span>
+            <h3>Archivo</h3>
+          </div>
+          <dl>
+            <dt>Quién</dt>
+            <dd>Automático al cerrar la obra.</dd>
+            <dt>Qué pasa</dt>
+            <dd>
+              El expediente pasa al historial del activo. Si era una obra nueva sobre un solar, la
+              propiedad pasa a villa, con el evento registrado.
+            </dd>
+            <dt>Control</dt>
+            <dd class="control">
+              Nada se borra: documentos, versiones y decisiones siguen consultables.
+            </dd>
+          </dl>
+        </div>
+
+        <figure>
+          <img
+            src="exportes/infografia-6-anteproyecto.png"
+            alt="Infografía de la fase preliminar"
+          />
+          <figcaption>
+            Infografía 6. Del anteproyecto a la Carta de aprobación, con la ficha de cumplimiento
+            del ejemplo ficticio F-27.
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="exportes/infografia-7-obra.png" alt="Infografía de la ejecución de la obra" />
+          <figcaption>
+            Infografía 7. La obra, de la licencia al cierre, y la vigencia de la licencia.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- 6 -->
+      <section class="seccion">
+        <p class="numero">6 · Revisión de planos</p>
+        <h2>Dictamen y sello</h2>
+        <p class="entrada-sec">
+          Los planos pasan por las revisiones técnicas de los departamentos, pero el sello lo pone
+          solo el Departamento de Arquitectura y Diseño, el único autorizado para validar.
+        </p>
+        <figure>
+          <img
+            src="exportes/infografia-5-sello.png"
+            alt="Infografía del ciclo de un plano hasta el sello"
+          />
+          <figcaption>Infografía 5. Un plano, de la carga al sello (ADR 0016).</figcaption>
+        </figure>
+        <ul class="lista">
+          <li>
+            <b>El departamento dictamina.</b> Electricidad, Hidrosanitaria o Paisajismo marcan su
+            plano como «Favorable», o lo comentan, lo devuelven o lo rechazan. El favorable queda
+            registrado y el plano sigue en revisión.
+          </li>
+          <li>
+            <b>Arquitectura sella.</b> Con el dictamen favorable sobre esa misma versión, aprueba y
+            el plano queda publicado. Sin él, el botón «Aprobar» aparece bloqueado y explica qué
+            falta.
+          </li>
+          <li>
+            <b>Una versión nueva empieza de cero.</b> Si el arquitecto sube la v2, la disciplina
+            vuelve a dictaminar.
+          </li>
+          <li>
+            <b>El administrador cubre ausencias.</b> Sin dictamen favorable, dictamina por la
+            disciplina; con él, sella por Arquitectura.
+          </li>
+          <li>
+            <b>El juego sellado lleva QR.</b> Cada hoja descargada lleva el sello y un QR público
+            que verifica la versión vigente, su huella y el estado de la licencia, sin datos
+            personales. Hasta que Costasur lo autorice, lleva la marca «SIMULACIÓN · no válido».
+          </li>
+        </ul>
+      </section>
+
+      <!-- 7 -->
+      <section class="seccion">
+        <p class="numero">7 · El visor</p>
+        <h2>El visor, fuente de revisión</h2>
+        <p class="entrada-sec">
+          Todos revisan en el mismo sitio. El visor muestra el plano y, en su cabecera, los mismos
+          dos indicadores que aparecen en la hoja del arquitecto y en la lista del revisor.
+        </p>
+        <table class="t">
+          <tr>
+            <th style="width: 42mm">Qué muestra</th>
+            <th>Detalle</th>
+          </tr>
+          <tr>
+            <td>El sello</td>
+            <td>
+              Pendiente de archivo, borrador, en revisión, con comentarios, pendiente del sello,
+              devuelto, rechazado, aprobado o archivado. Siempre con icono y texto, nunca solo
+              color.
+            </td>
+          </tr>
+          <tr>
+            <td>El dictamen</td>
+            <td>
+              Solo en planos de disciplina: «Electricidad: pendiente», «favorable», «con
+              comentarios», «devuelto» o «rechazado».
+            </td>
+          </tr>
+          <tr>
+            <td>Formatos</td>
+            <td>
+              PDF con zoom y páginas; DWG y DXF con capas, láminas y unidades comprobadas con las
+              cotas; IFC en 3D y en planta, con niveles y corte a 1,20 m.
+            </td>
+          </tr>
+          <tr>
+            <td>Herramientas</td>
+            <td>
+              Anotaciones por versión y página, medición de distancias y áreas con enganche,
+              historial de versiones y descarga.
+            </td>
+          </tr>
+          <tr>
+            <td>Quién ve qué</td>
+            <td>
+              El propietario ve solo el sello. El arquitecto ve sello, dictamen y comentarios. Los
+              revisores, además, anotan sobre el plano.
+            </td>
+          </tr>
+        </table>
+        <figure class="foto">
+          <img src="img/cierre.png" alt="Ilustración: villa terminada con piscina" />
+          <figcaption>
+            Imágenes ilustrativas generadas con IA (Gemini). No representan obras reales de Casa de
+            Campo.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- 8 -->
+      <section class="seccion">
+        <p class="numero">8 · Responsabilidades</p>
+        <h2>Qué hace cada quien en cada fase</h2>
+        <p class="entrada-sec">
+          La matriz resume las fichas de fase: quién decide o sella, quién revisa, quién hace o
+          somete y quién solo consulta.
+        </p>
+        <figure>
+          <img
+            src="exportes/infografia-4-matriz.png"
+            alt="Matriz de responsabilidades por fase y perfil"
+          />
+          <figcaption>
+            Infografía 4. Gobernanza no aparece porque administra usuarios, roles y auditoría de
+            forma transversal.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- 9 -->
+      <section class="seccion">
+        <p class="numero">9 · Tecnología</p>
+        <h2>Cómo está construido</h2>
+        <p class="entrada-sec">
+          Tres capas con una sola verdad: la web muestra, la API traduce y la base de datos decide.
+        </p>
+        <figure>
+          <img
+            src="exportes/infografia-8-arquitectura.png"
+            alt="Infografía de la arquitectura técnica"
+          />
+          <figcaption>
+            Infografía 8. Capas, servicios de apoyo y el recorrido de un clic hasta la base de
+            datos.
+          </figcaption>
+        </figure>
+        <ul class="lista">
+          <li>
+            <b>Reglas en PostgreSQL.</b> Seguridad por fila para cada rol y funciones que controlan
+            cada fase. La API se conecta sin privilegios para saltarse esas reglas.
+          </li>
+          <li>
+            <b>Auditoría y avisos automáticos.</b> Los disparadores de la base de datos registran
+            cada evento y envían las notificaciones; la web nunca los duplica.
+          </li>
+          <li>
+            <b>Normativa como datos.</b> El Manual, los 33 sectores, las 38 infracciones y los
+            calendarios viven en una base de conocimiento consultable, con citas por sección y
+            página.
+          </li>
+          <li>
+            <b>Adaptadores.</b> Identidad y almacenamiento están detrás de adaptadores: la
+            autenticación real y un almacenamiento en la nube se conectan sin rehacer el sistema.
+          </li>
+          <li>
+            <b>Pruebas.</b> Base de datos, API, web y recorridos completos en un navegador real;
+            accesibilidad con axe; integración continua con gitleaks y Semgrep.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 10 -->
+      <section class="seccion">
+        <p class="numero">10 · Glosario</p>
+        <h2>Glosario</h2>
+        <table class="t">
+          <tr>
+            <th style="width: 42mm">Término</th>
+            <th>Definición</th>
+          </tr>
+          <tr>
+            <td>Activo</td>
+            <td>
+              El solar, punto de villa, apartamento o townhouse. Entidad permanente del sistema.
+            </td>
+          </tr>
+          <tr>
+            <td>As built</td>
+            <td>Planos de la obra tal como se construyó, entregados al cierre.</td>
+          </tr>
+          <tr>
+            <td>Carta de aprobación</td>
+            <td>
+              Documento que genera el Directorio al aprobar el anteproyecto. Abre los planos
+              técnicos.
+            </td>
+          </tr>
+          <tr>
+            <td>CDE</td>
+            <td>
+              Common Data Environment: fuente única de la información del proyecto (ISO 19650).
+            </td>
+          </tr>
+          <tr>
+            <td>Dictamen</td>
+            <td>Opinión técnica de un departamento de disciplina sobre una versión de un plano.</td>
+          </tr>
+          <tr>
+            <td>Estado CDE</td>
+            <td>
+              En trabajo, compartido, publicado o archivo: el ciclo de un documento según ISO 19650.
+            </td>
+          </tr>
+          <tr>
+            <td>Expediente</td>
+            <td>
+              Un trámite sobre un activo: obra nueva, remodelación, anexo, mantenimiento, paneles…
+            </td>
+          </tr>
+          <tr>
+            <td>Formulario de Entrega</td>
+            <td>Formulario 01.01 con los datos técnicos del anteproyecto; base del takeoff.</td>
+          </tr>
+          <tr>
+            <td>NPT</td>
+            <td>Nivel de piso terminado; se verifica con Mensura.</td>
+          </tr>
+          <tr>
+            <td>Quien tramita</td>
+            <td>El externo autorizado por el propietario para someter (uno o dos).</td>
+          </tr>
+          <tr>
+            <td>Registro de Obra</td>
+            <td>
+              Formulario 01.05: tipo de obra, contratista, cronograma y compromisos, con doble
+              aceptación.
+            </td>
+          </tr>
+          <tr>
+            <td>Sello</td>
+            <td>
+              La validación de Arquitectura y Diseño que publica un plano. Solo este departamento lo
+              pone.
+            </td>
+          </tr>
+          <tr>
+            <td>Takeoff</td>
+            <td>
+              Comparación de los datos del proyecto con los límites del sector: cumple, aviso o
+              falta dato.
+            </td>
+          </tr>
+          <tr>
+            <td>Vía</td>
+            <td>El recorrido que sigue un expediente según su tipo: mayor, paneles o registro.</td>
+          </tr>
+        </table>
+        <p style="margin-top: 8mm; font-size: 8.5pt; color: var(--texto-3)">
+          Costasur CDE · Trabajo Fin de Máster. Fuentes: reglas del dominio del repositorio, plan de
+          reorientación R1–R5 y decisiones de arquitectura (ADR 0001–0016). Los datos de ejemplo son
+          ficticios y las imágenes son ilustraciones generadas con IA.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

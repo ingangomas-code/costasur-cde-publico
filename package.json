@@ -1,0 +1,58 @@
+{
+  "name": "costasur-cde",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "web",
+    "api",
+    "shared"
+  ],
+  "scripts": {
+    "agent:env": "node scripts/agent-env.mjs",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:migrate": "node db/scripts/migrate.mjs",
+    "db:seed": "node db/scripts/seed.mjs",
+    "db:reset": "node db/scripts/reset.mjs",
+    "db:kb": "node db/scripts/kb.mjs",
+    "db:generate": "node db/scripts/generate-casa-de-campo.mjs",
+    "db:perf": "node db/scripts/perf-report.mjs",
+    "dev:api": "npm run dev -w api",
+    "dev:web": "npm run dev -w web",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck -w api && npm run typecheck -w web && npm run typecheck:e2e",
+    "typecheck:e2e": "tsc -p e2e/tsconfig.json",
+    "test:db": "node db/scripts/test-db.mjs",
+    "test:api": "node --import tsx --test --test-concurrency=1 \"api/test/*.test.ts\"",
+    "test:web": "npm run test -w web",
+    "test:privacy": "node --test \"scripts/privacy/*.test.mjs\"",
+    "test": "npm run test:db && npm run test:api && npm run test:web && npm run test:privacy",
+    "test:e2e": "playwright test",
+    "build": "npm run build -w web",
+    "check": "npm run lint && npm run style:guard -w web && npm run format:check && npm run typecheck && npm run test && npm run build",
+    "coverage:api": "node --import tsx --test --test-concurrency=1 --experimental-test-coverage --test-coverage-include=\"api/src/**\" \"api/test/*.test.ts\"",
+    "coverage:web": "npm run test -w web -- --coverage --coverage.include=src/** --coverage.exclude=**/*.test.* --coverage.exclude=src/pages/ui-preview/** --coverage.exclude=src/test/**",
+    "audit:ui": "playwright test --config playwright.audit.config.ts routes",
+    "audit:plans": "playwright test --config playwright.audit.config.ts real-plans"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript-eslint": "^8.72.2"
+  }
+}

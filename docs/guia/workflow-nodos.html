@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Workflow en nodos</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <style>
+      /* Lienzo de nodos al estilo de los editores de automatización (n8n), con la identidad
+         de Costasur. Las posiciones salen de la tabla NODOS; las conexiones se dibujan en SVG. */
+      body {
+        background: #eef1f4;
+      }
+      #lienzo {
+        position: relative;
+        width: 3900px;
+        height: 1210px;
+        margin: 0 auto;
+        background:
+          radial-gradient(circle, #cfd5dc 1.1px, transparent 1.3px) 0 0 / 22px 22px,
+          #f6f7f9;
+        overflow: hidden;
+      }
+      /* Visor: el lienzo se mueve y se acerca dentro de la ventana (no al exportar con ?estatico). */
+      body.visor {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+      }
+      #vista {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        background:
+          radial-gradient(circle, #d6dbe1 1px, transparent 1.2px) 0 0 / 22px 22px,
+          #eef1f4;
+        touch-action: none;
+      }
+      #vista.mover {
+        cursor: grab;
+      }
+      #vista.mover * {
+        user-select: none;
+      }
+      #vista.arrastrando,
+      #vista.arrastrando * {
+        cursor: grabbing;
+      }
+      body.visor #lienzo {
+        position: absolute;
+        left: 0;
+        top: 0;
+        margin: 0;
+        transform-origin: 0 0;
+        border-radius: 14px;
+        box-shadow: 0 12px 40px rgb(15 23 42 / 0.12);
+      }
+      .zoom-barra {
+        position: fixed;
+        left: 20px;
+        bottom: 20px;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 4px;
+        background: #fff;
+        border: 1px solid var(--borde);
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgb(15 23 42 / 0.1);
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .zoom-barra button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        height: 34px;
+        padding: 0 8px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--texto);
+        font:
+          500 13px Inter,
+          system-ui,
+          sans-serif;
+        cursor: pointer;
+      }
+      .zoom-barra button:hover {
+        background: #f1f5f9;
+      }
+      .zoom-barra button[aria-pressed="true"] {
+        background: var(--verde-suave);
+        color: var(--verde-tinta);
+      }
+      .zoom-barra button:focus-visible {
+        outline: 2px solid var(--verde);
+        outline-offset: 1px;
+      }
+      .zoom-barra .icono {
+        font-size: 20px;
+      }
+      .zoom-barra .pct {
+        min-width: 56px;
+        font-variant-numeric: tabular-nums;
+      }
+      .zoom-barra .sep {
+        width: 1px;
+        height: 22px;
+        margin: 0 4px;
+        background: var(--borde);
+      }
+      .zoom-ayuda {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 20;
+        padding: 8px 12px;
+        background: rgb(255 255 255 / 0.92);
+        border: 1px solid var(--borde);
+        border-radius: 10px;
+        color: var(--texto-2);
+        font:
+          400 12px Inter,
+          system-ui,
+          sans-serif;
+      }
+      @media (max-width: 900px) {
+        .zoom-ayuda {
+          display: none;
+        }
+      }
+      .barra-sup {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 84px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 0 36px;
+        background: #fff;
+        border-bottom: 1px solid var(--borde);
+        z-index: 5;
+      }
+      .barra-sup img {
+        height: 34px;
+      }
+      .barra-sup .sep {
+        width: 1px;
+        height: 30px;
+        background: var(--borde);
+      }
+      .barra-sup h1 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--grafito);
+      }
+      .barra-sup .ruta {
+        font-size: 15px;
+        color: var(--texto-3);
+      }
+      .barra-sup .der {
+        margin-left: auto;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .leyenda-nodos {
+        display: flex;
+        gap: 18px;
+        font-size: 14px;
+        color: var(--texto-2);
+        margin-right: 18px;
+      }
+      .leyenda-nodos span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .leyenda-nodos i {
+        width: 12px;
+        height: 12px;
+        border-radius: 4px;
+        display: inline-block;
+      }
+
+      svg#cables {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+      .grupo {
+        position: absolute;
+        border-radius: 22px;
+        border: 1.5px dashed #cdd4dc;
+        background: rgba(255, 255, 255, 0.55);
+        z-index: 0;
+      }
+      .grupo .rotulo {
+        position: absolute;
+        top: 14px;
+        left: 18px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px 5px 9px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .grupo .rotulo .icono {
+        font-size: 18px;
+      }
+
+      .nodo {
+        position: absolute;
+        width: 200px;
+        margin-left: -100px;
+        margin-top: -48px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 3;
+      }
+      .caja {
+        position: relative;
+        width: 96px;
+        height: 96px;
+        border-radius: 16px;
+        background: #fff;
+        border: 2px solid #d5dbe2;
+        box-shadow:
+          0 1px 2px rgba(15, 23, 42, 0.05),
+          0 6px 18px rgba(15, 23, 42, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .caja .icono {
+        font-size: 44px;
+        font-weight: 300;
+      }
+      .nodo.disparador .caja {
+        border-radius: 48px 16px 16px 48px;
+      }
+      .nodo.destacado .caja {
+        border-color: var(--verde);
+        box-shadow:
+          0 0 0 6px rgba(0, 135, 41, 0.12),
+          0 6px 18px rgba(15, 23, 42, 0.06);
+      }
+      .nodo.condicion .caja,
+      .nodo.ruta .caja {
+        border-style: solid;
+        background: #fbfcfd;
+      }
+      .marca-disparo {
+        position: absolute;
+        left: -16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--ambar-suave);
+        color: var(--ambar-tinta);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff;
+      }
+      .marca-disparo .icono {
+        font-size: 16px;
+      }
+      .nombre {
+        margin-top: 12px;
+        text-align: center;
+        font-size: 15.5px;
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--grafito);
+      }
+      .sub {
+        margin-top: 3px;
+        text-align: center;
+        font-size: 12.5px;
+        line-height: 1.3;
+        color: var(--texto-2);
+      }
+      .puerto {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #fff;
+        border: 2px solid #9aa5b1;
+        z-index: 4;
+      }
+      .salida-et {
+        position: absolute;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--texto-2);
+        z-index: 4;
+        white-space: nowrap;
+      }
+      .etiqueta-cable {
+        position: absolute;
+        z-index: 2;
+        transform: translate(-50%, -50%);
+        padding: 4px 11px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        background: #fff;
+        border: 1px solid var(--borde);
+        color: var(--texto-2);
+        white-space: nowrap;
+      }
+      .nota-adhesiva {
+        position: absolute;
+        z-index: 2;
+        width: 300px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: #fff8e6;
+        border: 1px solid #f3e2b3;
+        font-size: 14px;
+        line-height: 1.45;
+        color: #6b4a07;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      }
+      .nota-adhesiva b {
+        display: block;
+        margin-bottom: 4px;
+        color: #5a3d03;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="lienzo">
+      <div class="barra-sup">
+        <img
+          src="../../web/public/brand/04-costasur-imagotipo-horizontal-color.svg"
+          alt="Costasur"
+        />
+        <span class="sep"></span>
+        <h1>Workflow del trámite</h1>
+        <span class="ruta"
+          >Costasur CDE · vista en nodos · cada condición es un control de la base de datos</span
+        >
+        <div class="der">
+          <div class="leyenda-nodos">
+            <span><i style="background: #008729"></i>Arquitectura y Diseño</span>
+            <span><i style="background: #0189d3"></i>Disciplinas</span>
+            <span><i style="background: #b45309"></i>Inspección</span>
+            <span><i style="background: #0f172a"></i>Externos y Directorio</span>
+            <span><i style="background: #94a3b8"></i>Sistema</span>
+          </div>
+          <span class="insignia verde"><span class="icono">database</span>Reglas en la BD</span>
+        </div>
+      </div>
+      <svg id="cables" width="3900" height="1210"></svg>
+    </div>
+
+    <script>
+      const C = {
+        verde: "#008729",
+        azul: "#0189d3",
+        ambar: "#b45309",
+        grafito: "#0f172a",
+        gris: "#64748b",
+      };
+
+      // tipo: nodo | disparador | condicion (sí/no) | ruta (varias salidas)
+      const NODOS = [
+        {
+          id: "t0",
+          x: 110,
+          y: 640,
+          tipo: "disparador",
+          icono: "bolt",
+          color: C.verde,
+          nombre: "Nuevo trámite",
+          sub: "Única puerta de entrada",
+        },
+        {
+          id: "au",
+          x: 320,
+          y: 640,
+          icono: "verified_user",
+          color: C.grafito,
+          nombre: "Autorización",
+          sub: "Propietario · Legal valida",
+        },
+        {
+          id: "sw",
+          x: 530,
+          y: 640,
+          tipo: "ruta",
+          icono: "alt_route",
+          color: C.gris,
+          nombre: "Tipo de trámite",
+          sub: "Decide la vía",
+          salidas: ["mayor", "paneles", "registro"],
+        },
+
+        {
+          id: "fe",
+          x: 760,
+          y: 340,
+          icono: "calculate",
+          color: C.grafito,
+          nombre: "Formulario de Entrega",
+          sub: "Arquitecto · takeoff en vivo",
+        },
+        {
+          id: "c1",
+          x: 970,
+          y: 340,
+          tipo: "condicion",
+          icono: "rule",
+          color: C.gris,
+          nombre: "¿Completo?",
+          sub: "Documentos y datos",
+        },
+        {
+          id: "co",
+          x: 1180,
+          y: 340,
+          icono: "groups",
+          color: C.verde,
+          nombre: "Comité de Diseño",
+          sub: "Recomienda · martes 9:00",
+        },
+        {
+          id: "c2",
+          x: 1390,
+          y: 340,
+          tipo: "condicion",
+          icono: "account_balance",
+          color: C.grafito,
+          nombre: "¿Aprueba el Directorio?",
+          sub: "Administración General",
+        },
+        {
+          id: "ca",
+          x: 1600,
+          y: 340,
+          icono: "description",
+          color: C.grafito,
+          nombre: "Carta de aprobación",
+          sub: "PDF publicado",
+        },
+
+        {
+          id: "pt",
+          x: 1800,
+          y: 640,
+          icono: "folder_open",
+          color: C.grafito,
+          nombre: "Planos técnicos",
+          sub: "Arquitecto sube el juego",
+        },
+        {
+          id: "di",
+          x: 2010,
+          y: 640,
+          icono: "rate_review",
+          color: C.azul,
+          nombre: "Dictamen de disciplina",
+          sub: "Electricidad · Hidro · Paisajismo",
+        },
+        {
+          id: "c3",
+          x: 2220,
+          y: 640,
+          tipo: "condicion",
+          icono: "fact_check",
+          color: C.azul,
+          nombre: "¿Favorable?",
+          sub: "Sobre esta versión",
+        },
+        {
+          id: "nv",
+          x: 2220,
+          y: 900,
+          icono: "upload_file",
+          color: C.grafito,
+          nombre: "Nueva versión",
+          sub: "Arquitecto corrige",
+        },
+        {
+          id: "se",
+          x: 2430,
+          y: 640,
+          icono: "approval",
+          color: C.verde,
+          nombre: "Sello de Arquitectura",
+          sub: "Único que valida",
+          destacado: true,
+        },
+
+        {
+          id: "ro",
+          x: 2660,
+          y: 640,
+          icono: "contract",
+          color: C.grafito,
+          nombre: "Registro de Obra",
+          sub: "Contratista · 01.05",
+        },
+        {
+          id: "c4",
+          x: 2870,
+          y: 640,
+          tipo: "condicion",
+          icono: "handshake",
+          color: C.gris,
+          nombre: "¿Doble aceptación?",
+          sub: "Propietario y contratista",
+        },
+        {
+          id: "li",
+          x: 3080,
+          y: 640,
+          icono: "badge",
+          color: C.ambar,
+          nombre: "Licencia de inicio",
+          sub: "Control de Obras · 12 meses",
+        },
+        {
+          id: "oa",
+          x: 3290,
+          y: 640,
+          tipo: "ruta",
+          icono: "construction",
+          color: C.ambar,
+          nombre: "Obra activa",
+          sub: "Control · Mensura · Seguridad",
+          salidas: ["cierre", "inspección", "modificación"],
+        },
+        {
+          id: "me",
+          x: 3290,
+          y: 340,
+          icono: "straighten",
+          color: C.ambar,
+          nombre: "Mensura y sanciones",
+          sub: "Puntos de control · 38 infracciones",
+        },
+        {
+          id: "mo",
+          x: 3500,
+          y: 340,
+          icono: "edit_document",
+          color: C.azul,
+          nombre: "Modificación",
+          sub: "Sin parar la obra",
+        },
+        {
+          id: "rd",
+          x: 3290,
+          y: 900,
+          tipo: "disparador",
+          reloj: true,
+          icono: "schedule",
+          color: C.gris,
+          nombre: "Revisión diaria",
+          sub: "Vigencia 60 · 30 · 15 días",
+        },
+        {
+          id: "av",
+          x: 3500,
+          y: 900,
+          icono: "notifications",
+          color: C.gris,
+          nombre: "Avisos y prórroga",
+          sub: "Directorio decide",
+        },
+        {
+          id: "ci",
+          x: 3500,
+          y: 640,
+          icono: "assignment_turned_in",
+          color: C.grafito,
+          nombre: "Solicitud de cierre",
+          sub: "Acta y as built",
+        },
+        {
+          id: "c5",
+          x: 3710,
+          y: 640,
+          tipo: "condicion",
+          icono: "task_alt",
+          color: C.ambar,
+          nombre: "¿Todo verificado?",
+          sub: "Mensura · escombros",
+        },
+      ];
+      // El archivo queda fuera del borde derecho: se añade aparte para que no se corte.
+      NODOS.push({
+        id: "ar",
+        x: 3710,
+        y: 900,
+        icono: "inventory_2",
+        color: C.verde,
+        nombre: "Archivo",
+        sub: "Solar → villa",
+        destacado: true,
+      });
+
+      // [desde, salida, hasta, estilo, etiqueta]
+      const CABLES = [
+        ["t0", 0, "au"],
+        ["au", 0, "sw"],
+        ["sw", 0, "fe", "verde", "vía mayor"],
+        ["sw", 1, "pt", "azul", "paneles solares"],
+        [
+          "sw",
+          2,
+          "ro",
+          "gris",
+          "registro: mantenimiento, demolición, paisajismo",
+          { carril: 1110 },
+        ],
+        ["fe", 0, "c1"],
+        ["c1", 0, "co"],
+        ["c1", 1, "fe", "rojo", "falta dato"],
+        ["co", 0, "c2"],
+        ["c2", 0, "ca"],
+        ["c2", 1, "fe", "rojo", "devuelto", { bajo: 150 }],
+        ["ca", 0, "pt"],
+        ["pt", 0, "di"],
+        ["di", 0, "c3"],
+        ["c3", 0, "se"],
+        ["c3", 1, "nv", "rojo", "devuelto", { medio: true }],
+        ["nv", 0, "di", "rojo", null, { atras: true }],
+        ["se", 0, "ro"],
+        ["ro", 0, "c4"],
+        ["c4", 0, "li"],
+        ["c4", 1, "ro", "rojo", "dato cambió"],
+        ["li", 0, "oa"],
+        ["oa", 0, "ci"],
+        ["oa", 1, "me", "ambar", null, { medio: true }],
+        ["oa", 2, "mo", "azul"],
+        ["mo", 0, "di", "azul", "nuevas versiones: dictamen y sello", { sobre: 200 }],
+        ["rd", 0, "av"],
+        ["ci", 0, "c5"],
+        ["c5", 0, "ar", "verde", null, { medio: true }],
+        ["c5", 1, "oa", "rojo", "falta algo", { bajo: 120 }],
+      ];
+
+      const GRUPOS = [
+        {
+          x: 30,
+          y: 520,
+          w: 610,
+          h: 260,
+          t: "Entrada",
+          icono: "login",
+          c: "#334155",
+          bg: "#eef2f6",
+        },
+        {
+          x: 660,
+          y: 200,
+          w: 1050,
+          h: 290,
+          t: "Fase preliminar · vía mayor",
+          icono: "draw",
+          c: "#006b21",
+          bg: "#e8f5ec",
+        },
+        {
+          x: 1700,
+          y: 520,
+          w: 840,
+          h: 520,
+          t: "Planos técnicos",
+          icono: "architecture",
+          c: "#0a6aa3",
+          bg: "#e6f3fb",
+        },
+        {
+          x: 2560,
+          y: 520,
+          w: 640,
+          h: 260,
+          t: "Inicio de obra",
+          icono: "contract",
+          c: "#a15c07",
+          bg: "#fdf3e1",
+        },
+        {
+          x: 3215,
+          y: 200,
+          w: 655,
+          h: 840,
+          t: "Obra activa y cierre",
+          icono: "construction",
+          c: "#a15c07",
+          bg: "#fdf3e1",
+        },
+      ];
+
+      const lienzo = document.getElementById("lienzo");
+      const svg = document.getElementById("cables");
+      const NS = "http://www.w3.org/2000/svg";
+      const byId = Object.fromEntries(NODOS.map((n) => [n.id, n]));
+
+      for (const g of GRUPOS) {
+        const d = document.createElement("div");
+        d.className = "grupo";
+        Object.assign(d.style, {
+          left: g.x + "px",
+          top: g.y + "px",
+          width: g.w + "px",
+          height: g.h + "px",
+        });
+        if (g.atras) d.style.zIndex = "-1";
+        d.innerHTML = `<span class="rotulo" style="color:${g.c};background:${g.bg}"><span class="icono">${g.icono}</span>${g.t}</span>`;
+        lienzo.appendChild(d);
+      }
+
+      function salidas(n) {
+        if (n.tipo === "condicion") return ["sí", "no"];
+        if (n.tipo === "ruta") return n.salidas;
+        return [null];
+      }
+      function puertoSalida(n, i) {
+        const total = salidas(n).length;
+        const paso = total > 2 ? 26 : 30;
+        const dy = total === 1 ? 0 : (i - (total - 1) / 2) * paso;
+        return { x: n.x + 48, y: n.y + dy };
+      }
+      function puertoEntrada(n) {
+        return { x: n.x - 48, y: n.y };
+      }
+
+      for (const n of NODOS) {
+        const d = document.createElement("div");
+        d.className = `nodo ${n.tipo ?? ""} ${n.destacado ? "destacado" : ""}`;
+        Object.assign(d.style, { left: n.x + "px", top: n.y + "px" });
+        const disparo =
+          n.tipo === "disparador"
+            ? `<span class="marca-disparo"><span class="icono">${n.reloj ? "schedule" : "bolt"}</span></span>`
+            : "";
+        d.innerHTML = `
+          <div class="caja" style="color:${n.color}">${disparo}<span class="icono">${n.icono}</span></div>
+          <div class="nombre">${n.nombre}</div>
+          <div class="sub">${n.sub}</div>`;
+        lienzo.appendChild(d);
+        // puertos
+        if (n.tipo !== "disparador") {
+          const p = puertoEntrada(n);
+          puerto(p.x, p.y);
+        }
+        salidas(n).forEach((et, i) => {
+          if (n.id === "ar") return;
+          const p = puertoSalida(n, i);
+          puerto(p.x, p.y);
+          if (et) {
+            const s = document.createElement("span");
+            s.className = "salida-et";
+            s.textContent = et;
+            Object.assign(s.style, { left: p.x + 10 + "px", top: p.y - 18 + "px" });
+            lienzo.appendChild(s);
+          }
+        });
+      }
+      function puerto(x, y) {
+        const p = document.createElement("span");
+        p.className = "puerto";
+        Object.assign(p.style, { left: x - 6 + "px", top: y - 6 + "px" });
+        lienzo.appendChild(p);
+      }
+
+      const COLOR_CABLE = {
+        verde: "#008729",
+        azul: "#0189d3",
+        gris: "#94a3b8",
+        rojo: "#c2410c",
+        ambar: "#b45309",
+      };
+      const defs = document.createElementNS(NS, "defs");
+      svg.appendChild(defs);
+      for (const [k, col] of Object.entries({ base: "#9aa5b1", ...COLOR_CABLE })) {
+        const m = document.createElementNS(NS, "marker");
+        m.setAttribute("id", "f-" + k);
+        m.setAttribute("viewBox", "0 0 10 10");
+        m.setAttribute("refX", "9");
+        m.setAttribute("refY", "5");
+        m.setAttribute("markerWidth", "7");
+        m.setAttribute("markerHeight", "7");
+        m.setAttribute("orient", "auto-start-reverse");
+        m.innerHTML = `<path d="M0,0 L10,5 L0,10 z" fill="${col}"/>`;
+        defs.appendChild(m);
+      }
+
+      function etiqueta(x, y, texto, color) {
+        const s = document.createElement("span");
+        s.className = "etiqueta-cable";
+        s.textContent = texto;
+        Object.assign(s.style, { left: x + "px", top: y + "px", color, borderColor: color + "55" });
+        lienzo.appendChild(s);
+      }
+
+      for (const [desde, i, hasta, estilo, texto, op = {}] of CABLES) {
+        const a = puertoSalida(byId[desde], i);
+        const b = puertoEntrada(byId[hasta]);
+        const col = COLOR_CABLE[estilo] ?? "#9aa5b1";
+        let d;
+        let et = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        if (op.medio) {
+          // Destino arriba o abajo, casi en la misma columna: sale, gira y entra por la izquierda.
+          const y = (a.y + b.y) / 2;
+          d = `M ${a.x} ${a.y} C ${a.x + 70} ${a.y}, ${a.x + 70} ${y}, ${a.x} ${y} H ${b.x} C ${b.x - 70} ${y}, ${b.x - 70} ${b.y}, ${b.x} ${b.y}`;
+          et = { x: (a.x + b.x) / 2 + 40, y };
+        } else if (op.carril) {
+          const y = op.carril;
+          d = `M ${a.x} ${a.y} C ${a.x + 90} ${a.y}, ${a.x + 40} ${y}, ${a.x + 160} ${y} H ${b.x - 170} C ${b.x - 40} ${y}, ${b.x - 90} ${b.y}, ${b.x} ${b.y}`;
+          et = { x: a.x + 520, y };
+        } else if (b.x <= a.x + 20 || op.atras) {
+          // Bucle hacia atrás: baja (o sube) y vuelve.
+          const sube = op.sobre ?? 0;
+          const baja = op.bajo ?? 110;
+          const y = sube ? Math.min(a.y, b.y) - sube : Math.max(a.y, b.y) + baja;
+          d = `M ${a.x} ${a.y} C ${a.x + 70} ${a.y}, ${a.x + 70} ${y}, ${a.x} ${y} H ${b.x} C ${b.x - 70} ${y}, ${b.x - 70} ${b.y}, ${b.x} ${b.y}`;
+          if (op.atras) {
+            d = `M ${a.x} ${a.y} C ${a.x + 60} ${a.y}, ${a.x + 60} ${a.y + 100}, ${a.x} ${a.y + 100} H ${b.x - 40} C ${b.x - 110} ${a.y + 100}, ${b.x - 90} ${b.y}, ${b.x} ${b.y}`;
+          }
+          et = { x: (a.x + b.x) / 2, y };
+        } else {
+          const dx = Math.max(60, (b.x - a.x) / 2);
+          d = `M ${a.x} ${a.y} C ${a.x + dx} ${a.y}, ${b.x - dx} ${b.y}, ${b.x} ${b.y}`;
+        }
+        const p = document.createElementNS(NS, "path");
+        p.setAttribute("d", d);
+        p.setAttribute("fill", "none");
+        p.setAttribute("stroke", col);
+        p.setAttribute("stroke-width", estilo ? 2.4 : 2.2);
+        if (estilo === "rojo" || (op.sobre && estilo === "azul"))
+          p.setAttribute("stroke-dasharray", "7 7");
+        p.setAttribute("marker-end", `url(#f-${estilo ?? "base"})`);
+        svg.appendChild(p);
+        if (texto) etiqueta(et.x, et.y, texto, col);
+      }
+
+      // Notas adhesivas
+      const NOTAS = [
+        {
+          x: 60,
+          y: 830,
+          t: "Una sola puerta",
+          b: "Todo empieza en «Nuevo trámite». El tipo de obra fija los requisitos y la vía; no existe la «obra menor».",
+        },
+        {
+          x: 1150,
+          y: 720,
+          t: "Avisa, no bloquea",
+          b: "Fuera de norma se avisa y deja someter (p. ej. 47,8 % con límite 45 %). Solo frena lo incompleto.",
+        },
+        {
+          x: 2330,
+          y: 850,
+          w: 190,
+          t: "Una versión nueva",
+          b: "necesita un dictamen nuevo. La v1 queda en el historial.",
+        },
+      ];
+      for (const n of NOTAS) {
+        const d = document.createElement("div");
+        d.className = "nota-adhesiva";
+        Object.assign(d.style, { left: n.x + "px", top: n.y + "px" });
+        if (n.w) d.style.width = n.w + "px";
+        d.innerHTML = `<b>${n.t}</b>${n.b}`;
+        lienzo.appendChild(d);
+      }
+    </script>
+
+    <script>
+      // Visor con zoom y herramienta de mover, al estilo de los editores de nodos.
+      // build.mjs abre la página con ?estatico para exportar el PNG sin visor.
+      (() => {
+        if (new URLSearchParams(location.search).has("estatico")) return;
+        const lienzo = document.getElementById("lienzo");
+        const W = 3900;
+        const H = 1210;
+        const MIN = 0.1;
+        const MAX = 3;
+        let s = 1;
+        let x = 0;
+        let y = 0;
+        let modo = "mover";
+        let espacio = false;
+        let arrastre = null;
+
+        document.body.classList.add("visor");
+        const vista = document.createElement("div");
+        vista.id = "vista";
+        lienzo.before(vista);
+        vista.appendChild(lienzo);
+
+        const barra = document.createElement("div");
+        barra.className = "zoom-barra";
+        barra.setAttribute("role", "toolbar");
+        barra.setAttribute("aria-label", "Zoom y desplazamiento");
+        const boton = (accion, contenido, titulo, clase = "") =>
+          `<button type="button" data-accion="${accion}" title="${titulo}" aria-label="${titulo}" class="${clase}">${contenido}</button>`;
+        barra.innerHTML = [
+          boton(
+            "seleccionar",
+            '<span class="icono">arrow_selector_tool</span>',
+            "Seleccionar texto (V)",
+          ),
+          boton(
+            "mover",
+            '<span class="icono">pan_tool</span>',
+            "Mover el lienzo (H o mantener Espacio)",
+          ),
+          '<span class="sep"></span>',
+          boton("alejar", '<span class="icono">remove</span>', "Alejar (−)"),
+          boton("cien", "100%", "Tamaño real (1)", "pct"),
+          boton("acercar", '<span class="icono">add</span>', "Acercar (+)"),
+          '<span class="sep"></span>',
+          boton("ajustar", '<span class="icono">fit_screen</span>', "Ajustar a la ventana (0)"),
+        ].join("");
+        document.body.appendChild(barra);
+        const pct = barra.querySelector(".pct");
+
+        const ayuda = document.createElement("div");
+        ayuda.className = "zoom-ayuda";
+        ayuda.textContent = "Arrastrar: mover · Ctrl + rueda: zoom · Rueda: desplazar";
+        document.body.appendChild(ayuda);
+
+        const aplicar = () => {
+          lienzo.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+          pct.textContent = `${Math.round(s * 100)}%`;
+        };
+        const centro = () => {
+          const r = vista.getBoundingClientRect();
+          return [r.width / 2, r.height / 2];
+        };
+        // Acerca o aleja manteniendo fijo el punto (cx, cy) de la pantalla.
+        const zoomEn = (nuevo, cx, cy) => {
+          const n = Math.min(MAX, Math.max(MIN, nuevo));
+          x = cx - ((cx - x) * n) / s;
+          y = cy - ((cy - y) * n) / s;
+          s = n;
+          aplicar();
+        };
+        const ajustar = () => {
+          const r = vista.getBoundingClientRect();
+          s = Math.min((r.width - 40) / W, (r.height - 100) / H);
+          x = (r.width - W * s) / 2;
+          y = (r.height - H * s) / 2 - 20;
+          aplicar();
+        };
+        const fijarModo = (m) => {
+          modo = m;
+          vista.classList.toggle("mover", modo === "mover" || espacio);
+          for (const b of barra.querySelectorAll("[data-accion=seleccionar],[data-accion=mover]")) {
+            b.setAttribute("aria-pressed", String(b.dataset.accion === modo));
+          }
+        };
+
+        barra.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          const [cx, cy] = centro();
+          const a = b.dataset.accion;
+          if (a === "acercar") zoomEn(s * 1.2, cx, cy);
+          if (a === "alejar") zoomEn(s / 1.2, cx, cy);
+          if (a === "cien") zoomEn(1, cx, cy);
+          if (a === "ajustar") ajustar();
+          if (a === "mover" || a === "seleccionar") fijarModo(a);
+        });
+
+        vista.addEventListener(
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            if (e.ctrlKey || e.metaKey) {
+              const r = vista.getBoundingClientRect();
+              zoomEn(s * Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top);
+            } else {
+              x -= e.shiftKey ? e.deltaY : e.deltaX;
+              y -= e.shiftKey ? 0 : e.deltaY;
+              aplicar();
+            }
+          },
+          { passive: false },
+        );
+
+        vista.addEventListener("pointerdown", (e) => {
+          const mueve = modo === "mover" || espacio || e.button === 1;
+          if (!mueve || (e.button !== 0 && e.button !== 1)) return;
+          e.preventDefault();
+          arrastre = { px: e.clientX, py: e.clientY, x, y };
+          vista.setPointerCapture(e.pointerId);
+          vista.classList.add("arrastrando");
+        });
+        vista.addEventListener("pointermove", (e) => {
+          if (!arrastre) return;
+          x = arrastre.x + e.clientX - arrastre.px;
+          y = arrastre.y + e.clientY - arrastre.py;
+          aplicar();
+        });
+        const soltar = () => {
+          arrastre = null;
+          vista.classList.remove("arrastrando");
+        };
+        vista.addEventListener("pointerup", soltar);
+        vista.addEventListener("pointercancel", soltar);
+
+        addEventListener("keydown", (e) => {
+          if (e.target.closest && e.target.closest("input, textarea")) return;
+          const [cx, cy] = centro();
+          if (e.key === "+" || e.key === "=") zoomEn(s * 1.2, cx, cy);
+          else if (e.key === "-" || e.key === "_") zoomEn(s / 1.2, cx, cy);
+          else if (e.key === "0") ajustar();
+          else if (e.key === "1") zoomEn(1, cx, cy);
+          else if (e.key === "h" || e.key === "H") fijarModo("mover");
+          else if (e.key === "v" || e.key === "V") fijarModo("seleccionar");
+          else if (e.code === "Space" && !espacio) {
+            espacio = true;
+            fijarModo(modo);
+          } else return;
+          e.preventDefault();
+        });
+        addEventListener("keyup", (e) => {
+          if (e.code === "Space") {
+            espacio = false;
+            fijarModo(modo);
+          }
+        });
+
+        fijarModo("mover");
+        ajustar();
+        addEventListener("resize", () => ajustar());
+      })();
+    </script>
+  </body>
+</html>
