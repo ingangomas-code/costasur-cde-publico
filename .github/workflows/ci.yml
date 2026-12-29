@@ -18,7 +18,7 @@ jobs:
     name: Calidad (lint, formato, tipos, build)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -52,7 +52,7 @@ jobs:
       DATABASE_URL_APP: postgres://cde_app:cde_app_ci@localhost:5432/costasur_cde
       CDE_APP_PASSWORD: cde_app_ci
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -65,7 +65,7 @@ jobs:
     name: Seguridad (secretos, SAST, dependencias)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Secretos en el historial (gitleaks)
